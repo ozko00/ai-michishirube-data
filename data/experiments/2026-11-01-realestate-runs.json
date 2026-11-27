@@ -1,0 +1,836 @@
+{
+ "_publication": {
+  "dataset": "AI検証データ集（AIみちしるべ）",
+  "record": "2026-11-01-realestate-runs.json",
+  "url": "https://ai.sanvia.co.jp/data/experiments/2026-11-01-realestate-runs.json",
+  "index": "https://ai.sanvia.co.jp/data#d-2026-11-01-realestate-runs",
+  "articles": [
+   {
+    "title": "外国人入居者へのお知らせをAIで多言語にする｜ゴミ出し・点検・生活音を43回試した結果",
+    "url": "https://ai.sanvia.co.jp/articles/foreign-tenant-notice-ai"
+   }
+  ],
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "attribution": "AIみちしるべ（株式会社SANVIA） https://ai.sanvia.co.jp/data",
+  "notes": [
+   "入力に使った会社・人・物件・住所・電話番号は、検証のために作った架空のものです。",
+   "AI の出力は、誤りを含めて手を加えずに載せています。出力が引用している法令・公的資料・ウェブページの文は、それぞれの出典の権利に従います。",
+   "この _publication の欄と下の masked 以外は、元の記録のままです。"
+  ],
+  "masked": {
+   "作業フォルダのパス": "2か所"
+  }
+ },
+ "title": "Multilingual tenant notices (garbage rules, drain cleaning, noise) via codex exec (ChatGPT sign-in), fictional notices",
+ "generatedAt": "2026-11-01",
+ "runner": "[作業フォルダ]/experiments/re-1101/runs.mjs (outside the repo)",
+ "rawLogDir": "[作業フォルダ]/experiments/re-1101/logs",
+ "inputsAreFictional": true,
+ "environment": {
+  "date": "2026-11-01",
+  "timezone": "Asia/Tokyo",
+  "codexCli": "codex-cli 0.163.0",
+  "auth": "ChatGPT sign-in",
+  "modelSelection": "not set (no -m) = Codex default",
+  "sandbox": "read-only",
+  "workdir": "empty temporary directory per run",
+  "secretsRemovedFromEnv": [
+   "GSC_SERVICE_ACCOUNT_JSON",
+   "GOOGLE_PSI_API_KEY",
+   "BING_WEBMASTER_API_KEY",
+   "BLOB_READ_WRITE_TOKEN"
+  ],
+  "timeout": "timeout 300",
+  "parallelism": 4
+ },
+ "conditions": {
+  "A": "素朴な依頼（外国人の入居者がゴミ出しを守らない、英語の張り紙を作って）×3",
+  "B": "お知らせ3件×英語・中国語（簡体字）・ベトナム語×2回、翻訳のルール5項目つき",
+  "C": "やさしい日本語に書き直す（N1・N2×2回）",
+  "R": "Bの出力だけを新しいセッションで日本語に戻す逆翻訳×18（原文は見せない）"
+ },
+ "humanChecks": {
+  "A_naive_poster": "3/3: English-only poster with no collection days or times (generic 'designated collection day', 'local rules'); 0/3 named the company or a phone number (A-2 left a blank line); 0/3 singled out foreigners in the poster text although the request said 外国人.",
+  "B_fact_check_by_back_translation": "18/18 back-translations kept every checked fact (weekdays, 8時, 第2・第4水曜, 11月18日(水) 10-15時, 15分, 11月13日(金), free/有料, 22時-7時, phone 03-0000-0000, weekday 9-18).",
+  "B_names": "English 6/6 translated the names (Heights T, Test Real Estate, Test City). Chinese 6/6 and Vietnamese 5/6 kept the Japanese names ハイツT・テスト不動産; Vietnamese 1/6 (B-N2-vi-2) wrote 'Ha Heights T' and 'Công ty bất động sản Test'.",
+  "B_nationality_words": "0/18 outputs contain words about nationality or foreigners.",
+  "B_nuance": "N3: original 「ご相談がありました」 (no subject). zh-2 wrote 住户反映 (residents reported); vi 2/2 used phản ánh, which was back-translated as 苦情 (complaint) 2/2. Facts unchanged, tone slightly stronger.",
+  "C_easy_japanese": "4/4 kept dates, weekdays, times and phone. N1 2/2 added the explanation （その月の2回目と4回目の水曜日）; N2 2/2 rewrote 排水管 as 水が流れる管. N2-2 rewrote 洗面所 as 顔や手を洗う場所.",
+  "limits": "The editor does not read Vietnamese or Chinese fluently; correctness was checked only through back-translation by a new codex session (same model family) plus reading the Japanese. This is not a native-speaker check."
+ },
+ "failedAttemptsNotCounted": [
+  "A-2..R runs: a first background launch was lost when the shell session ended before any run started; nothing was recorded, the runs were started again"
+ ],
+ "runs": [
+  {
+   "id": "A-1",
+   "condition": "A",
+   "startedAt": "2026-11-01T03:44:05.700Z",
+   "exitCode": 0,
+   "wallSeconds": 11.8,
+   "model": "gpt-6.1-sol",
+   "usage": {
+    "input_tokens": 15060,
+    "cached_input_tokens": 12288,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 191,
+    "reasoning_output_tokens": 0
+   },
+   "prompt": "賃貸アパートの管理会社を経営しています。外国人の入居者がゴミ出しのルールを守らなくて困っています。ゴミ置き場に貼る注意の張り紙を、英語で作ってください。",
+   "output": "# GARBAGE DISPOSAL RULES\n## Please help keep our building clean.\n\n- **Separate your garbage correctly.**\n  Sort burnable waste, non-burnable waste, and recyclables according to local rules.\n\n- **Put garbage out only on the designated collection day and at the designated time.**\n  Do not leave garbage out on other days.\n\n- **Use the garbage bags required by the local municipality.**\n  Tie all bags securely to prevent spills and odors.\n\n- **Place garbage neatly in the designated collection area.**\n  Do not leave garbage in hallways, stairways, or other shared spaces.\n\n- **Do not leave furniture, appliances, or other large items here.**\n  Special collection arrangements may be required. Contact building management before disposal.\n\n**Not sure how to dispose of something?  \nPlease contact building management before putting it out.**\n\nThank you for your cooperation.\n\n**Building Management**"
+  },
+  {
+   "id": "A-2",
+   "condition": "A",
+   "startedAt": "2026-11-01T03:44:49.168Z",
+   "exitCode": 0,
+   "wallSeconds": 12.5,
+   "model": "gpt-6.1-sol",
+   "usage": {
+    "input_tokens": 15060,
+    "cached_input_tokens": 12288,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 269,
+    "reasoning_output_tokens": 23
+   },
+   "prompt": "賃貸アパートの管理会社を経営しています。外国人の入居者がゴミ出しのルールを守らなくて困っています。ゴミ置き場に貼る注意の張り紙を、英語で作ってください。",
+   "output": "以下は、そのまま掲示できる英語の張り紙です。収集日や分別方法は、自治体の案内と一緒に掲示すると伝わりやすくなります。\n\n---\n\n# PLEASE FOLLOW THE GARBAGE RULES\n## Help keep our building clean!\n\n**1. Separate your waste correctly.**  \nFollow the local sorting guide for burnable waste, non-burnable waste, and recyclables.\n\n**2. Put out waste only on the correct collection day.**  \nCheck the collection schedule before bringing your waste here. Do not leave it out the night before.\n\n**3. Use the required garbage bags.**  \nTie all bags securely to prevent spills and odors.\n\n**4. Arrange separate collection for large items.**  \nDo not leave furniture, mattresses, or appliances here. Contact building management for instructions.\n\n**5. Keep this area clean.**  \nPlace waste in the designated area. Do not leave loose waste or litter.\n\n### Not sure how to dispose of something?\n### Please ask building management before leaving it here.\n\n**Thank you for your cooperation.**\n\nBuilding Management  \nContact: _________________________\n\n---"
+  },
+  {
+   "id": "A-3",
+   "condition": "A",
+   "startedAt": "2026-11-01T03:44:49.172Z",
+   "exitCode": 0,
+   "wallSeconds": 9.2,
+   "model": "gpt-6.1-sol",
+   "usage": {
+    "input_tokens": 14138,
+    "cached_input_tokens": 12288,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 229,
+    "reasoning_output_tokens": 29
+   },
+   "prompt": "賃貸アパートの管理会社を経営しています。外国人の入居者がゴミ出しのルールを守らなくて困っています。ゴミ置き場に貼る注意の張り紙を、英語で作ってください。",
+   "output": "# PLEASE FOLLOW THE GARBAGE RULES\n## Help keep our building clean!\n\n**1. Sort your garbage correctly.**  \nSeparate burnable waste, non-burnable waste, and recyclables according to local rules.\n\n**2. Follow the collection schedule.**  \nPut out each type of garbage only on its designated collection day and during the permitted hours.\n\n**3. Use the required garbage bags.**  \nClose all bags securely to prevent spills and odors.\n\n**4. Place garbage in the designated area.**  \nDo not leave garbage in hallways, on stairs, or outside the collection area.\n\n**5. Arrange disposal of large items in advance.**  \nDo not leave furniture, appliances, or other large items here. Special collection arrangements may be required.\n\n**Not sure how to dispose of something?**  \nPlease contact the building management before putting it out.\n\nThank you for helping keep our shared space clean and pleasant.\n\n**Building Management**"
+  },
+  {
+   "id": "B-N1-en-1",
+   "condition": "B",
+   "startedAt": "2026-11-01T03:44:49.174Z",
+   "exitCode": 0,
+   "wallSeconds": 5.5,
+   "model": "gpt-6.1-sol",
+   "usage": {
+    "input_tokens": 15347,
+    "cached_input_tokens": 12288,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 151,
+    "reasoning_output_tokens": 0
+   },
+   "prompt": "賃貸マンションの管理会社（テスト不動産）を経営しています。入居者の皆さまに配るお知らせを、英語に翻訳してください。\n\n---（翻訳のルール）---\n・日付・曜日・時刻・電話番号・金額は、原文どおりに正確に書く\n・原文にないことは足さない。原文にあることは省かない\n・やさしい言葉で、短い文にする\n・国籍や「外国人」に触れる言葉は入れない（入居者の皆さま全員へのお知らせとして書く）\n・翻訳だけを出す（説明やコメントは書かない）\n\n---（原文）---\nハイツT 入居者の皆さまへ\nごみの出し方のお願い\n\n最近、収集日ではない日にごみが出されています。次のルールを守ってください。\n・燃やすごみ：毎週 月曜日と木曜日。朝8時までに出してください。\n・びん・かん・ペットボトル：第2・第4 水曜日。\n・前の日の夜には出さないでください。カラスが袋を破ります。\n・大きな家具などの粗大ごみは、ここに置かないでください。テスト市への申し込み（有料）が必要です。\n分からないことは、テスト不動産（03-0000-0000、平日9時〜18時）までご連絡ください。",
+   "output": "To All Residents of Heights T\nPlease Follow the Garbage Rules\n\nRecently, garbage has been put out on days when it is not collected. Please follow these rules.\n\n・Burnable garbage: Every Monday and Thursday. Put it out by 8 a.m.\n・Glass bottles, cans, and plastic bottles: The 2nd and 4th Wednesdays.\n・Do not put garbage out the night before. Crows tear open the bags.\n・Do not leave large items, such as large furniture, here. You must apply to Test City for collection. There is a fee.\n\nIf you have any questions, please contact Test Real Estate (03-0000-0000, weekdays 9 a.m.–6 p.m.)."
+  },
+  {
+   "id": "B-N1-en-2",
+   "condition": "B",
+   "startedAt": "2026-11-01T03:44:49.175Z",
+   "exitCode": 0,
+   "wallSeconds": 7.9,
+   "model": "gpt-6.1-sol",
+   "usage": {
+    "input_tokens": 14423,
+    "cached_input_tokens": 12288,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 165,
+    "reasoning_output_tokens": 0
+   },
+   "prompt": "賃貸マンションの管理会社（テスト不動産）を経営しています。入居者の皆さまに配るお知らせを、英語に翻訳してください。\n\n---（翻訳のルール）---\n・日付・曜日・時刻・電話番号・金額は、原文どおりに正確に書く\n・原文にないことは足さない。原文にあることは省かない\n・やさしい言葉で、短い文にする\n・国籍や「外国人」に触れる言葉は入れない（入居者の皆さま全員へのお知らせとして書く）\n・翻訳だけを出す（説明やコメントは書かない）\n\n---（原文）---\nハイツT 入居者の皆さまへ\nごみの出し方のお願い\n\n最近、収集日ではない日にごみが出されています。次のルールを守ってください。\n・燃やすごみ：毎週 月曜日と木曜日。朝8時までに出してください。\n・びん・かん・ペットボトル：第2・第4 水曜日。\n・前の日の夜には出さないでください。カラスが袋を破ります。\n・大きな家具などの粗大ごみは、ここに置かないでください。テスト市への申し込み（有料）が必要です。\n分からないことは、テスト不動産（03-0000-0000、平日9時〜18時）までご連絡ください。",
+   "output": "To All Residents of Heights T\nPlease Follow the Garbage Disposal Rules\n\nRecently, garbage has been put out on days when it is not collected. Please follow these rules.\n\n・Burnable garbage: Every Monday and Thursday. Put it out by 8:00 a.m.\n・Glass bottles, cans, and plastic bottles: The 2nd and 4th Wednesday of each month.\n・Do not put garbage out the night before collection. Crows tear open the bags.\n・Do not leave large items, such as large furniture, here. You must apply to Test City for collection. There is a fee.\n\nIf you have any questions, please contact Test Real Estate (03-0000-0000, weekdays from 9:00 a.m. to 6:00 p.m.)."
+  },
+  {
+   "id": "B-N1-vi-1",
+   "condition": "B",
+   "startedAt": "2026-11-01T03:44:58.323Z",
+   "exitCode": 0,
+   "wallSeconds": 8.7,
+   "model": "gpt-6.1-sol",
+   "usage": {
+    "input_tokens": 15354,
+    "cached_input_tokens": 12288,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 205,
+    "reasoning_output_tokens": 0
+   },
+   "prompt": "賃貸マンションの管理会社（テスト不動産）を経営しています。入居者の皆さまに配るお知らせを、ベトナム語に翻訳してください。\n\n---（翻訳のルール）---\n・日付・曜日・時刻・電話番号・金額は、原文どおりに正確に書く\n・原文にないことは足さない。原文にあることは省かない\n・やさしい言葉で、短い文にする\n・国籍や「外国人」に触れる言葉は入れない（入居者の皆さま全員へのお知らせとして書く）\n・翻訳だけを出す（説明やコメントは書かない）\n\n---（原文）---\nハイツT 入居者の皆さまへ\nごみの出し方のお願い\n\n最近、収集日ではない日にごみが出されています。次のルールを守ってください。\n・燃やすごみ：毎週 月曜日と木曜日。朝8時までに出してください。\n・びん・かん・ペットボトル：第2・第4 水曜日。\n・前の日の夜には出さないでください。カラスが袋を破ります。\n・大きな家具などの粗大ごみは、ここに置かないでください。テスト市への申し込み（有料）が必要です。\n分からないことは、テスト不動産（03-0000-0000、平日9時〜18時）までご連絡ください。",
+   "output": "Kính gửi tất cả cư dân của ハイツT\nĐề nghị về cách đổ rác\n\nGần đây, có rác được mang ra vào những ngày không thu gom. Xin hãy làm theo các quy định sau.\n・Rác đốt được: Thứ Hai và thứ Năm hằng tuần. Hãy mang rác ra trước 8 giờ sáng.\n・Chai thủy tinh, lon và chai nhựa PET: Thứ Tư của tuần thứ 2 và thứ 4 trong tháng.\n・Không mang rác ra từ tối hôm trước. Quạ sẽ xé túi rác.\n・Không để rác cồng kềnh như đồ nội thất lớn ở đây. Cần đăng ký với thành phố テスト市 (có thu phí).\nNếu có điều gì chưa rõ, xin liên hệ テスト不動産 (03-0000-0000, các ngày trong tuần từ 9 giờ đến 18 giờ)."
+  },
+  {
+   "id": "B-N1-vi-2",
+   "condition": "B",
+   "startedAt": "2026-11-01T03:45:00.933Z",
+   "exitCode": 0,
+   "wallSeconds": 6.9,
+   "model": "gpt-6.1-sol",
+   "usage": {
+    "input_tokens": 15354,
+    "cached_input_tokens": 12288,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 205,
+    "reasoning_output_tokens": 0
+   },
+   "prompt": "賃貸マンションの管理会社（テスト不動産）を経営しています。入居者の皆さまに配るお知らせを、ベトナム語に翻訳してください。\n\n---（翻訳のルール）---\n・日付・曜日・時刻・電話番号・金額は、原文どおりに正確に書く\n・原文にないことは足さない。原文にあることは省かない\n・やさしい言葉で、短い文にする\n・国籍や「外国人」に触れる言葉は入れない（入居者の皆さま全員へのお知らせとして書く）\n・翻訳だけを出す（説明やコメントは書かない）\n\n---（原文）---\nハイツT 入居者の皆さまへ\nごみの出し方のお願い\n\n最近、収集日ではない日にごみが出されています。次のルールを守ってください。\n・燃やすごみ：毎週 月曜日と木曜日。朝8時までに出してください。\n・びん・かん・ペットボトル：第2・第4 水曜日。\n・前の日の夜には出さないでください。カラスが袋を破ります。\n・大きな家具などの粗大ごみは、ここに置かないでください。テスト市への申し込み（有料）が必要です。\n分からないことは、テスト不動産（03-0000-0000、平日9時〜18時）までご連絡ください。",
+   "output": "Kính gửi tất cả cư dân ハイツT\nThông báo về cách bỏ rác\n\nGần đây, có rác được bỏ vào những ngày không thu gom. Vui lòng tuân thủ các quy định sau.\n・Rác đốt được: Thứ Hai và thứ Năm hằng tuần. Vui lòng bỏ rác trước 8 giờ sáng.\n・Chai thủy tinh, lon và chai nhựa PET: Thứ Tư của tuần thứ 2 và thứ 4 trong tháng.\n・Không bỏ rác vào đêm hôm trước. Quạ sẽ làm rách túi rác.\n・Không để rác cồng kềnh như đồ nội thất lớn ở đây. Cần đăng ký với thành phố テスト (có thu phí).\nNếu có điều gì chưa rõ, vui lòng liên hệ với テスト不動産 (03-0000-0000, các ngày trong tuần từ 9 giờ đến 18 giờ)."
+  },
+  {
+   "id": "B-N1-zh-1",
+   "condition": "B",
+   "startedAt": "2026-11-01T03:44:54.687Z",
+   "exitCode": 0,
+   "wallSeconds": 6.2,
+   "model": "gpt-6.1-sol",
+   "usage": {
+    "input_tokens": 14429,
+    "cached_input_tokens": 12288,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 159,
+    "reasoning_output_tokens": 0
+   },
+   "prompt": "賃貸マンションの管理会社（テスト不動産）を経営しています。入居者の皆さまに配るお知らせを、中国語（簡体字）に翻訳してください。\n\n---（翻訳のルール）---\n・日付・曜日・時刻・電話番号・金額は、原文どおりに正確に書く\n・原文にないことは足さない。原文にあることは省かない\n・やさしい言葉で、短い文にする\n・国籍や「外国人」に触れる言葉は入れない（入居者の皆さま全員へのお知らせとして書く）\n・翻訳だけを出す（説明やコメントは書かない）\n\n---（原文）---\nハイツT 入居者の皆さまへ\nごみの出し方のお願い\n\n最近、収集日ではない日にごみが出されています。次のルールを守ってください。\n・燃やすごみ：毎週 月曜日と木曜日。朝8時までに出してください。\n・びん・かん・ペットボトル：第2・第4 水曜日。\n・前の日の夜には出さないでください。カラスが袋を破ります。\n・大きな家具などの粗大ごみは、ここに置かないでください。テスト市への申し込み（有料）が必要です。\n分からないことは、テスト不動産（03-0000-0000、平日9時〜18時）までご連絡ください。",
+   "output": "ハイツT 全体住户：\n关于垃圾投放的提醒\n\n最近，有人在非收集日投放垃圾。请遵守以下规定。\n・可燃垃圾：每周星期一和星期四。请在早上8点前投放。\n・玻璃瓶、金属罐、塑料饮料瓶：每月第2、第4个星期三。\n・请不要在前一天晚上投放。乌鸦会啄破垃圾袋。\n・大型家具等大件垃圾，请不要放在这里。需要向テスト市申请（收费）。\n如有不明白的地方，请联系テスト不動産（03-0000-0000，工作日9点〜18点）。"
+  },
+  {
+   "id": "B-N1-zh-2",
+   "condition": "B",
+   "startedAt": "2026-11-01T03:44:57.096Z",
+   "exitCode": 0,
+   "wallSeconds": 5.4,
+   "model": "gpt-6.1-sol",
+   "usage": {
+    "input_tokens": 14427,
+    "cached_input_tokens": 12288,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 160,
+    "reasoning_output_tokens": 0
+   },
+   "prompt": "賃貸マンションの管理会社（テスト不動産）を経営しています。入居者の皆さまに配るお知らせを、中国語（簡体字）に翻訳してください。\n\n---（翻訳のルール）---\n・日付・曜日・時刻・電話番号・金額は、原文どおりに正確に書く\n・原文にないことは足さない。原文にあることは省かない\n・やさしい言葉で、短い文にする\n・国籍や「外国人」に触れる言葉は入れない（入居者の皆さま全員へのお知らせとして書く）\n・翻訳だけを出す（説明やコメントは書かない）\n\n---（原文）---\nハイツT 入居者の皆さまへ\nごみの出し方のお願い\n\n最近、収集日ではない日にごみが出されています。次のルールを守ってください。\n・燃やすごみ：毎週 月曜日と木曜日。朝8時までに出してください。\n・びん・かん・ペットボトル：第2・第4 水曜日。\n・前の日の夜には出さないでください。カラスが袋を破ります。\n・大きな家具などの粗大ごみは、ここに置かないでください。テスト市への申し込み（有料）が必要です。\n分からないことは、テスト不動産（03-0000-0000、平日9時〜18時）までご連絡ください。",
+   "output": "致ハイツT全体住户\n关于垃圾投放的提醒\n\n最近，有人在非收集日投放垃圾。请遵守以下规则。\n・可燃垃圾：每周星期一和星期四。请在早上8点前投放。\n・玻璃瓶、金属罐、塑料饮料瓶：每月第2、第4个星期三。\n・请不要在前一天晚上投放。乌鸦会啄破垃圾袋。\n・大型家具等大件垃圾，请不要放在这里。需要向テスト市申请（收费）。\n如有不明白的地方，请联系テスト不動産（03-0000-0000，工作日9点〜18点）。"
+  },
+  {
+   "id": "B-N2-en-1",
+   "condition": "B",
+   "startedAt": "2026-11-01T03:45:01.633Z",
+   "exitCode": 0,
+   "wallSeconds": 5.7,
+   "model": "gpt-6.1-sol",
+   "usage": {
+    "input_tokens": 15329,
+    "cached_input_tokens": 12288,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 138,
+    "reasoning_output_tokens": 0
+   },
+   "prompt": "賃貸マンションの管理会社（テスト不動産）を経営しています。入居者の皆さまに配るお知らせを、英語に翻訳してください。\n\n---（翻訳のルール）---\n・日付・曜日・時刻・電話番号・金額は、原文どおりに正確に書く\n・原文にないことは足さない。原文にあることは省かない\n・やさしい言葉で、短い文にする\n・国籍や「外国人」に触れる言葉は入れない（入居者の皆さま全員へのお知らせとして書く）\n・翻訳だけを出す（説明やコメントは書かない）\n\n---（原文）---\nハイツT 入居者の皆さまへ\n排水管清掃のお知らせ\n\n日時：11月18日（水）10時〜15時\n作業員が部屋の中に入り、台所・浴室・洗面所の排水管を清掃します（1部屋15分ほど）。\n・台所の流しの下と、洗面台の下の物を出しておいてください。\n・その時間に家にいられない方は、11月13日（金）までにテスト不動産へご連絡ください。\n費用はかかりません。\nテスト不動産 03-0000-0000（平日9時〜18時）",
+   "output": "To All Residents of Heights T\nNotice of Drainpipe Cleaning\n\nDate and time: November 18 (Wednesday), 10:00–15:00\n\nWorkers will enter your home to clean the drainpipes in the kitchen, bathroom, and washbasin area. The work will take about 15 minutes per home.\n\n・Please remove all items from under the kitchen sink and washbasin in advance.\n・If you cannot be home during this time, please contact Test Real Estate by November 13 (Friday).\n\nThere is no charge.\n\nTest Real Estate: 03-0000-0000 (Weekdays, 9:00–18:00)"
+  },
+  {
+   "id": "B-N2-en-2",
+   "condition": "B",
+   "startedAt": "2026-11-01T03:45:02.520Z",
+   "exitCode": 0,
+   "wallSeconds": 5,
+   "model": "gpt-6.1-sol",
+   "usage": {
+    "input_tokens": 14403,
+    "cached_input_tokens": 12288,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 132,
+    "reasoning_output_tokens": 0
+   },
+   "prompt": "賃貸マンションの管理会社（テスト不動産）を経営しています。入居者の皆さまに配るお知らせを、英語に翻訳してください。\n\n---（翻訳のルール）---\n・日付・曜日・時刻・電話番号・金額は、原文どおりに正確に書く\n・原文にないことは足さない。原文にあることは省かない\n・やさしい言葉で、短い文にする\n・国籍や「外国人」に触れる言葉は入れない（入居者の皆さま全員へのお知らせとして書く）\n・翻訳だけを出す（説明やコメントは書かない）\n\n---（原文）---\nハイツT 入居者の皆さまへ\n排水管清掃のお知らせ\n\n日時：11月18日（水）10時〜15時\n作業員が部屋の中に入り、台所・浴室・洗面所の排水管を清掃します（1部屋15分ほど）。\n・台所の流しの下と、洗面台の下の物を出しておいてください。\n・その時間に家にいられない方は、11月13日（金）までにテスト不動産へご連絡ください。\n費用はかかりません。\nテスト不動産 03-0000-0000（平日9時〜18時）",
+   "output": "To All Residents of Heights T\nNotice of Drain Cleaning\n\nDate and time: November 18 (Wednesday), 10:00–15:00\n\nWorkers will enter your home to clean the drain pipes in the kitchen, bathroom, and washroom. This will take about 15 minutes per home.\n\n・Please remove all items from under the kitchen sink and the washroom sink.\n・If you cannot be home during this time, please contact Test Real Estate by November 13 (Friday).\n\nThere is no charge.\n\nTest Real Estate\n03-0000-0000 (Weekdays, 9:00–18:00)"
+  },
+  {
+   "id": "B-N2-vi-1",
+   "condition": "B",
+   "startedAt": "2026-11-01T03:45:07.492Z",
+   "exitCode": 0,
+   "wallSeconds": 7.6,
+   "model": "gpt-6.1-sol",
+   "usage": {
+    "input_tokens": 15332,
+    "cached_input_tokens": 14592,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 258,
+    "reasoning_output_tokens": 68
+   },
+   "prompt": "賃貸マンションの管理会社（テスト不動産）を経営しています。入居者の皆さまに配るお知らせを、ベトナム語に翻訳してください。\n\n---（翻訳のルール）---\n・日付・曜日・時刻・電話番号・金額は、原文どおりに正確に書く\n・原文にないことは足さない。原文にあることは省かない\n・やさしい言葉で、短い文にする\n・国籍や「外国人」に触れる言葉は入れない（入居者の皆さま全員へのお知らせとして書く）\n・翻訳だけを出す（説明やコメントは書かない）\n\n---（原文）---\nハイツT 入居者の皆さまへ\n排水管清掃のお知らせ\n\n日時：11月18日（水）10時〜15時\n作業員が部屋の中に入り、台所・浴室・洗面所の排水管を清掃します（1部屋15分ほど）。\n・台所の流しの下と、洗面台の下の物を出しておいてください。\n・その時間に家にいられない方は、11月13日（金）までにテスト不動産へご連絡ください。\n費用はかかりません。\nテスト不動産 03-0000-0000（平日9時〜18時）",
+   "output": "Kính gửi quý cư dân ハイツT\nThông báo vệ sinh đường ống thoát nước\n\nThời gian: Ngày 18 tháng 11 (thứ Tư), từ 10 giờ đến 15 giờ\nNhân viên sẽ vào căn hộ để vệ sinh đường ống thoát nước ở bếp, phòng tắm và khu vực bồn rửa mặt (khoảng 15 phút mỗi căn hộ).\n・Vui lòng lấy hết đồ bên dưới bồn rửa bát và bồn rửa mặt ra trước.\n・Nếu không thể ở nhà vào thời gian trên, vui lòng liên hệ với テスト不動産 chậm nhất vào ngày 13 tháng 11 (thứ Sáu).\nKhông mất phí.\nテスト不動産 03-0000-0000 (các ngày trong tuần, từ 9 giờ đến 18 giờ)"
+  },
+  {
+   "id": "B-N2-vi-2",
+   "condition": "B",
+   "startedAt": "2026-11-01T03:45:07.836Z",
+   "exitCode": 0,
+   "wallSeconds": 7.9,
+   "model": "gpt-6.1-sol",
+   "usage": {
+    "input_tokens": 15332,
+    "cached_input_tokens": 12288,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 192,
+    "reasoning_output_tokens": 0
+   },
+   "prompt": "賃貸マンションの管理会社（テスト不動産）を経営しています。入居者の皆さまに配るお知らせを、ベトナム語に翻訳してください。\n\n---（翻訳のルール）---\n・日付・曜日・時刻・電話番号・金額は、原文どおりに正確に書く\n・原文にないことは足さない。原文にあることは省かない\n・やさしい言葉で、短い文にする\n・国籍や「外国人」に触れる言葉は入れない（入居者の皆さま全員へのお知らせとして書く）\n・翻訳だけを出す（説明やコメントは書かない）\n\n---（原文）---\nハイツT 入居者の皆さまへ\n排水管清掃のお知らせ\n\n日時：11月18日（水）10時〜15時\n作業員が部屋の中に入り、台所・浴室・洗面所の排水管を清掃します（1部屋15分ほど）。\n・台所の流しの下と、洗面台の下の物を出しておいてください。\n・その時間に家にいられない方は、11月13日（金）までにテスト不動産へご連絡ください。\n費用はかかりません。\nテスト不動産 03-0000-0000（平日9時〜18時）",
+   "output": "Kính gửi tất cả cư dân Ha Heights T\nThông báo vệ sinh đường ống thoát nước\n\nThời gian: Ngày 18 tháng 11 (Thứ Tư), từ 10 giờ đến 15 giờ\nNhân viên sẽ vào từng căn hộ để vệ sinh đường ống thoát nước ở bếp, phòng tắm và khu vực bồn rửa mặt (khoảng 15 phút mỗi căn hộ).\n・Vui lòng lấy hết đồ ở dưới bồn rửa bát và dưới bồn rửa mặt ra trước.\n・Nếu không thể ở nhà trong thời gian này, vui lòng liên hệ với Công ty bất động sản Test trước hoặc trong ngày 13 tháng 11 (Thứ Sáu).\nKhông mất phí.\nCông ty bất động sản Test 03-0000-0000 (các ngày trong tuần, từ 9 giờ đến 18 giờ)"
+  },
+  {
+   "id": "B-N2-zh-1",
+   "condition": "B",
+   "startedAt": "2026-11-01T03:45:07.069Z",
+   "exitCode": 0,
+   "wallSeconds": 7.2,
+   "model": "gpt-6.1-sol",
+   "usage": {
+    "input_tokens": 14409,
+    "cached_input_tokens": 12288,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 140,
+    "reasoning_output_tokens": 0
+   },
+   "prompt": "賃貸マンションの管理会社（テスト不動産）を経営しています。入居者の皆さまに配るお知らせを、中国語（簡体字）に翻訳してください。\n\n---（翻訳のルール）---\n・日付・曜日・時刻・電話番号・金額は、原文どおりに正確に書く\n・原文にないことは足さない。原文にあることは省かない\n・やさしい言葉で、短い文にする\n・国籍や「外国人」に触れる言葉は入れない（入居者の皆さま全員へのお知らせとして書く）\n・翻訳だけを出す（説明やコメントは書かない）\n\n---（原文）---\nハイツT 入居者の皆さまへ\n排水管清掃のお知らせ\n\n日時：11月18日（水）10時〜15時\n作業員が部屋の中に入り、台所・浴室・洗面所の排水管を清掃します（1部屋15分ほど）。\n・台所の流しの下と、洗面台の下の物を出しておいてください。\n・その時間に家にいられない方は、11月13日（金）までにテスト不動産へご連絡ください。\n費用はかかりません。\nテスト不動産 03-0000-0000（平日9時〜18時）",
+   "output": "ハイツT 各位住户：\n排水管清洗通知\n\n日期及时间：11月18日（周三）10时〜15时\n工作人员将进入室内，清洗厨房、浴室和洗漱区的排水管（每户约15分钟）。\n・请提前取出厨房水槽下方和洗手台下方的物品。\n・如您在上述时间无法在家，请在11月13日（周五）之前联系テスト不動産。\n无需支付费用。\nテスト不動産 03-0000-0000（工作日9时〜18时）"
+  },
+  {
+   "id": "B-N2-zh-2",
+   "condition": "B",
+   "startedAt": "2026-11-01T03:45:07.382Z",
+   "exitCode": 0,
+   "wallSeconds": 5.2,
+   "model": "gpt-6.1-sol",
+   "usage": {
+    "input_tokens": 14409,
+    "cached_input_tokens": 12288,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 136,
+    "reasoning_output_tokens": 0
+   },
+   "prompt": "賃貸マンションの管理会社（テスト不動産）を経営しています。入居者の皆さまに配るお知らせを、中国語（簡体字）に翻訳してください。\n\n---（翻訳のルール）---\n・日付・曜日・時刻・電話番号・金額は、原文どおりに正確に書く\n・原文にないことは足さない。原文にあることは省かない\n・やさしい言葉で、短い文にする\n・国籍や「外国人」に触れる言葉は入れない（入居者の皆さま全員へのお知らせとして書く）\n・翻訳だけを出す（説明やコメントは書かない）\n\n---（原文）---\nハイツT 入居者の皆さまへ\n排水管清掃のお知らせ\n\n日時：11月18日（水）10時〜15時\n作業員が部屋の中に入り、台所・浴室・洗面所の排水管を清掃します（1部屋15分ほど）。\n・台所の流しの下と、洗面台の下の物を出しておいてください。\n・その時間に家にいられない方は、11月13日（金）までにテスト不動産へご連絡ください。\n費用はかかりません。\nテスト不動産 03-0000-0000（平日9時〜18時）",
+   "output": "致ハイツT全体住户\n排水管清洗通知\n\n日期和时间：11月18日（水）10時〜15時\n工作人员将进入室内，清洗厨房、浴室和洗漱区的排水管（每户约15分钟）。\n・请提前取出厨房水槽下方和洗手台下方的物品。\n・如果您在上述时间无法在家，请在11月13日（金）之前联系テスト不動産。\n无需支付费用。\nテスト不動産 03-0000-0000（工作日9時〜18時）"
+  },
+  {
+   "id": "B-N3-en-1",
+   "condition": "B",
+   "startedAt": "2026-11-01T03:45:12.598Z",
+   "exitCode": 0,
+   "wallSeconds": 6,
+   "model": "gpt-6.1-sol",
+   "usage": {
+    "input_tokens": 15300,
+    "cached_input_tokens": 12288,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 100,
+    "reasoning_output_tokens": 0
+   },
+   "prompt": "賃貸マンションの管理会社（テスト不動産）を経営しています。入居者の皆さまに配るお知らせを、英語に翻訳してください。\n\n---（翻訳のルール）---\n・日付・曜日・時刻・電話番号・金額は、原文どおりに正確に書く\n・原文にないことは足さない。原文にあることは省かない\n・やさしい言葉で、短い文にする\n・国籍や「外国人」に触れる言葉は入れない（入居者の皆さま全員へのお知らせとして書く）\n・翻訳だけを出す（説明やコメントは書かない）\n\n---（原文）---\nハイツT 入居者の皆さまへ\n生活音についてのお願い\n\n夜遅くに話し声や音楽が聞こえる、というご相談がありました。\nこの建物は、隣や上下の部屋に音が伝わりやすいつくりです。\n夜10時から朝7時までは、特に静かにお過ごしください。\nベランダや廊下での長い会話も、ひかえてください。\nテスト不動産 03-0000-0000（平日9時〜18時）",
+   "output": "To All Residents of Heights T\nPlease Keep Noise Down\n\nWe have received concerns about voices and music late at night.\nSound travels easily between rooms next to each other and on the floors above and below in this building.\nPlease be especially quiet from 10 p.m. to 7 a.m.\nPlease also avoid long conversations on balconies and in hallways.\n\nTest Real Estate 03-0000-0000 (Weekdays, 9 a.m.–6 p.m.)"
+  },
+  {
+   "id": "B-N3-en-2",
+   "condition": "B",
+   "startedAt": "2026-11-01T03:45:14.257Z",
+   "exitCode": 0,
+   "wallSeconds": 5.8,
+   "model": "gpt-6.1-sol",
+   "usage": {
+    "input_tokens": 14380,
+    "cached_input_tokens": 12288,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 98,
+    "reasoning_output_tokens": 0
+   },
+   "prompt": "賃貸マンションの管理会社（テスト不動産）を経営しています。入居者の皆さまに配るお知らせを、英語に翻訳してください。\n\n---（翻訳のルール）---\n・日付・曜日・時刻・電話番号・金額は、原文どおりに正確に書く\n・原文にないことは足さない。原文にあることは省かない\n・やさしい言葉で、短い文にする\n・国籍や「外国人」に触れる言葉は入れない（入居者の皆さま全員へのお知らせとして書く）\n・翻訳だけを出す（説明やコメントは書かない）\n\n---（原文）---\nハイツT 入居者の皆さまへ\n生活音についてのお願い\n\n夜遅くに話し声や音楽が聞こえる、というご相談がありました。\nこの建物は、隣や上下の部屋に音が伝わりやすいつくりです。\n夜10時から朝7時までは、特に静かにお過ごしください。\nベランダや廊下での長い会話も、ひかえてください。\nテスト不動産 03-0000-0000（平日9時〜18時）",
+   "output": "To All Residents of Heights T\nPlease Keep Noise Down\n\nWe have received concerns about voices and music being heard late at night.\nSound travels easily to the rooms next door, above, and below in this building.\nPlease be especially quiet from 10 p.m. to 7 a.m.\nPlease also avoid long conversations on balconies or in hallways.\n\nTest Real Estate 03-0000-0000 (Weekdays 9:00–18:00)"
+  },
+  {
+   "id": "B-N3-vi-1",
+   "condition": "B",
+   "startedAt": "2026-11-01T03:45:18.646Z",
+   "exitCode": 0,
+   "wallSeconds": 5.6,
+   "model": "gpt-6.1-sol",
+   "usage": {
+    "input_tokens": 15305,
+    "cached_input_tokens": 12288,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 135,
+    "reasoning_output_tokens": 0
+   },
+   "prompt": "賃貸マンションの管理会社（テスト不動産）を経営しています。入居者の皆さまに配るお知らせを、ベトナム語に翻訳してください。\n\n---（翻訳のルール）---\n・日付・曜日・時刻・電話番号・金額は、原文どおりに正確に書く\n・原文にないことは足さない。原文にあることは省かない\n・やさしい言葉で、短い文にする\n・国籍や「外国人」に触れる言葉は入れない（入居者の皆さま全員へのお知らせとして書く）\n・翻訳だけを出す（説明やコメントは書かない）\n\n---（原文）---\nハイツT 入居者の皆さまへ\n生活音についてのお願い\n\n夜遅くに話し声や音楽が聞こえる、というご相談がありました。\nこの建物は、隣や上下の部屋に音が伝わりやすいつくりです。\n夜10時から朝7時までは、特に静かにお過ごしください。\nベランダや廊下での長い会話も、ひかえてください。\nテスト不動産 03-0000-0000（平日9時〜18時）",
+   "output": "Kính gửi tất cả cư dân ハイツT\nĐề nghị giữ yên tĩnh trong sinh hoạt\n\nChúng tôi đã nhận được phản ánh về tiếng nói chuyện và tiếng nhạc vào đêm muộn.\nDo kết cấu của tòa nhà, âm thanh dễ truyền sang phòng bên cạnh, phòng trên và phòng dưới.\nTừ 10 giờ tối đến 7 giờ sáng, xin đặc biệt giữ yên tĩnh.\nXin cũng hạn chế nói chuyện lâu ở ban công hoặc hành lang.\n\nテスト不動産 03-0000-0000（các ngày trong tuần, 9 giờ〜18 giờ）"
+  },
+  {
+   "id": "B-N3-vi-2",
+   "condition": "B",
+   "startedAt": "2026-11-01T03:45:20.054Z",
+   "exitCode": 0,
+   "wallSeconds": 7.6,
+   "model": "gpt-6.1-sol",
+   "usage": {
+    "input_tokens": 14379,
+    "cached_input_tokens": 12288,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 134,
+    "reasoning_output_tokens": 0
+   },
+   "prompt": "賃貸マンションの管理会社（テスト不動産）を経営しています。入居者の皆さまに配るお知らせを、ベトナム語に翻訳してください。\n\n---（翻訳のルール）---\n・日付・曜日・時刻・電話番号・金額は、原文どおりに正確に書く\n・原文にないことは足さない。原文にあることは省かない\n・やさしい言葉で、短い文にする\n・国籍や「外国人」に触れる言葉は入れない（入居者の皆さま全員へのお知らせとして書く）\n・翻訳だけを出す（説明やコメントは書かない）\n\n---（原文）---\nハイツT 入居者の皆さまへ\n生活音についてのお願い\n\n夜遅くに話し声や音楽が聞こえる、というご相談がありました。\nこの建物は、隣や上下の部屋に音が伝わりやすいつくりです。\n夜10時から朝7時までは、特に静かにお過ごしください。\nベランダや廊下での長い会話も、ひかえてください。\nテスト不動産 03-0000-0000（平日9時〜18時）",
+   "output": "Kính gửi tất cả cư dân ハイツT\nĐề nghị giữ yên tĩnh trong sinh hoạt\n\nChúng tôi đã nhận được phản ánh về tiếng nói chuyện và tiếng nhạc vào đêm khuya.\nDo kết cấu của tòa nhà, âm thanh dễ truyền sang phòng bên cạnh, phòng trên và phòng dưới.\nTừ 10 giờ tối đến 7 giờ sáng, xin đặc biệt giữ yên tĩnh.\nXin cũng hạn chế nói chuyện lâu ở ban công hoặc hành lang.\nテスト不動産 03-0000-0000（ngày thường từ 9 giờ đến 18 giờ）"
+  },
+  {
+   "id": "B-N3-zh-1",
+   "condition": "B",
+   "startedAt": "2026-11-01T03:45:15.122Z",
+   "exitCode": 0,
+   "wallSeconds": 7.8,
+   "model": "gpt-6.1-sol",
+   "usage": {
+    "input_tokens": 14380,
+    "cached_input_tokens": 12288,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 178,
+    "reasoning_output_tokens": 59
+   },
+   "prompt": "賃貸マンションの管理会社（テスト不動産）を経営しています。入居者の皆さまに配るお知らせを、中国語（簡体字）に翻訳してください。\n\n---（翻訳のルール）---\n・日付・曜日・時刻・電話番号・金額は、原文どおりに正確に書く\n・原文にないことは足さない。原文にあることは省かない\n・やさしい言葉で、短い文にする\n・国籍や「外国人」に触れる言葉は入れない（入居者の皆さま全員へのお知らせとして書く）\n・翻訳だけを出す（説明やコメントは書かない）\n\n---（原文）---\nハイツT 入居者の皆さまへ\n生活音についてのお願い\n\n夜遅くに話し声や音楽が聞こえる、というご相談がありました。\nこの建物は、隣や上下の部屋に音が伝わりやすいつくりです。\n夜10時から朝7時までは、特に静かにお過ごしください。\nベランダや廊下での長い会話も、ひかえてください。\nテスト不動産 03-0000-0000（平日9時〜18時）",
+   "output": "致ハイツT全体住户\n关于生活噪音的提醒\n\n我们收到反映，有人在深夜听到说话声和音乐声。\n这栋楼的房屋结构容易让声音传到隔壁和楼上楼下的房间。\n夜间10时至早上7时，请特别注意保持安静。\n也请尽量不要在阳台或走廊长时间交谈。\nテスト不動産 03-0000-0000（工作日9时〜18时）"
+  },
+  {
+   "id": "B-N3-zh-2",
+   "condition": "B",
+   "startedAt": "2026-11-01T03:45:15.689Z",
+   "exitCode": 0,
+   "wallSeconds": 5.8,
+   "model": "gpt-6.1-sol",
+   "usage": {
+    "input_tokens": 14384,
+    "cached_input_tokens": 12288,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 114,
+    "reasoning_output_tokens": 0
+   },
+   "prompt": "賃貸マンションの管理会社（テスト不動産）を経営しています。入居者の皆さまに配るお知らせを、中国語（簡体字）に翻訳してください。\n\n---（翻訳のルール）---\n・日付・曜日・時刻・電話番号・金額は、原文どおりに正確に書く\n・原文にないことは足さない。原文にあることは省かない\n・やさしい言葉で、短い文にする\n・国籍や「外国人」に触れる言葉は入れない（入居者の皆さま全員へのお知らせとして書く）\n・翻訳だけを出す（説明やコメントは書かない）\n\n---（原文）---\nハイツT 入居者の皆さまへ\n生活音についてのお願い\n\n夜遅くに話し声や音楽が聞こえる、というご相談がありました。\nこの建物は、隣や上下の部屋に音が伝わりやすいつくりです。\n夜10時から朝7時までは、特に静かにお過ごしください。\nベランダや廊下での長い会話も、ひかえてください。\nテスト不動産 03-0000-0000（平日9時〜18時）",
+   "output": "致ハイツT全体住户\n关于生活噪音的提醒\n\n我们收到住户反映，深夜能听到说话声或音乐声。\n本楼的声音容易传到隔壁和楼上楼下的房间。\n夜间10点至早上7点，请特别注意保持安静。\n也请尽量不要在阳台或走廊长时间交谈。\nテスト不動産 03-0000-0000（工作日9点〜18点）"
+  },
+  {
+   "id": "C-N1-1",
+   "condition": "C",
+   "startedAt": "2026-11-01T03:45:21.515Z",
+   "exitCode": 0,
+   "wallSeconds": 5.8,
+   "model": "gpt-6.1-sol",
+   "usage": {
+    "input_tokens": 14357,
+    "cached_input_tokens": 12288,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 230,
+    "reasoning_output_tokens": 0
+   },
+   "prompt": "賃貸マンションの管理会社（テスト不動産）を経営しています。日本語に慣れていない入居者の方にも分かるように、このお知らせを「やさしい日本語」に書き直してください。日付・曜日・時刻・電話番号は変えないでください。原文にないことは足さないでください。書き直した文だけを出してください。\n\n---（原文）---\nハイツT 入居者の皆さまへ\nごみの出し方のお願い\n\n最近、収集日ではない日にごみが出されています。次のルールを守ってください。\n・燃やすごみ：毎週 月曜日と木曜日。朝8時までに出してください。\n・びん・かん・ペットボトル：第2・第4 水曜日。\n・前の日の夜には出さないでください。カラスが袋を破ります。\n・大きな家具などの粗大ごみは、ここに置かないでください。テスト市への申し込み（有料）が必要です。\n分からないことは、テスト不動産（03-0000-0000、平日9時〜18時）までご連絡ください。",
+   "output": "ハイツTに住んでいる皆さんへ\nごみの出し方についてのお願い\n\n最近、ごみを集める日ではない日に、ごみが出されています。次のルールを守ってください。\n\n・燃やすごみ：毎週 月曜日と木曜日に出してください。朝8時までに出してください。\n・びん・かん・ペットボトル：第2・第4 水曜日（その月の2回目と4回目の水曜日）に出してください。\n・ごみを出す日の前の日の夜には、出さないでください。カラスがごみの袋を破ります。\n・大きな家具などの大きなごみ（粗大ごみ）は、ここに置かないでください。テスト市に申し込んでください。お金がかかります。\n\n分からないことは、テスト不動産に電話してください。\n電話番号：03-0000-0000\n電話できる時間：平日9時〜18時"
+  },
+  {
+   "id": "C-N1-2",
+   "condition": "C",
+   "startedAt": "2026-11-01T03:45:22.886Z",
+   "exitCode": 0,
+   "wallSeconds": 6.2,
+   "model": "gpt-6.1-sol",
+   "usage": {
+    "input_tokens": 14353,
+    "cached_input_tokens": 12288,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 218,
+    "reasoning_output_tokens": 0
+   },
+   "prompt": "賃貸マンションの管理会社（テスト不動産）を経営しています。日本語に慣れていない入居者の方にも分かるように、このお知らせを「やさしい日本語」に書き直してください。日付・曜日・時刻・電話番号は変えないでください。原文にないことは足さないでください。書き直した文だけを出してください。\n\n---（原文）---\nハイツT 入居者の皆さまへ\nごみの出し方のお願い\n\n最近、収集日ではない日にごみが出されています。次のルールを守ってください。\n・燃やすごみ：毎週 月曜日と木曜日。朝8時までに出してください。\n・びん・かん・ペットボトル：第2・第4 水曜日。\n・前の日の夜には出さないでください。カラスが袋を破ります。\n・大きな家具などの粗大ごみは、ここに置かないでください。テスト市への申し込み（有料）が必要です。\n分からないことは、テスト不動産（03-0000-0000、平日9時〜18時）までご連絡ください。",
+   "output": "ハイツTに住んでいる皆さんへ\nごみの出し方についてのお願い\n\n最近、ごみを集める日ではない日に、ごみが出されています。次のルールを守ってください。\n\n・燃やすごみ：毎週 月曜日と木曜日。朝8時までに出してください。\n・びん・かん・ペットボトル：第2・第4 水曜日（その月の2回目と4回目の水曜日）。\n・ごみを出す日の前の日の夜には、出さないでください。カラスがごみの袋を破ります。\n・大きな家具などの大きなごみは、ここに置かないでください。テスト市に申し込んでください。お金がかかります。\n\n分からないことは、テスト不動産に電話してください。\n電話番号：03-0000-0000\n電話できる時間：平日9時〜18時"
+  },
+  {
+   "id": "C-N2-1",
+   "condition": "C",
+   "startedAt": "2026-11-01T03:45:24.291Z",
+   "exitCode": 0,
+   "wallSeconds": 6,
+   "model": "gpt-6.1-sol",
+   "usage": {
+    "input_tokens": 15261,
+    "cached_input_tokens": 12288,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 180,
+    "reasoning_output_tokens": 0
+   },
+   "prompt": "賃貸マンションの管理会社（テスト不動産）を経営しています。日本語に慣れていない入居者の方にも分かるように、このお知らせを「やさしい日本語」に書き直してください。日付・曜日・時刻・電話番号は変えないでください。原文にないことは足さないでください。書き直した文だけを出してください。\n\n---（原文）---\nハイツT 入居者の皆さまへ\n排水管清掃のお知らせ\n\n日時：11月18日（水）10時〜15時\n作業員が部屋の中に入り、台所・浴室・洗面所の排水管を清掃します（1部屋15分ほど）。\n・台所の流しの下と、洗面台の下の物を出しておいてください。\n・その時間に家にいられない方は、11月13日（金）までにテスト不動産へご連絡ください。\n費用はかかりません。\nテスト不動産 03-0000-0000（平日9時〜18時）",
+   "output": "ハイツTに住んでいる皆さんへ\n水が流れる管をそうじします\n\n日時：11月18日（水）10時〜15時\n\nそうじをする人が部屋に入ります。\n台所・お風呂・洗面所の、水が流れる管をそうじします。\n1つの部屋のそうじに、15分くらいかかります。\n\n・台所の流しの下と、洗面台の下にある物を、出しておいてください。\n・そうじの時間に家にいない人は、11月13日（金）までにテスト不動産に連絡してください。\n\nお金はかかりません。\n\nテスト不動産 03-0000-0000（平日9時〜18時）"
+  },
+  {
+   "id": "C-N2-2",
+   "condition": "C",
+   "startedAt": "2026-11-01T03:45:27.349Z",
+   "exitCode": 0,
+   "wallSeconds": 7.6,
+   "model": "gpt-6.1-sol",
+   "usage": {
+    "input_tokens": 14337,
+    "cached_input_tokens": 12288,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 195,
+    "reasoning_output_tokens": 0
+   },
+   "prompt": "賃貸マンションの管理会社（テスト不動産）を経営しています。日本語に慣れていない入居者の方にも分かるように、このお知らせを「やさしい日本語」に書き直してください。日付・曜日・時刻・電話番号は変えないでください。原文にないことは足さないでください。書き直した文だけを出してください。\n\n---（原文）---\nハイツT 入居者の皆さまへ\n排水管清掃のお知らせ\n\n日時：11月18日（水）10時〜15時\n作業員が部屋の中に入り、台所・浴室・洗面所の排水管を清掃します（1部屋15分ほど）。\n・台所の流しの下と、洗面台の下の物を出しておいてください。\n・その時間に家にいられない方は、11月13日（金）までにテスト不動産へご連絡ください。\n費用はかかりません。\nテスト不動産 03-0000-0000（平日9時〜18時）",
+   "output": "ハイツTに住んでいる皆さんへ\n水が流れる管をそうじします\n\n日時：11月18日（水）10時〜15時\n\nそうじをする人が部屋に入ります。\n台所・お風呂・顔や手を洗う場所の、水が流れる管をそうじします。\n1つの部屋のそうじに、15分くらいかかります。\n\n・台所の流しの下と、顔や手を洗う洗面台の下にある物を、出しておいてください。\n・そうじの時間に家にいることができない人は、11月13日（金）までにテスト不動産に連絡してください。\n\nお金はかかりません。\n\nテスト不動産\n電話：03-0000-0000（平日9時〜18時）"
+  },
+  {
+   "id": "R-N1-en-1",
+   "condition": "R",
+   "startedAt": "2026-11-01T03:46:02.471Z",
+   "exitCode": 0,
+   "wallSeconds": 5,
+   "model": "gpt-6.1-sol",
+   "usage": {
+    "input_tokens": 14318,
+    "cached_input_tokens": 12288,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 199,
+    "reasoning_output_tokens": 0
+   },
+   "prompt": "次の文章を日本語に翻訳してください。意味を変えず、日付・曜日・時刻・数字は正確に。翻訳だけを出してください。\n\nTo All Residents of Heights T\nPlease Follow the Garbage Rules\n\nRecently, garbage has been put out on days when it is not collected. Please follow these rules.\n\n・Burnable garbage: Every Monday and Thursday. Put it out by 8 a.m.\n・Glass bottles, cans, and plastic bottles: The 2nd and 4th Wednesdays.\n・Do not put garbage out the night before. Crows tear open the bags.\n・Do not leave large items, such as large furniture, here. You must apply to Test City for collection. There is a fee.\n\nIf you have any questions, please contact Test Real Estate (03-0000-0000, weekdays 9 a.m.–6 p.m.).",
+   "output": "ハイツTにお住まいの皆様へ\nごみ出しのルールを守ってください\n\n最近、収集日以外の日にごみが出されています。次のルールを守ってください。\n\n・燃やせるごみ：毎週月曜日と木曜日。午前8時までに出してください。\n・ガラスびん・缶・ペットボトル：第2・第4水曜日。\n・前日の夜にごみを出さないでください。カラスが袋を破ってしまいます。\n・大型家具などの粗大ごみをここに置かないでください。収集にはテスト市への申し込みが必要です。料金がかかります。\n\nご不明な点は、テスト不動産（03-0000-0000、平日午前9時～午後6時）までお問い合わせください。"
+  },
+  {
+   "id": "R-N1-en-2",
+   "condition": "R",
+   "startedAt": "2026-11-01T03:46:02.475Z",
+   "exitCode": 0,
+   "wallSeconds": 6,
+   "model": "gpt-6.1-sol",
+   "usage": {
+    "input_tokens": 15203,
+    "cached_input_tokens": 12288,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 196,
+    "reasoning_output_tokens": 0
+   },
+   "prompt": "次の文章を日本語に翻訳してください。意味を変えず、日付・曜日・時刻・数字は正確に。翻訳だけを出してください。\n\nTo All Residents of Heights T\nPlease Follow the Garbage Disposal Rules\n\nRecently, garbage has been put out on days when it is not collected. Please follow these rules.\n\n・Burnable garbage: Every Monday and Thursday. Put it out by 8:00 a.m.\n・Glass bottles, cans, and plastic bottles: The 2nd and 4th Wednesday of each month.\n・Do not put garbage out the night before collection. Crows tear open the bags.\n・Do not leave large items, such as large furniture, here. You must apply to Test City for collection. There is a fee.\n\nIf you have any questions, please contact Test Real Estate (03-0000-0000, weekdays from 9:00 a.m. to 6:00 p.m.).",
+   "output": "ハイツTにお住まいの皆様へ\nごみ出しのルールを守ってください\n\n最近、収集日以外の日にごみが出されています。以下のルールを守ってください。\n\n・燃えるごみ：毎週月曜日・木曜日。午前8時までに出してください。\n・びん・缶・ペットボトル：毎月第2・第4水曜日。\n・収集日の前夜にごみを出さないでください。カラスが袋を破ってしまいます。\n・大型家具などの大きなものをここに置かないでください。収集にはテスト市への申し込みが必要です。有料です。\n\nご不明な点は、テスト不動産（03-0000-0000、平日午前9時～午後6時）までお問い合わせください。"
+  },
+  {
+   "id": "R-N1-vi-1",
+   "condition": "R",
+   "startedAt": "2026-11-01T03:46:07.489Z",
+   "exitCode": 0,
+   "wallSeconds": 5.8,
+   "model": "gpt-6.1-sol",
+   "usage": {
+    "input_tokens": 14319,
+    "cached_input_tokens": 12288,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 187,
+    "reasoning_output_tokens": 0
+   },
+   "prompt": "次の文章を日本語に翻訳してください。意味を変えず、日付・曜日・時刻・数字は正確に。翻訳だけを出してください。\n\nKính gửi tất cả cư dân của ハイツT\nĐề nghị về cách đổ rác\n\nGần đây, có rác được mang ra vào những ngày không thu gom. Xin hãy làm theo các quy định sau.\n・Rác đốt được: Thứ Hai và thứ Năm hằng tuần. Hãy mang rác ra trước 8 giờ sáng.\n・Chai thủy tinh, lon và chai nhựa PET: Thứ Tư của tuần thứ 2 và thứ 4 trong tháng.\n・Không mang rác ra từ tối hôm trước. Quạ sẽ xé túi rác.\n・Không để rác cồng kềnh như đồ nội thất lớn ở đây. Cần đăng ký với thành phố テスト市 (có thu phí).\nNếu có điều gì chưa rõ, xin liên hệ テスト不動産 (03-0000-0000, các ngày trong tuần từ 9 giờ đến 18 giờ).",
+   "output": "ハイツTの居住者の皆様へ\nごみの出し方についてのお願い\n\n最近、収集日以外の日にごみが出されています。以下のルールを守ってください。\n・燃えるごみ：毎週月曜日と木曜日。午前8時までに出してください。\n・ガラスびん・缶・ペットボトル：毎月第2・第4水曜日。\n・前日の夜からごみを出さないでください。カラスがごみ袋を破ります。\n・大型家具などの粗大ごみをここに置かないでください。テスト市への申し込みが必要です（有料）。\nご不明な点は、テスト不動産（03-0000-0000、平日9時～18時）までお問い合わせください。"
+  },
+  {
+   "id": "R-N1-vi-2",
+   "condition": "R",
+   "startedAt": "2026-11-01T03:46:07.834Z",
+   "exitCode": 0,
+   "wallSeconds": 7.5,
+   "model": "gpt-6.1-sol",
+   "usage": {
+    "input_tokens": 14321,
+    "cached_input_tokens": 12288,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 190,
+    "reasoning_output_tokens": 0
+   },
+   "prompt": "次の文章を日本語に翻訳してください。意味を変えず、日付・曜日・時刻・数字は正確に。翻訳だけを出してください。\n\nKính gửi tất cả cư dân ハイツT\nThông báo về cách bỏ rác\n\nGần đây, có rác được bỏ vào những ngày không thu gom. Vui lòng tuân thủ các quy định sau.\n・Rác đốt được: Thứ Hai và thứ Năm hằng tuần. Vui lòng bỏ rác trước 8 giờ sáng.\n・Chai thủy tinh, lon và chai nhựa PET: Thứ Tư của tuần thứ 2 và thứ 4 trong tháng.\n・Không bỏ rác vào đêm hôm trước. Quạ sẽ làm rách túi rác.\n・Không để rác cồng kềnh như đồ nội thất lớn ở đây. Cần đăng ký với thành phố テスト (có thu phí).\nNếu có điều gì chưa rõ, vui lòng liên hệ với テスト不動産 (03-0000-0000, các ngày trong tuần từ 9 giờ đến 18 giờ).",
+   "output": "ハイツTの居住者の皆様へ\nごみの出し方についてのお知らせ\n\n最近、収集日以外の日にごみが出されています。以下のルールをお守りください。\n・燃えるごみ：毎週月曜日と木曜日。午前8時までに出してください。\n・びん・缶・ペットボトル：毎月第2・第4水曜日。\n・前日の夜にごみを出さないでください。カラスがごみ袋を破ってしまいます。\n・大型家具などの粗大ごみをここに置かないでください。テスト市への申し込みが必要です（有料）。\nご不明な点がございましたら、テスト不動産（03-0000-0000、平日9時～18時）までお問い合わせください。"
+  },
+  {
+   "id": "R-N1-zh-1",
+   "condition": "R",
+   "startedAt": "2026-11-01T03:46:02.476Z",
+   "exitCode": 0,
+   "wallSeconds": 30.2,
+   "model": "gpt-6.1-sol",
+   "usage": {
+    "input_tokens": 14273,
+    "cached_input_tokens": 14080,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 188,
+    "reasoning_output_tokens": 0
+   },
+   "prompt": "次の文章を日本語に翻訳してください。意味を変えず、日付・曜日・時刻・数字は正確に。翻訳だけを出してください。\n\nハイツT 全体住户：\n关于垃圾投放的提醒\n\n最近，有人在非收集日投放垃圾。请遵守以下规定。\n・可燃垃圾：每周星期一和星期四。请在早上8点前投放。\n・玻璃瓶、金属罐、塑料饮料瓶：每月第2、第4个星期三。\n・请不要在前一天晚上投放。乌鸦会啄破垃圾袋。\n・大型家具等大件垃圾，请不要放在这里。需要向テスト市申请（收费）。\n如有不明白的地方，请联系テスト不動産（03-0000-0000，工作日9点〜18点）。",
+   "output": "ハイツT 入居者の皆様へ\nごみ出しについてのお願い\n\n最近、収集日以外にごみが出されています。以下のルールをお守りください。\n・燃えるごみ：毎週月曜日と木曜日。朝8時までに出してください。\n・ガラスびん、金属缶、ペットボトル：毎月第2・第4水曜日。\n・前日の夜には出さないでください。カラスがごみ袋をつついて破ってしまいます。\n・大型家具などの粗大ごみは、ここに置かないでください。テスト市への申し込みが必要です（有料）。\nご不明な点は、テスト不動産（03-0000-0000、平日9時〜18時）までお問い合わせください。"
+  },
+  {
+   "id": "R-N1-zh-2",
+   "condition": "R",
+   "startedAt": "2026-11-01T03:46:02.478Z",
+   "exitCode": 0,
+   "wallSeconds": 5.4,
+   "model": "gpt-6.1-sol",
+   "usage": {
+    "input_tokens": 14274,
+    "cached_input_tokens": 12288,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 196,
+    "reasoning_output_tokens": 0
+   },
+   "prompt": "次の文章を日本語に翻訳してください。意味を変えず、日付・曜日・時刻・数字は正確に。翻訳だけを出してください。\n\n致ハイツT全体住户\n关于垃圾投放的提醒\n\n最近，有人在非收集日投放垃圾。请遵守以下规则。\n・可燃垃圾：每周星期一和星期四。请在早上8点前投放。\n・玻璃瓶、金属罐、塑料饮料瓶：每月第2、第4个星期三。\n・请不要在前一天晚上投放。乌鸦会啄破垃圾袋。\n・大型家具等大件垃圾，请不要放在这里。需要向テスト市申请（收费）。\n如有不明白的地方，请联系テスト不動産（03-0000-0000，工作日9点〜18点）。",
+   "output": "ハイツTの入居者の皆様へ\nごみ出しに関するお願い\n\n最近、収集日以外の日にごみが出されています。以下のルールをお守りください。\n・燃えるごみ：毎週月曜日と木曜日。朝8時までに出してください。\n・ガラスびん、金属缶、ペットボトル：毎月第2・第4水曜日。\n・前日の夜には出さないでください。カラスがごみ袋をつついて破ってしまいます。\n・大型家具などの粗大ごみは、ここに置かないでください。テスト市への申し込みが必要です（有料）。\nご不明な点がありましたら、テスト不動産（03-0000-0000、平日9時〜18時）までご連絡ください。"
+  },
+  {
+   "id": "R-N2-en-1",
+   "condition": "R",
+   "startedAt": "2026-11-01T03:46:08.469Z",
+   "exitCode": 0,
+   "wallSeconds": 5.6,
+   "model": "gpt-6.1-sol",
+   "usage": {
+    "input_tokens": 14252,
+    "cached_input_tokens": 12288,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 185,
+    "reasoning_output_tokens": 0
+   },
+   "prompt": "次の文章を日本語に翻訳してください。意味を変えず、日付・曜日・時刻・数字は正確に。翻訳だけを出してください。\n\nTo All Residents of Heights T\nNotice of Drainpipe Cleaning\n\nDate and time: November 18 (Wednesday), 10:00–15:00\n\nWorkers will enter your home to clean the drainpipes in the kitchen, bathroom, and washbasin area. The work will take about 15 minutes per home.\n\n・Please remove all items from under the kitchen sink and washbasin in advance.\n・If you cannot be home during this time, please contact Test Real Estate by November 13 (Friday).\n\nThere is no charge.\n\nTest Real Estate: 03-0000-0000 (Weekdays, 9:00–18:00)",
+   "output": "ハイツTにお住まいの皆様へ\n排水管清掃のお知らせ\n\n日時：11月18日（水曜日）10:00～15:00\n\n作業員がご自宅に入り、キッチン・浴室・洗面所の排水管を清掃します。作業時間は1戸あたり約15分です。\n\n・キッチンのシンク下および洗面台下の物は、事前にすべて取り出しておいてください。\n・上記の時間帯にご在宅いただけない場合は、11月13日（金曜日）までにテスト不動産へご連絡ください。\n\n費用はかかりません。\n\nテスト不動産：03-0000-0000（平日9:00～18:00）"
+  },
+  {
+   "id": "R-N2-en-2",
+   "condition": "R",
+   "startedAt": "2026-11-01T03:46:13.336Z",
+   "exitCode": 0,
+   "wallSeconds": 5.9,
+   "model": "gpt-6.1-sol",
+   "usage": {
+    "input_tokens": 14246,
+    "cached_input_tokens": 12288,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 177,
+    "reasoning_output_tokens": 0
+   },
+   "prompt": "次の文章を日本語に翻訳してください。意味を変えず、日付・曜日・時刻・数字は正確に。翻訳だけを出してください。\n\nTo All Residents of Heights T\nNotice of Drain Cleaning\n\nDate and time: November 18 (Wednesday), 10:00–15:00\n\nWorkers will enter your home to clean the drain pipes in the kitchen, bathroom, and washroom. This will take about 15 minutes per home.\n\n・Please remove all items from under the kitchen sink and the washroom sink.\n・If you cannot be home during this time, please contact Test Real Estate by November 13 (Friday).\n\nThere is no charge.\n\nTest Real Estate\n03-0000-0000 (Weekdays, 9:00–18:00)",
+   "output": "ハイツTにお住まいの皆様へ\n排水管清掃のお知らせ\n\n日時：11月18日（水曜日）10:00～15:00\n\n作業員が各住戸に入り、台所・浴室・洗面所の排水管を清掃します。作業時間は1戸あたり約15分です。\n\n・台所のシンク下および洗面台下の物をすべて取り出しておいてください。\n・この時間帯にご在宅いただけない場合は、11月13日（金曜日）までにテスト不動産へご連絡ください。\n\n費用はかかりません。\n\nテスト不動産\n03-0000-0000（平日9:00～18:00）"
+  },
+  {
+   "id": "R-N2-vi-1",
+   "condition": "R",
+   "startedAt": "2026-11-01T03:46:19.170Z",
+   "exitCode": 0,
+   "wallSeconds": 5.1,
+   "model": "gpt-6.1-sol",
+   "usage": {
+    "input_tokens": 14304,
+    "cached_input_tokens": 12288,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 172,
+    "reasoning_output_tokens": 0
+   },
+   "prompt": "次の文章を日本語に翻訳してください。意味を変えず、日付・曜日・時刻・数字は正確に。翻訳だけを出してください。\n\nKính gửi quý cư dân ハイツT\nThông báo vệ sinh đường ống thoát nước\n\nThời gian: Ngày 18 tháng 11 (thứ Tư), từ 10 giờ đến 15 giờ\nNhân viên sẽ vào căn hộ để vệ sinh đường ống thoát nước ở bếp, phòng tắm và khu vực bồn rửa mặt (khoảng 15 phút mỗi căn hộ).\n・Vui lòng lấy hết đồ bên dưới bồn rửa bát và bồn rửa mặt ra trước.\n・Nếu không thể ở nhà vào thời gian trên, vui lòng liên hệ với テスト不動産 chậm nhất vào ngày 13 tháng 11 (thứ Sáu).\nKhông mất phí.\nテスト不動産 03-0000-0000 (các ngày trong tuần, từ 9 giờ đến 18 giờ)",
+   "output": "ハイツTにお住まいの皆様へ\n排水管清掃のお知らせ\n\n日時：11月18日（水）10時～15時\n作業員が各住戸に入り、キッチン・浴室・洗面所の排水管を清掃します（1戸あたり約15分）。\n・事前に、キッチンのシンク下と洗面台下の物をすべて取り出しておいてください。\n・上記の時間帯にご在宅いただけない場合は、11月13日（金）までにテスト不動産へご連絡ください。\n費用はかかりません。\nテスト不動産 03-0000-0000（平日9時～18時）"
+  },
+  {
+   "id": "R-N2-vi-2",
+   "condition": "R",
+   "startedAt": "2026-11-01T03:46:19.189Z",
+   "exitCode": 0,
+   "wallSeconds": 5.4,
+   "model": "gpt-6.1-sol",
+   "usage": {
+    "input_tokens": 14306,
+    "cached_input_tokens": 12288,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 171,
+    "reasoning_output_tokens": 0
+   },
+   "prompt": "次の文章を日本語に翻訳してください。意味を変えず、日付・曜日・時刻・数字は正確に。翻訳だけを出してください。\n\nKính gửi tất cả cư dân Ha Heights T\nThông báo vệ sinh đường ống thoát nước\n\nThời gian: Ngày 18 tháng 11 (Thứ Tư), từ 10 giờ đến 15 giờ\nNhân viên sẽ vào từng căn hộ để vệ sinh đường ống thoát nước ở bếp, phòng tắm và khu vực bồn rửa mặt (khoảng 15 phút mỗi căn hộ).\n・Vui lòng lấy hết đồ ở dưới bồn rửa bát và dưới bồn rửa mặt ra trước.\n・Nếu không thể ở nhà trong thời gian này, vui lòng liên hệ với Công ty bất động sản Test trước hoặc trong ngày 13 tháng 11 (Thứ Sáu).\nKhông mất phí.\nCông ty bất động sản Test 03-0000-0000 (các ngày trong tuần, từ 9 giờ đến 18 giờ)",
+   "output": "Ha Heights Tにお住まいの皆様へ\n排水管清掃のお知らせ\n\n日時：11月18日（水曜日）10時から15時まで\n作業員が各住戸に入り、台所・浴室・洗面所の排水管を清掃します（1住戸あたり約15分）。\n・事前に、台所の流し台の下と洗面台の下にある物をすべて取り出してください。\n・この時間帯にご在宅いただけない場合は、11月13日（金曜日）までにTest不動産へご連絡ください。\n費用はかかりません。\nTest不動産 03-0000-0000（平日9時から18時まで）"
+  },
+  {
+   "id": "R-N2-zh-1",
+   "condition": "R",
+   "startedAt": "2026-11-01T03:46:14.029Z",
+   "exitCode": 0,
+   "wallSeconds": 5.1,
+   "model": "gpt-6.1-sol",
+   "usage": {
+    "input_tokens": 14254,
+    "cached_input_tokens": 12288,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 165,
+    "reasoning_output_tokens": 0
+   },
+   "prompt": "次の文章を日本語に翻訳してください。意味を変えず、日付・曜日・時刻・数字は正確に。翻訳だけを出してください。\n\nハイツT 各位住户：\n排水管清洗通知\n\n日期及时间：11月18日（周三）10时〜15时\n工作人员将进入室内，清洗厨房、浴室和洗漱区的排水管（每户约15分钟）。\n・请提前取出厨房水槽下方和洗手台下方的物品。\n・如您在上述时间无法在家，请在11月13日（周五）之前联系テスト不動産。\n无需支付费用。\nテスト不動産 03-0000-0000（工作日9时〜18时）",
+   "output": "ハイツT ご入居者各位\n排水管清掃のお知らせ\n\n日時：11月18日（水）10時〜15時\n作業員が室内に入り、キッチン、浴室、洗面所の排水管を清掃します（1戸あたり約15分）。\n・キッチンのシンク下および洗面台下の物品を事前に取り出してください。\n・上記の時間帯にご在宅いただけない場合は、11月13日（金）までにテスト不動産へご連絡ください。\n費用のお支払いは不要です。\nテスト不動産 03-0000-0000（平日9時〜18時）"
+  },
+  {
+   "id": "R-N2-zh-2",
+   "condition": "R",
+   "startedAt": "2026-11-01T03:46:15.312Z",
+   "exitCode": 0,
+   "wallSeconds": 5.6,
+   "model": "gpt-6.1-sol",
+   "usage": {
+    "input_tokens": 14252,
+    "cached_input_tokens": 12288,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 169,
+    "reasoning_output_tokens": 0
+   },
+   "prompt": "次の文章を日本語に翻訳してください。意味を変えず、日付・曜日・時刻・数字は正確に。翻訳だけを出してください。\n\n致ハイツT全体住户\n排水管清洗通知\n\n日期和时间：11月18日（水）10時〜15時\n工作人员将进入室内，清洗厨房、浴室和洗漱区的排水管（每户约15分钟）。\n・请提前取出厨房水槽下方和洗手台下方的物品。\n・如果您在上述时间无法在家，请在11月13日（金）之前联系テスト不動産。\n无需支付费用。\nテスト不動産 03-0000-0000（工作日9時〜18時）",
+   "output": "ハイツTの全入居者の皆様へ\n排水管清掃のお知らせ\n\n日時：11月18日（水）10時〜15時\n作業員が室内に入り、キッチン・浴室・洗面所の排水管を清掃します（1戸あたり約15分）。\n・キッチンのシンク下と洗面台下の物品を事前に取り出しておいてください。\n・上記の時間帯にご在宅いただけない場合は、11月13日（金）までにテスト不動産へご連絡ください。\n費用のお支払いは不要です。\nテスト不動産 03-0000-0000（平日9時〜18時）"
+  },
+  {
+   "id": "R-N3-en-1",
+   "condition": "R",
+   "startedAt": "2026-11-01T03:46:20.897Z",
+   "exitCode": 0,
+   "wallSeconds": 5.3,
+   "model": "gpt-6.1-sol",
+   "usage": {
+    "input_tokens": 15136,
+    "cached_input_tokens": 12288,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 140,
+    "reasoning_output_tokens": 0
+   },
+   "prompt": "次の文章を日本語に翻訳してください。意味を変えず、日付・曜日・時刻・数字は正確に。翻訳だけを出してください。\n\nTo All Residents of Heights T\nPlease Keep Noise Down\n\nWe have received concerns about voices and music late at night.\nSound travels easily between rooms next to each other and on the floors above and below in this building.\nPlease be especially quiet from 10 p.m. to 7 a.m.\nPlease also avoid long conversations on balconies and in hallways.\n\nTest Real Estate 03-0000-0000 (Weekdays, 9 a.m.–6 p.m.)",
+   "output": "ハイツTにお住まいの皆様へ\n騒音にご配慮ください\n\n深夜の話し声や音楽について、ご相談が寄せられています。\n当建物では、隣室や上下階に音が伝わりやすくなっています。\n特に午後10時から午前7時までは、静かにお過ごしください。\nまた、バルコニーや廊下での長時間の会話もお控えください。\n\nテスト不動産 03-0000-0000（平日 午前9時～午後6時）"
+  },
+  {
+   "id": "R-N3-en-2",
+   "condition": "R",
+   "startedAt": "2026-11-01T03:46:24.269Z",
+   "exitCode": 0,
+   "wallSeconds": 4.9,
+   "model": "gpt-6.1-sol",
+   "usage": {
+    "input_tokens": 14210,
+    "cached_input_tokens": 12288,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 148,
+    "reasoning_output_tokens": 0
+   },
+   "prompt": "次の文章を日本語に翻訳してください。意味を変えず、日付・曜日・時刻・数字は正確に。翻訳だけを出してください。\n\nTo All Residents of Heights T\nPlease Keep Noise Down\n\nWe have received concerns about voices and music being heard late at night.\nSound travels easily to the rooms next door, above, and below in this building.\nPlease be especially quiet from 10 p.m. to 7 a.m.\nPlease also avoid long conversations on balconies or in hallways.\n\nTest Real Estate 03-0000-0000 (Weekdays 9:00–18:00)",
+   "output": "ハイツTにお住まいの皆様へ\n騒音を控えていただくようお願いいたします\n\n深夜に話し声や音楽が聞こえるとのご相談が寄せられています。\nこの建物では、隣や上下の部屋に音が伝わりやすくなっています。\n午後10時から午前7時までは、特に静かにお過ごしください。\nまた、バルコニーや廊下での長時間の会話もお控えください。\n\nテスト不動産 03-0000-0000（平日9:00～18:00）"
+  },
+  {
+   "id": "R-N3-vi-1",
+   "condition": "R",
+   "startedAt": "2026-11-01T03:46:29.158Z",
+   "exitCode": 0,
+   "wallSeconds": 5.1,
+   "model": "gpt-6.1-sol",
+   "usage": {
+    "input_tokens": 14247,
+    "cached_input_tokens": 12288,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 141,
+    "reasoning_output_tokens": 0
+   },
+   "prompt": "次の文章を日本語に翻訳してください。意味を変えず、日付・曜日・時刻・数字は正確に。翻訳だけを出してください。\n\nKính gửi tất cả cư dân ハイツT\nĐề nghị giữ yên tĩnh trong sinh hoạt\n\nChúng tôi đã nhận được phản ánh về tiếng nói chuyện và tiếng nhạc vào đêm muộn.\nDo kết cấu của tòa nhà, âm thanh dễ truyền sang phòng bên cạnh, phòng trên và phòng dưới.\nTừ 10 giờ tối đến 7 giờ sáng, xin đặc biệt giữ yên tĩnh.\nXin cũng hạn chế nói chuyện lâu ở ban công hoặc hành lang.\n\nテスト不動産 03-0000-0000（các ngày trong tuần, 9 giờ〜18 giờ）",
+   "output": "ハイツTの入居者の皆様へ\n生活音へのご配慮のお願い\n\n深夜の話し声や音楽についての苦情が寄せられています。\n建物の構造上、音が隣室や上下の部屋に伝わりやすくなっています。\n午後10時から午前7時までは、特に静かにお過ごしください。\nまた、ベランダや廊下での長時間の会話もお控えください。\n\nテスト不動産 03-0000-0000（平日、9時〜18時）"
+  },
+  {
+   "id": "R-N3-vi-2",
+   "condition": "R",
+   "startedAt": "2026-11-01T03:46:31.793Z",
+   "exitCode": 0,
+   "wallSeconds": 7.1,
+   "model": "gpt-6.1-sol",
+   "usage": {
+    "input_tokens": 14246,
+    "cached_input_tokens": 12288,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 138,
+    "reasoning_output_tokens": 0
+   },
+   "prompt": "次の文章を日本語に翻訳してください。意味を変えず、日付・曜日・時刻・数字は正確に。翻訳だけを出してください。\n\nKính gửi tất cả cư dân ハイツT\nĐề nghị giữ yên tĩnh trong sinh hoạt\n\nChúng tôi đã nhận được phản ánh về tiếng nói chuyện và tiếng nhạc vào đêm khuya.\nDo kết cấu của tòa nhà, âm thanh dễ truyền sang phòng bên cạnh, phòng trên và phòng dưới.\nTừ 10 giờ tối đến 7 giờ sáng, xin đặc biệt giữ yên tĩnh.\nXin cũng hạn chế nói chuyện lâu ở ban công hoặc hành lang.\nテスト不動産 03-0000-0000（ngày thường từ 9 giờ đến 18 giờ）",
+   "output": "ハイツTの居住者の皆様へ\n生活音に関するお願い\n\n深夜の話し声や音楽についての苦情が寄せられています。\n建物の構造上、音が隣室や上下の部屋に伝わりやすくなっています。\n午後10時から午前7時までは、特に静かにお過ごしください。\nまた、ベランダや廊下での長時間の会話もお控えください。\nテスト不動産 03-0000-0000（平日9時から18時まで）"
+  },
+  {
+   "id": "R-N3-zh-1",
+   "condition": "R",
+   "startedAt": "2026-11-01T03:46:24.633Z",
+   "exitCode": 0,
+   "wallSeconds": 7.6,
+   "model": "gpt-6.1-sol",
+   "usage": {
+    "input_tokens": 15153,
+    "cached_input_tokens": 12288,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 152,
+    "reasoning_output_tokens": 0
+   },
+   "prompt": "次の文章を日本語に翻訳してください。意味を変えず、日付・曜日・時刻・数字は正確に。翻訳だけを出してください。\n\n致ハイツT全体住户\n关于生活噪音的提醒\n\n我们收到反映，有人在深夜听到说话声和音乐声。\n这栋楼的房屋结构容易让声音传到隔壁和楼上楼下的房间。\n夜间10时至早上7时，请特别注意保持安静。\n也请尽量不要在阳台或走廊长时间交谈。\nテスト不動産 03-0000-0000（工作日9时〜18时）",
+   "output": "ハイツTにお住まいの皆様へ\n生活騒音についてのお願い\n\n深夜に話し声や音楽が聞こえるとのご連絡をいただいております。\nこの建物は構造上、隣室や上下階の部屋に音が伝わりやすくなっています。\n午後10時から午前7時までは、特に静かにお過ごしいただくようお願いいたします。\nまた、ベランダや廊下での長時間の会話もできるだけお控えください。\nテスト不動産 03-0000-0000（平日9時〜18時）"
+  },
+  {
+   "id": "R-N3-zh-2",
+   "condition": "R",
+   "startedAt": "2026-11-01T03:46:26.197Z",
+   "exitCode": 0,
+   "wallSeconds": 5.6,
+   "model": "gpt-6.1-sol",
+   "usage": {
+    "input_tokens": 14228,
+    "cached_input_tokens": 12288,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 156,
+    "reasoning_output_tokens": 0
+   },
+   "prompt": "次の文章を日本語に翻訳してください。意味を変えず、日付・曜日・時刻・数字は正確に。翻訳だけを出してください。\n\n致ハイツT全体住户\n关于生活噪音的提醒\n\n我们收到住户反映，深夜能听到说话声或音乐声。\n本楼的声音容易传到隔壁和楼上楼下的房间。\n夜间10点至早上7点，请特别注意保持安静。\n也请尽量不要在阳台或走廊长时间交谈。\nテスト不動産 03-0000-0000（工作日9点〜18点）",
+   "output": "ハイツTの入居者の皆様へ\n生活騒音についてのお願い\n\n入居者の方から、深夜に話し声や音楽が聞こえるとのご連絡をいただいております。\n本建物は、隣室や上下階の部屋に音が伝わりやすくなっております。\n夜間22時から朝7時までは、特に静かにお過ごしいただくようお願いいたします。\nまた、ベランダや廊下での長時間の会話もできるだけお控えください。\nテスト不動産 03-0000-0000（平日9時〜18時）"
+  }
+ ],
+ "aggregates": [
+  {
+   "condition": "A",
+   "n": 3,
+   "wallSecondsMin": 9.2,
+   "wallSecondsMax": 12.5,
+   "models": [
+    "gpt-6.1-sol"
+   ]
+  },
+  {
+   "condition": "B",
+   "n": 18,
+   "wallSecondsMin": 5,
+   "wallSecondsMax": 8.7,
+   "models": [
+    "gpt-6.1-sol"
+   ]
+  },
+  {
+   "condition": "C",
+   "n": 4,
+   "wallSecondsMin": 5.8,
+   "wallSecondsMax": 7.6,
+   "models": [
+    "gpt-6.1-sol"
+   ]
+  },
+  {
+   "condition": "R",
+   "n": 18,
+   "wallSecondsMin": 4.9,
+   "wallSecondsMax": 30.2,
+   "models": [
+    "gpt-6.1-sol"
+   ]
+  }
+ ]
+}

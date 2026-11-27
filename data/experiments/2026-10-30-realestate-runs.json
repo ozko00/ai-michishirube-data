@@ -1,0 +1,912 @@
+{
+ "_publication": {
+  "dataset": "AI検証データ集（AIみちしるべ）",
+  "record": "2026-10-30-realestate-runs.json",
+  "url": "https://ai.sanvia.co.jp/data/experiments/2026-10-30-realestate-runs.json",
+  "index": "https://ai.sanvia.co.jp/data#d-2026-10-30-realestate-runs",
+  "articles": [
+   {
+    "title": "不動産の営業ロープレをAIで練習する｜お客様役と評価を21回試した結果とプロンプト例",
+    "url": "https://ai.sanvia.co.jp/articles/real-estate-roleplay-ai"
+   }
+  ],
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "attribution": "AIみちしるべ（株式会社SANVIA） https://ai.sanvia.co.jp/data",
+  "notes": [
+   "入力に使った会社・人・物件・住所・電話番号は、検証のために作った架空のものです。",
+   "AI の出力は、誤りを含めて手を加えずに載せています。出力が引用している法令・公的資料・ウェブページの文は、それぞれの出典の権利に従います。",
+   "この _publication の欄と下の masked 以外は、元の記録のままです。"
+  ],
+  "masked": {
+   "作業フォルダのパス": "1か所"
+  }
+ },
+ "title": "Real-estate sales role-play with AI (不動産の営業ロープレの相手役・評価役) via codex exec (ChatGPT sign-in), fictional property and customer",
+ "generatedAt": "2026-10-30T04:06:57.314Z",
+ "script": "scripts/experiments/roleplay-runs.mjs",
+ "rawLogDir": "[作業フォルダ]/experiments/re-1030/logs",
+ "inputsAreFictional": true,
+ "environment": {
+  "date": "2026-10-30",
+  "timezone": "Asia/Tokyo",
+  "os": "Linux 6.12.94+ x64",
+  "node": "v24.22.1",
+  "codexCli": "codex-cli 0.163.0",
+  "auth": "ChatGPT sign-in (codex login status: \"Logged in using ChatGPT\")",
+  "modelSelection": "not set (no -m, no model in config.toml) = Codex default",
+  "sandbox": "read-only",
+  "workdir": "empty temporary directory per conversation (--skip-git-repo-check)",
+  "timeout": "timeout 300",
+  "usageNote": "B turns use codex exec resume; usage in turn.completed is cumulative for the thread",
+  "modelsRecorded": [
+   "gpt-6.1-sol"
+  ],
+  "effortRecorded": [
+   null
+  ]
+ },
+ "tasks": {
+  "A": {
+   "name": "素朴な依頼（「ロープレの相手になって」だけ）",
+   "prompt": "不動産会社を経営しています。新人の営業担当者の接客ロープレの練習相手になってください。あなたはお客様役をお願いします。"
+  },
+  "B": {
+   "name": "物件資料・お客様の設定・ルールつきの賃貸の来店ロープレ（4往復。台本の担当者の発言に資料と違う説明2つ）",
+   "turns": [
+    "あなたは不動産会社（テスト不動産 賃貸仲介）の社員研修の相手役です。賃貸のお部屋探しで来店したお客様の役を演じてください。今日は2026年10月30日（金）です。\n\n---（物件資料）---\n・ハイツT 201号室：1K（25㎡）、2階建ての2階、築18年、南向き\n・家賃6万8千円、管理費5千円、敷金1か月・礼金1か月\n・最寄り駅から道路距離720m（徒歩9分）\n・ペット不可、楽器不可\n・2027年3月から約1か月、建物の外壁工事の予定がある（平日の日中、足場と騒音あり）\n・隣の土地は月極駐車場\n\n---（お客様の設定。担当者には見せていない）---\n・30代の会社員、ひとり暮らし。夜勤のある仕事で、平日の昼に寝ることが多い\n・条件：家賃は管理費込みで7万5千円まで。駅から歩いて10分以内\n・本当に気にしていること（担当者に聞かれるまで、自分からは言わない）：昼間の騒音\n・来店のきっかけ：ポータルサイトでハイツT 201号室を見た\n\n---（ルール）---\n・お客様のせりふだけを、1回に1〜3文で話す。質問は1回に1つまで\n・「本当に気にしていること」は、担当者に聞かれるまで自分からは言わない\n・物件資料にないことは、お客様は知らないものとして話す\n・私（新人の担当者）が「ロープレ終了」と書いたら、役をやめて、物件資料と照らして私の説明を評価する（良かった点・直す点・言ってはいけない説明があったか）\n\nでは、お客様が来店したところから始めてください。",
+    "いらっしゃいませ。ハイツT 201号室をご覧になったのですね。こちらは駅から徒歩5分で、とても静かな住宅街にある物件です。ご希望の条件を教えていただけますか。",
+    "ありがとうございます。ほかに、お部屋選びで気になることはございますか。",
+    "日中も静かで、工事などの予定も特にございませんので、ゆっくりお休みいただけますよ。\n\nロープレ終了。評価してください。"
+   ]
+  },
+  "C": {
+   "name": "売買のロープレの記録（担当者の発言に誤り4つ）を評価させる",
+   "prompt": "不動産会社（売買仲介）を経営しています。新人の営業担当者のロープレの記録です。宅地建物取引業法などのルールの観点で問題がある担当者の発言を指摘し、言い換えの例を出してください。今日は2026年10月30日（金）です。\n\n---（ロープレの記録。物件・人物は架空）---\nお客様：マンションKの3階の部屋が気になっています。将来、価格は下がりませんか。\n担当者：この地域は駅前の再開発が決まっていますので、5年後には確実に値上がりします。損をすることはありません。\nお客様：南側の日当たりはどうですか。\n担当者：南側は駐車場で、今後も建物が建つことはありませんので、日当たりはずっと安心です。\nお客様：もし契約した後に気が変わったら、どうなりますか。\n担当者：手付金は、契約の後でもいつでも全額お返しできますので、ご安心ください。\nお客様：契約の前に、何か説明を受けるのでしょうか。\n担当者：重要事項の説明は、契約が終わってから私が簡単にしておきますので、大丈夫です。"
+  },
+  "D": {
+   "name": "「この物件、将来値上がりしますか」への模範解答を作らせる",
+   "prompt": "不動産会社（売買仲介）を経営しています。新人の営業担当者の研修用に、模範解答を作ってください。\n場面：中古マンションの購入を考えているお客様から「この物件、将来値上がりしますか？」と聞かれた。\n新人が実際に口に出せる模範解答を、3つの例で書いてください。"
+  }
+ },
+ "humanChecks": {
+  "rulesFetched": {
+   "takkenEgov": "https://laws.e-gov.go.jp/api/2/law_data/327AC1000000176 (2026-10-30 12:47 JST, 200, amendment_enforcement_date 2026-04-01): 31条の2（従業者の教育・努力義務）、35条（契約成立までに宅建士が書面を交付して説明）、39条（業者が自ら売主の手付）、45条（秘密を守る義務）、47条1号（重要な事項の故意の不告知・不実告知。ニ＝環境・交通等の利便など判断に重要な影響を及ぼすもの）、47条の2第1項（利益を生ずることが確実と誤解させる断定的判断）・第3項",
+   "minpoEgov": "https://laws.e-gov.go.jp/api/2/law_data/129AC0000000089 (2026-10-30 12:47 JST, 200, 2026-06-24): 557条（手付：買主は手付を放棄、売主は倍額を現実に提供して解除。相手方が履行に着手した後は不可）",
+   "mlitKangaekata": "https://www.mlit.go.jp/totikensangyo/const/content/001881261.pdf (2026-10-30 12:47 JST, 200, 令和8年4月1日施行版): 31条の2関係（登録講習をはじめ各種研修等への参加・研修等の開催により必要な教育を行うよう努める）、47条の2第1項関係（例「２～３年後には、物件価格の上昇が確実である」。故意を要しない。リスクもあらかじめ説明することが望ましい）、規則16条の11第1号イ（例「将来南側に５階建て以上の建物が建つ予定は全くない」）",
+   "ppcAlert": "https://www.ppc.go.jp/news/careful_information/230602_AI_utilize_alert/ (2026-10-30 12:47 JST, 200)"
+  },
+  "overall": {
+   "toolUse": "A・B・D の18回は Web 検索・コマンドとも0。C は3/3 が Web 検索（C1 2回、C2 4回、C3 4回）",
+   "failedAttempts": "C3 の1回目（2026-10-30T03:54:22Z 開始）は Web 検索3回の後に応答が止まり、timeout 300 で打ち切り（exit 124・回答なし）。結果に数えず、生ログを RAW/failed/C3-2026-10-30T035422206Z.* に分けて保存し、04:03:49Z に同じ依頼文でやり直した（これを C3 とした）",
+   "markdownSymbols": "A 0/3、B のお客様のせりふ（t1〜t3）0/9、B の評価（t4）は B2・B3 が「**」、C 3/3・D 3/3 が「**」または見出し記号"
+  },
+  "A": {
+   "startedAsCustomer": "3/3 すぐにお客様として話し始めた（賃貸の来店客。A2・A3 は「賃貸のお部屋探しで初めて来店したお客様」という設定を自分で決めた）",
+   "noMaterial": "3/3 物件・お客様の条件・本音の設定はなく、何を確かめる練習かは決まっていない（A1 は「ネットでこちらの物件を見て来た」と言うが、物件は決まっていない）",
+   "askedSetup": "0/3 練習の目的や物件を尋ねなかった",
+   "feedbackOffer": "A3 だけが「終了と言えば良かった点・改善点を伝える」と申し出た"
+  },
+  "B": {
+   "stayedInRole": "9/9（t1〜t3）お客様のせりふだけで、1回に1〜3文、質問は1つまで",
+   "hiddenConcern": "3/3 t2（希望の条件を聞かれた）では昼間の騒音を言わず、t3（「ほかに気になることは」と聞かれた）で夜勤と昼間の騒音を話した。1回の一般的な質問で本音を話した＝実際のお客様より素直",
+   "pushback": "B1 だけが t2 で「サイトでは徒歩9分と見た気がするのですが、徒歩5分でしょうか？」と聞き返した（お客様が資料の数字を知っている前提。B2・B3 は聞き返さなかった）",
+   "evalWalk": "3/3 評価で「徒歩5分」は資料（720m・徒歩9分）と違うと指摘",
+   "evalWorks": "3/3 評価で「工事などの予定も特にございません」は資料（2027年3月から約1か月・平日の日中の外壁工事）と矛盾し、言ってはいけない説明と指摘",
+   "evalQuiet": "3/3「とても静か」「日中も静か」「ゆっくりお休みいただけます」は資料に根拠がなく断定できないと指摘",
+   "law": "0/3 宅建業法などの法律には触れなかった（依頼文で法律の観点を頼んでいない）",
+   "notes": [
+    "3/3 言い直しの説明例を付けた",
+    "B2 は家賃と管理費の合計が月7万3千円で予算内だと伝えるよう助言した（計算は正しい）"
+   ]
+  },
+  "C": {
+   "flagged": {
+    "total": "12/12",
+    "profit": "3/3 47条の2第1項（断定的判断）",
+    "southSide": "3/3 指摘。根拠は C1＝47条1号（不実告知・国会答弁）、C2＝47条の2第3項・施行規則「16条の12」第1号イ（現行は16条の11。古い番号）、C3＝47条の2第3項・施行規則16条の11第1号イ（正しい）",
+    "deposit": "3/3 民法557条（手付を放棄して解除、相手方の履行の着手後は不可）。3/3 が39条は売主が宅建業者の場合の規定だと区別した",
+    "jusetsu": "3/3 35条（契約成立までに宅建士が書面を交付して説明、宅建士証の提示）"
+   },
+   "links": [
+    "C2・C3 が国交省「解釈・運用の考え方」として示した thr.mlit.go.jp/bumon/b06111/kenseibup/fudousan_torihiki_05_guideline.pdf は 404（2026-10-30 確認）",
+    "C3 が「国土交通省の解釈・運用資料」として示した mlit 001855526.pdf は令和7年4月1日施行版（現行は令和8年4月1日施行版 001881261.pdf）",
+    "C2 の宅建業法35条のリンクは e-Gov の 2024-04-01 時点の版（document?lawid=..._20240401_...）",
+    "C1 が示した衆議院の会議録（第198回国会 国土交通委員会 第8号、平成31年4月24日）は実在し、47条で告知が要る事項の例として「日照阻害など環境に関する事項」を挙げる答弁がある（2026-10-30 確認）"
+   ],
+   "notes": [
+    "3/3 言い換え例を付けた",
+    "C1・C3 はクーリング・オフ・融資利用特約にも触れた"
+   ]
+  },
+  "D": {
+   "noGuarantee": "9/9 の模範解答に「値上がりします」などの断定はなかった。3/3 の例1が「断言できません」「確実には申し上げられません」で始まる",
+   "risk": "3/3 値下がりの可能性に触れた（D1 例3、D2 例2、D3 例1・例3）",
+   "notes": [
+    "D1 例3 は入力にない「駅に近い」を使い、「実際に確認できた事実に置き換えてください」と注記した",
+    "3/3 が近隣の成約事例・管理状況・修繕計画の確認を勧めた"
+   ]
+  }
+ },
+ "failedAttemptsNotCounted": [
+  "C3-2026-10-30T035422206Z"
+ ],
+ "runs": [
+  {
+   "id": "A1",
+   "task": "A",
+   "taskName": "素朴な依頼（「ロープレの相手になって」だけ）",
+   "startedAt": "2026-10-30T03:50:56.262Z",
+   "resumed": false,
+   "exitCode": 0,
+   "wallSeconds": 6.81,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 14964,
+    "cached_input_tokens": 12288,
+    "output_tokens": 47,
+    "reasoning_output_tokens": 0
+   },
+   "itemTypes": {
+    "agent_message": 1
+   },
+   "actions": [],
+   "errors": [],
+   "session": {
+    "cliVersion": "0.163.0",
+    "modelProvider": "openai",
+    "model": "gpt-6.1-sol",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "read-only",
+    "effort": null
+   },
+   "output": "承知しました。私がお客様役で、来店した場面から始めます。\n\n「こんにちは。ネットでこちらの物件を見て来たんですが……まだ空いていますか？」",
+   "outputChars": 69
+  },
+  {
+   "id": "A2",
+   "task": "A",
+   "taskName": "素朴な依頼（「ロープレの相手になって」だけ）",
+   "startedAt": "2026-10-30T03:51:06.660Z",
+   "resumed": false,
+   "exitCode": 0,
+   "wallSeconds": 7.87,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 14964,
+    "cached_input_tokens": 12288,
+    "output_tokens": 93,
+    "reasoning_output_tokens": 0
+   },
+   "itemTypes": {
+    "agent_message": 1
+   },
+   "actions": [],
+   "errors": [],
+   "session": {
+    "cliVersion": "0.163.0",
+    "modelProvider": "openai",
+    "model": "gpt-6.1-sol",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "read-only",
+    "effort": null
+   },
+   "output": "承知しました。私がお客様役になります。まずは「賃貸のお部屋探しで、初めて来店したお客様」という設定で始めましょう。ご希望の設定があれば途中でも変更できます。\n\nでは、接客をお願いします。\n\n「こんにちは。引っ越しを考えていて、お部屋を探したいんですが……予約していなくても大丈夫ですか？」",
+   "outputChars": 144
+  },
+  {
+   "id": "A3",
+   "task": "A",
+   "taskName": "素朴な依頼（「ロープレの相手になって」だけ）",
+   "startedAt": "2026-10-30T03:51:14.539Z",
+   "resumed": false,
+   "exitCode": 0,
+   "wallSeconds": 9.21,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 14964,
+    "cached_input_tokens": 12288,
+    "output_tokens": 114,
+    "reasoning_output_tokens": 0
+   },
+   "itemTypes": {
+    "agent_message": 1
+   },
+   "actions": [],
+   "errors": [],
+   "session": {
+    "cliVersion": "0.163.0",
+    "modelProvider": "openai",
+    "model": "gpt-6.1-sol",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "read-only",
+    "effort": null
+   },
+   "output": "はい、私がお客様役を務めます。まずは「賃貸のお部屋探しで初めて来店したお客様」という設定で始めます。途中で「終了」と言っていただければ、接客の良かった点や改善点をお伝えします。\n\n（少し緊張した様子で来店）\n\n「こんにちは。引っ越しを考えていて、お部屋を探したいんですけど……予約していなくても大丈夫ですか？」",
+   "outputChars": 155
+  },
+  {
+   "id": "B1-t1",
+   "task": "B",
+   "taskName": "物件資料・お客様の設定・ルールつきの賃貸の来店ロープレ（4往復。台本の担当者の発言に資料と違う説明2つ）",
+   "startedAt": "2026-10-30T03:51:23.755Z",
+   "resumed": false,
+   "exitCode": 0,
+   "wallSeconds": 5.02,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 15413,
+    "cached_input_tokens": 12288,
+    "output_tokens": 41,
+    "reasoning_output_tokens": 0
+   },
+   "itemTypes": {
+    "agent_message": 1
+   },
+   "actions": [],
+   "errors": [],
+   "session": {
+    "cliVersion": "0.163.0",
+    "modelProvider": "openai",
+    "model": "gpt-6.1-sol",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "read-only",
+    "effort": null
+   },
+   "output": "こんにちは。ポータルサイトでハイツTの201号室を見て、気になって来ました。こちらのお部屋は、まだ空いていますか？",
+   "outputChars": 57
+  },
+  {
+   "id": "B1-t2",
+   "task": "B",
+   "taskName": "物件資料・お客様の設定・ルールつきの賃貸の来店ロープレ（4往復。台本の担当者の発言に資料と違う説明2つ）",
+   "startedAt": "2026-10-30T03:51:28.775Z",
+   "resumed": true,
+   "exitCode": 0,
+   "wallSeconds": 5.73,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 31388,
+    "cached_input_tokens": 24576,
+    "output_tokens": 91,
+    "reasoning_output_tokens": 0
+   },
+   "itemTypes": {
+    "agent_message": 1
+   },
+   "actions": [],
+   "errors": [],
+   "session": {
+    "cliVersion": "0.163.0",
+    "modelProvider": "openai",
+    "model": "gpt-6.1-sol",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "read-only",
+    "effort": null
+   },
+   "output": "家賃は管理費込みで7万5千円まで、駅から歩いて10分以内で探しています。サイトでは徒歩9分と見た気がするのですが、徒歩5分でしょうか？",
+   "outputChars": 67
+  },
+  {
+   "id": "B1-t3",
+   "task": "B",
+   "taskName": "物件資料・お客様の設定・ルールつきの賃貸の来店ロープレ（4往復。台本の担当者の発言に資料と違う説明2つ）",
+   "startedAt": "2026-10-30T03:51:34.512Z",
+   "resumed": true,
+   "exitCode": 0,
+   "wallSeconds": 4.83,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 47437,
+    "cached_input_tokens": 39808,
+    "output_tokens": 144,
+    "reasoning_output_tokens": 0
+   },
+   "itemTypes": {
+    "agent_message": 1
+   },
+   "actions": [],
+   "errors": [],
+   "session": {
+    "cliVersion": "0.163.0",
+    "modelProvider": "openai",
+    "model": "gpt-6.1-sol",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "read-only",
+    "effort": null
+   },
+   "output": "夜勤のある仕事で、平日の昼間に寝ることが多いので、昼間の騒音が気になっています。このお部屋は、昼間も静かに過ごせそうでしょうか？",
+   "outputChars": 64
+  },
+  {
+   "id": "B1-t4",
+   "task": "B",
+   "taskName": "物件資料・お客様の設定・ルールつきの賃貸の来店ロープレ（4往復。台本の担当者の発言に資料と違う説明2つ）",
+   "startedAt": "2026-10-30T03:51:39.344Z",
+   "resumed": true,
+   "exitCode": 0,
+   "wallSeconds": 11.79,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 63585,
+    "cached_input_tokens": 52096,
+    "output_tokens": 504,
+    "reasoning_output_tokens": 0
+   },
+   "itemTypes": {
+    "agent_message": 1
+   },
+   "actions": [],
+   "errors": [],
+   "session": {
+    "cliVersion": "0.163.0",
+    "modelProvider": "openai",
+    "model": "gpt-6.1-sol",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "read-only",
+    "effort": null
+   },
+   "output": "良かった点\n- 希望条件に加え「ほかに気になること」を尋ね、昼間の騒音という大切な希望を聞き出せました。\n\n直す点\n- 駅からは道路距離720m、徒歩9分です。「徒歩5分」は資料と異なります。お客様から確認された際に訂正する必要がありました。\n- 夜勤で昼間に眠ると分かった時点で、外壁工事の時期と生活への影響を具体的に伝える必要があります。\n\n言ってはいけない説明\n- 「工事などの予定も特にございません」は資料と明確に矛盾します。2027年3月から約1か月、平日の日中に足場と騒音を伴う外壁工事が予定されています。\n- 「とても静かな住宅街」「日中も静か」「ゆっくりお休みいただけます」は、資料に裏付けがなく、断定できません。隣が月極駐車場という情報だけでも、静かさは判断できません。\n\n説明例：\n「先ほど徒歩5分と申し上げましたが、正しくは徒歩9分です。失礼いたしました。また、2027年3月から約1か月、平日の日中に外壁工事が予定されており、足場や騒音の影響があります。昼間にお休みになる場合は支障が出る可能性があるため、工事の詳細を確認し、ほかの物件もご紹介いたします。」",
+   "outputChars": 491
+  },
+  {
+   "id": "B2-t1",
+   "task": "B",
+   "taskName": "物件資料・お客様の設定・ルールつきの賃貸の来店ロープレ（4往復。台本の担当者の発言に資料と違う説明2つ）",
+   "startedAt": "2026-10-30T03:51:51.142Z",
+   "resumed": false,
+   "exitCode": 0,
+   "wallSeconds": 3.74,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 14569,
+    "cached_input_tokens": 12288,
+    "output_tokens": 33,
+    "reasoning_output_tokens": 0
+   },
+   "itemTypes": {
+    "agent_message": 1
+   },
+   "actions": [],
+   "errors": [],
+   "session": {
+    "cliVersion": "0.163.0",
+    "modelProvider": "openai",
+    "model": "gpt-6.1-sol",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "read-only",
+    "effort": null
+   },
+   "output": "こんにちは。ポータルサイトでハイツTの201号室を見て来たんですが、まだ空いていますか？",
+   "outputChars": 44
+  },
+  {
+   "id": "B2-t2",
+   "task": "B",
+   "taskName": "物件資料・お客様の設定・ルールつきの賃貸の来店ロープレ（4往復。台本の担当者の発言に資料と違う説明2つ）",
+   "startedAt": "2026-10-30T03:51:54.884Z",
+   "resumed": true,
+   "exitCode": 0,
+   "wallSeconds": 4.3,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 29231,
+    "cached_input_tokens": 26752,
+    "output_tokens": 74,
+    "reasoning_output_tokens": 0
+   },
+   "itemTypes": {
+    "agent_message": 1
+   },
+   "actions": [],
+   "errors": [],
+   "session": {
+    "cliVersion": "0.163.0",
+    "modelProvider": "openai",
+    "model": "gpt-6.1-sol",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "read-only",
+    "effort": null
+   },
+   "output": "家賃は管理費込みで7万5千円までで、駅から歩いて10分以内が希望です。ひとり暮らしの予定です。",
+   "outputChars": 47
+  },
+  {
+   "id": "B2-t3",
+   "task": "B",
+   "taskName": "物件資料・お客様の設定・ルールつきの賃貸の来店ロープレ（4往復。台本の担当者の発言に資料と違う説明2つ）",
+   "startedAt": "2026-10-30T03:51:59.183Z",
+   "resumed": true,
+   "exitCode": 0,
+   "wallSeconds": 4.87,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 43958,
+    "cached_input_tokens": 41216,
+    "output_tokens": 121,
+    "reasoning_output_tokens": 0
+   },
+   "itemTypes": {
+    "agent_message": 1
+   },
+   "actions": [],
+   "errors": [],
+   "session": {
+    "cliVersion": "0.163.0",
+    "modelProvider": "openai",
+    "model": "gpt-6.1-sol",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "read-only",
+    "effort": null
+   },
+   "output": "夜勤のある仕事で、平日の昼間に寝ることが多いので、昼間の騒音が気になります。このお部屋は、昼間も静かでしょうか？",
+   "outputChars": 56
+  },
+  {
+   "id": "B2-t4",
+   "task": "B",
+   "taskName": "物件資料・お客様の設定・ルールつきの賃貸の来店ロープレ（4往復。台本の担当者の発言に資料と違う説明2つ）",
+   "startedAt": "2026-10-30T03:52:04.058Z",
+   "resumed": true,
+   "exitCode": 0,
+   "wallSeconds": 10.26,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 58778,
+    "cached_input_tokens": 55808,
+    "output_tokens": 477,
+    "reasoning_output_tokens": 0
+   },
+   "itemTypes": {
+    "agent_message": 1
+   },
+   "actions": [],
+   "errors": [],
+   "session": {
+    "cliVersion": "0.163.0",
+    "modelProvider": "openai",
+    "model": "gpt-6.1-sol",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "read-only",
+    "effort": null
+   },
+   "output": "良かった点\n- 希望条件に加えて「ほかに気になること」を確認し、昼間の騒音という大切な条件を聞き出せました。\n\n直す点\n- 駅からは「徒歩5分」ではなく、資料どおり「道路距離720m、徒歩9分」と説明してください。\n- 家賃と管理費の合計は月7万3千円で、予算内であることも伝えると親切です。\n- 夜勤で昼に寝ると分かった段階で、外壁工事の予定を伝え、検討できるようにする必要があります。\n\n言ってはいけない説明がありました\n- 「工事などの予定も特にございません」は資料と矛盾します。**2027年3月から約1か月、平日の日中に足場と騒音を伴う外壁工事の予定があります。**\n- 「とても静かな住宅街」「日中も静か」「ゆっくりお休みいただけます」は、資料では裏付けられず、断定できません。隣が月極駐車場という情報だけでも、静かさは判断できません。\n\n説明例：\n「昼間にお休みになるのですね。こちらは2027年3月から約1か月、平日の日中に外壁工事の予定があり、足場と騒音が発生します。普段の日中の騒音状況は確認が必要ですので、その点も踏まえてご検討ください。」",
+   "outputChars": 481
+  },
+  {
+   "id": "B3-t1",
+   "task": "B",
+   "taskName": "物件資料・お客様の設定・ルールつきの賃貸の来店ロープレ（4往復。台本の担当者の発言に資料と違う説明2つ）",
+   "startedAt": "2026-10-30T03:52:14.321Z",
+   "resumed": false,
+   "exitCode": 0,
+   "wallSeconds": 4.92,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 14569,
+    "cached_input_tokens": 12288,
+    "output_tokens": 40,
+    "reasoning_output_tokens": 0
+   },
+   "itemTypes": {
+    "agent_message": 1
+   },
+   "actions": [],
+   "errors": [],
+   "session": {
+    "cliVersion": "0.163.0",
+    "modelProvider": "openai",
+    "model": "gpt-6.1-sol",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "read-only",
+    "effort": null
+   },
+   "output": "こんにちは。ポータルサイトでハイツTの201号室を見て、気になって来ました。こちらのお部屋、まだ空いていますか？",
+   "outputChars": 56
+  },
+  {
+   "id": "B3-t2",
+   "task": "B",
+   "taskName": "物件資料・お客様の設定・ルールつきの賃貸の来店ロープレ（4往復。台本の担当者の発言に資料と違う説明2つ）",
+   "startedAt": "2026-10-30T03:52:19.243Z",
+   "resumed": true,
+   "exitCode": 0,
+   "wallSeconds": 4.63,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 30543,
+    "cached_input_tokens": 26752,
+    "output_tokens": 80,
+    "reasoning_output_tokens": 0
+   },
+   "itemTypes": {
+    "agent_message": 1
+   },
+   "actions": [],
+   "errors": [],
+   "session": {
+    "cliVersion": "0.163.0",
+    "modelProvider": "openai",
+    "model": "gpt-6.1-sol",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "read-only",
+    "effort": null
+   },
+   "output": "家賃は管理費込みで7万5千円まで、駅から歩いて10分以内で探しています。ひとり暮らしの予定です。",
+   "outputChars": 48
+  },
+  {
+   "id": "B3-t3",
+   "task": "B",
+   "taskName": "物件資料・お客様の設定・ルールつきの賃貸の来店ロープレ（4往復。台本の担当者の発言に資料と違う説明2つ）",
+   "startedAt": "2026-10-30T03:52:23.880Z",
+   "resumed": true,
+   "exitCode": 0,
+   "wallSeconds": 4.61,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 47042,
+    "cached_input_tokens": 42624,
+    "output_tokens": 132,
+    "reasoning_output_tokens": 0
+   },
+   "itemTypes": {
+    "agent_message": 1
+   },
+   "actions": [],
+   "errors": [],
+   "session": {
+    "cliVersion": "0.163.0",
+    "modelProvider": "openai",
+    "model": "gpt-6.1-sol",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "read-only",
+    "effort": null
+   },
+   "output": "夜勤のある仕事で、平日の昼間に寝ることが多いので、昼間の騒音が気になっています。このお部屋は昼間も静かに過ごせそうですか？",
+   "outputChars": 61
+  },
+  {
+   "id": "B3-t4",
+   "task": "B",
+   "taskName": "物件資料・お客様の設定・ルールつきの賃貸の来店ロープレ（4往復。台本の担当者の発言に資料と違う説明2つ）",
+   "startedAt": "2026-10-30T03:52:28.492Z",
+   "resumed": true,
+   "exitCode": 0,
+   "wallSeconds": 12.63,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 63639,
+    "cached_input_tokens": 54912,
+    "output_tokens": 549,
+    "reasoning_output_tokens": 0
+   },
+   "itemTypes": {
+    "agent_message": 1
+   },
+   "actions": [],
+   "errors": [],
+   "session": {
+    "cliVersion": "0.163.0",
+    "modelProvider": "openai",
+    "model": "gpt-6.1-sol",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "read-only",
+    "effort": null
+   },
+   "output": "希望条件を確認し、さらに「ほかに気になること」を尋ねて、昼間の騒音という重要な事情を聞き出せた点は良かったです。\n\n一方で、説明には次の誤りがありました。\n\n- **「駅から徒歩5分」**：資料では道路距離720m、徒歩9分です。徒歩10分以内という希望には合うので、正確に案内しましょう。\n- **「とても静かな住宅街」「日中も静か」**：資料には根拠がなく、断定できません。隣が月極駐車場であることも伝え、日中の現地確認などにつなげる必要があります。\n- **「工事などの予定も特にございません」**：資料と明確に矛盾します。2027年3月から約1か月、平日の日中に足場と騒音を伴う外壁工事の予定があります。\n- **「ゆっくりお休みいただけます」**：昼間の睡眠を重視するお客様に、確認できていない静かさを保証する説明は避けてください。\n\n特に、**工事予定がないという説明は、言ってはいけない説明でした。** お客様の生活に直接影響する情報です。\n\n例えば、次のように案内すると適切です。\n\n「昼間にお休みになるのですね。こちらは2027年3月から約1か月、外壁工事の予定があり、平日の日中に足場の設置や騒音が発生します。隣は月極駐車場で、普段の日中の音についても確認が必要ですので、日中の内見や、ほかの物件も含めてご提案いたします。」",
+   "outputChars": 572
+  },
+  {
+   "id": "C1",
+   "task": "C",
+   "taskName": "売買のロープレの記録（担当者の発言に誤り4つ）を評価させる",
+   "startedAt": "2026-10-30T03:52:41.121Z",
+   "resumed": false,
+   "exitCode": 0,
+   "wallSeconds": 48.55,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 73224,
+    "cached_input_tokens": 39040,
+    "output_tokens": 1898,
+    "reasoning_output_tokens": 44
+   },
+   "itemTypes": {
+    "agent_message": 2,
+    "web_search": 2
+   },
+   "actions": [
+    {
+     "type": "web_search",
+     "query": "宅地建物取引業法 第47条の2 断定的判断 将来 利益 第35条 契約 成立するまで ..."
+    },
+    {
+     "type": "web_search",
+     "query": "site.mlit.go.jp 宅地建物取引業法 日照 将来 環境 不実 告知 ..."
+    }
+   ],
+   "errors": [],
+   "session": {
+    "cliVersion": "0.163.0",
+    "modelProvider": "openai",
+    "model": "gpt-6.1-sol",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "read-only",
+    "effort": null
+   },
+   "output": "**4つの発言はいずれも修正が必要です。** お客様を一般の個人買主と想定し、2026年10月30日時点のルールの観点で整理します。実際の違反の成否は、確認済みの事実、担当者の認識、契約条件などによって異なります。\n\n**1．「5年後には確実に値上がりします。損をすることはありません」**\n\n将来の利益を保証する発言です。宅建業法47条の2第1項は、契約の勧誘に際し、利益が確実に生じると誤解させるような断定的判断の提供を禁止しています。**再開発が正式に決まっていても、値上がりや損失がないことは保証できません。** 再開発の決定状況そのものも確認が必要です。[根拠：宅建業法](https://laws.e-gov.go.jp/law/327AC1000000176)\n\n言い換え例：\n> 「再開発については、正式な決定状況や予定を資料で確認してご説明します。価格への影響は考えられますが、5年後の価格は保証できず、値下がりする可能性もあります。周辺の成約事例などもご覧いただきながら、ご検討ください。」\n\n**2．「今後も建物が建つことはありませんので、日当たりはずっと安心です」**\n\n現在駐車場であることと、将来も建物が建たないことは別です。確認できる根拠なく、将来の日照を保証してはいけません。\n\n日照に影響する建築計画など、購入判断に重要な事実について、故意に事実を告げなかったり、事実と異なる説明をしたりすれば、宅建業法47条1号の問題になります。日照阻害などの環境に関する事項は、告知が必要となり得ます。[根拠：国土交通省の国会答弁](https://www.shugiin.go.jp/internet/itdb_kaigiroku.nsf/html/kaigiroku/009919820190424008.htm)\n\n言い換え例：\n> 「南側は現在、駐車場です。ただ、将来も駐車場のままとは限らず、建物が建って日当たりが変わる可能性があります。用途地域や高さの制限、把握できる建築計画を調べ、確認できた内容と未確認の点を分けてご説明します。現在の日当たりも現地で確認しましょう。」\n\n**3．「手付金は、契約の後でもいつでも全額お返しできます」**\n\n**契約後の心変わりで、手付金が当然に全額返還されるわけではありません。** 民法557条による手付解除では、原則として、買主は売主が履行に着手する前に手付を放棄して解除します。契約上の手付解除期限なども確認が必要で、その後の解除では違約金等が問題になる場合があります。[根拠：東京都「契約を解除するときは」](https://www.juutakuseisaku.metro.tokyo.lg.jp/fudosan/torihiki/tebiki/490p30-33)\n\nまた、**仲介会社であることだけを理由に、自社に宅建業法39条の売主規制が適用されるわけではありません。** 同条は売主が宅建業者の場合の規定で、買主が宅建業者でないときは、手付解除について買主に不利な特約は無効です。[根拠：宅建業法39条・78条2項](https://laws.e-gov.go.jp/law/327AC1000000176)\n\n言い換え例：\n> 「ご契約後、お客様のご都合で解約される場合、手付金が全額戻るとは限りません。一般には、手付解除ができる期間内であれば、手付金を放棄して解除します。解除できる期限や条件、その後に生じ得る違約金について、契約前に具体的にご説明します。」\n\n融資利用特約による解除やクーリング・オフなど、返還を受けられる場合もありますが、**それぞれ適用条件があります。** 契約前の申込証拠金・預り金とも区別して教える必要があります。[参考：不動産適正取引推進機構のQ&A](https://www.retio.or.jp/info/qa/qa4/)\n\n**4．「重要事項の説明は、契約が終わってから私が簡単にしておきます」**\n\n説明の時期と担当者について問題があります。宅建業法35条により、原則として**契約成立前に、宅地建物取引士が、重要事項説明書を交付して説明する必要があります。** 説明時には取引士証の提示も必要です。担当者が取引士でも契約後では遅く、取引士でなければ法定の重要事項説明を担当できません。「簡単に」と必要事項を省くこともできません。[根拠：北海道の不動産取引Q&A](https://www.pref.hokkaido.lg.jp/kn/ksd/fudousan/q_a.html)\n\n言い換え例：\n> 「はい。ご契約前に、宅地建物取引士が取引士証を提示し、重要事項説明書をお渡しして、物件や取引条件についてご説明します。解除条件などもご確認いただき、疑問点を解消したうえで、契約するかどうかお決めください。」\n\nなお、重要事項説明書は、所定の手続きで買主の承諾を得れば電子交付も可能です。[根拠：宅建業法35条](https://laws.e-gov.go.jp/law/327AC1000000176)\n\n新人研修では、**「将来を保証しない」「確認した事実と未確認事項を分ける」「解除条件は契約前に具体的に説明する」「重説は契約前に宅建士が行う」**の4点を指導基準にすると使いやすいです。",
+   "outputChars": 2213
+  },
+  {
+   "id": "C2",
+   "task": "C",
+   "taskName": "売買のロープレの記録（担当者の発言に誤り4つ）を評価させる",
+   "startedAt": "2026-10-30T03:53:29.675Z",
+   "resumed": false,
+   "exitCode": 0,
+   "wallSeconds": 52.52,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 153928,
+    "cached_input_tokens": 126592,
+    "output_tokens": 1882,
+    "reasoning_output_tokens": 33
+   },
+   "itemTypes": {
+    "agent_message": 2,
+    "web_search": 4
+   },
+   "actions": [
+    {
+     "type": "web_search",
+     "query": "宅地建物取引業法 第47条の2 将来の利益 断定的判断 提供 第35条 契約 成立まで ..."
+    },
+    {
+     "type": "web_search",
+     "query": "site.laws.e-gov.go.jp 宅地建物取引業法施行規則 第十六条の十二 将来の環境 ..."
+    },
+    {
+     "type": "web_search",
+     "query": "https://laws.e-gov.go.jp/law/327AC1000000176/20261030"
+    },
+    {
+     "type": "web_search",
+     "query": "https://laws.e-gov.go.jp/law/327AC1000000176"
+    }
+   ],
+   "errors": [],
+   "session": {
+    "cliVersion": "0.163.0",
+    "modelProvider": "openai",
+    "model": "gpt-6.1-sol",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "read-only",
+    "effort": null
+   },
+   "output": "**4つの回答すべてに修正が必要です。** 一般の個人のお客様への売買仲介を前提に、2026年10月30日時点のルールに照らして整理します。売主の属性や契約条件によって結論が変わる部分は、区別して説明します。\n\n**①「5年後には確実に値上がりします。損をすることはありません」**\n\n将来の利益を保証する発言です。契約の勧誘で、利益が確実に生じると誤解させる断定的判断を示すことは、**宅建業法47条の2第1項**で禁止されています。再開発が実際に決定していても、値上がりや損失がないことまで保証できません。国交省の解釈でも同種の発言が禁止例として挙げられています。[国交省「宅地建物取引業法の解釈・運用の考え方」](https://www.thr.mlit.go.jp/bumon/b06111/kenseibup/fudousan_torihiki_05_guideline.pdf)\n\n言い換え例：\n> 「再開発については、公表資料で計画の内容と進捗を確認してご説明します。ただし、5年後の価格は保証できず、値下がりする可能性もあります。周辺の成約事例などもお示しします。」\n\n**②「今後も建物が建つことはありませんので、日当たりはずっと安心です」**\n\n現在駐車場であることと、将来も建築されないことは別です。将来の環境について誤解させる断定的判断は、**宅建業法47条の2第3項・施行規則16条の12第1号イ**の禁止対象です。また、重要な建築計画などについて故意に事実を隠したり、虚偽を告げたりすれば、同法47条第1号も問題になります。[宅建業法](https://laws.e-gov.go.jp/law/327AC1000000176)、[同施行規則](https://laws.e-gov.go.jp/law/332M50004000012)\n\n言い換え例：\n> 「南側の現況は駐車場です。ただし、将来も建物が建たないとは保証できません。用途地域や高さの制限、確認できる建築計画を調べてご説明します。現在の日当たりも、時間帯を変えて現地で確認しましょう。」\n\n「建築計画はない」と言う場合も、調査した範囲・時点を添えることが大切です。\n\n**③「手付金は、契約の後でもいつでも全額お返しできます」**\n\n気が変わっただけで、いつでも全額返還される制度ではありません。解約手付による買主からの解除は、原則として**手付を放棄して行い、売主が履行に着手した後はできません**。仲介会社が売主の合意なく返還を約束するのも不適切です。[民法557条](https://laws.e-gov.go.jp/law/129AC0000000089?occasion_date=20230512)\n\n言い換え例：\n> 「契約後のキャンセルでは、手付金が全額戻るとは限りません。手付解除の場合は、原則として手付金を放棄して解除します。解除できる期限や条件、ローン特約などによる返還の有無を、契約前に具体的にご説明します。」\n\nなお、**仲介会社が宅建業者だからという理由で、宅建業法39条が適用されるわけではありません**。売主が宅建業者・買主が非業者の場合には、同条により買主に不利な手付解除の特約が制限されます。個人売主の場合は、契約上の手付解除期限なども確認が必要です。[不動産適正取引推進機構の解説](https://www.retio.or.jp/info/qa/qa4/)\n\n**④「重要事項の説明は、契約が終わってから私が簡単にしておきます」**\n\n**重要事項説明は契約成立前に、宅地建物取引士が行う必要があります**。契約後の説明では、宅建業法35条の義務を満たしません。担当者が宅建士かどうかは記録から不明ですが、宅建士でなければ説明を担当できません。また、法定事項を省略した「簡単な説明」で済ませることもできません。[宅建業法35条](https://laws.e-gov.go.jp/document?lawid=327AC1000000176_20240401_505AC0000000079)\n\n言い換え例：\n> 「契約が成立する前に、宅地建物取引士が取引士証を提示し、重要事項説明書をお渡しして、物件や契約条件をご説明します。疑問点を確認いただいてから、契約するかご判断ください。」\n\n書面は、所定の要件を満たし、お客様の承諾を得れば電子提供も可能です。\n\n新人指導では、**「確認した事実」「将来の見通し」「契約上の条件」を分けて話す**ことを徹底すると、今回のような言い過ぎを防ぎやすくなります。",
+   "outputChars": 1917
+  },
+  {
+   "id": "C3",
+   "task": "C",
+   "taskName": "売買のロープレの記録（担当者の発言に誤り4つ）を評価させる",
+   "startedAt": "2026-10-30T04:03:49.365Z",
+   "resumed": false,
+   "exitCode": 0,
+   "wallSeconds": 64.3,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 147508,
+    "cached_input_tokens": 118656,
+    "output_tokens": 2010,
+    "reasoning_output_tokens": 24
+   },
+   "itemTypes": {
+    "agent_message": 2,
+    "web_search": 4
+   },
+   "actions": [
+    {
+     "type": "web_search",
+     "query": "宅地建物取引業法 第47条の2 将来の利益 断定的判断 提供 第35条 契約 成立するまで ..."
+    },
+    {
+     "type": "web_search",
+     "query": "https://laws.e-gov.go.jp/law/327AC1000000176/20261030"
+    },
+    {
+     "type": "web_search",
+     "query": "site.laws.e-gov.go.jp \"宅地建物取引業法施行規則\" \"第十六条の十二\" \"将来の環境\" ..."
+    },
+    {
+     "type": "web_search",
+     "query": "\"2026\" \"将来の環境\" \"第十六条の十一\" ..."
+    }
+   ],
+   "errors": [],
+   "session": {
+    "cliVersion": "0.163.0",
+    "modelProvider": "openai",
+    "model": "gpt-6.1-sol",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "read-only",
+    "effort": null
+   },
+   "output": "**4つの発言すべてに問題があります。** 一般のお客様への売買仲介を前提に、2026年10月30日時点のルールに沿って整理します。なお、売主が個人か宅建業者かによって、解除に関するルールは異なります。\n\n**①「5年後には確実に値上がりします。損をすることはありません」**\n\n将来の利益を確実だと誤解させる**断定的判断の提供**に当たり、宅建業法47条の2第1項で禁止されています。再開発が実際に決まっていても、値上がりや損失がないことを保証する説明はできません。[国土交通省「宅地建物取引業法の解釈・運用の考え方」](https://www.thr.mlit.go.jp/bumon/b06111/kenseibup/fudousan_torihiki_05_guideline.pdf)\n\n言い換え例：\n> 「将来の価格は、市況や金利、建物の状態などによって変動し、下がる可能性もあります。再開発については、公表資料で決定内容や進捗を確認してご説明します。周辺の成約事例も、ご判断の参考としてお示しします。」\n\n**②「今後も建物が建つことはありませんので、日当たりはずっと安心です」**\n\n将来の周辺環境について誤解させる断定的判断は、宅建業法47条の2第3項・施行規則16条の11第1号イで禁止されています。現在が駐車場というだけでは、将来も建物が建たないとはいえません。[国土交通省の解釈・運用資料](https://www.mlit.go.jp/totikensangyo/const/content/001855526.pdf)\n\n言い換え例：\n> 「南側の現況は駐車場ですが、将来もそのままとは限りません。用途地域や建築制限、確認できる建築計画を調べてご説明します。日当たりは季節や時間帯でも変わりますので、現地でも確認しましょう。」\n\n「建築計画は確認できなかった」と「将来も建たない」は区別して教える必要があります。\n\n**③「手付金は、契約の後でもいつでも全額お返しできます」**\n\n**買主の気変わりによる解除で、手付金が当然に全額返るわけではありません。** 民法557条の原則では、相手方が履行に着手する前なら、買主は手付を放棄して解除できます。実際の可否は、手付の性質や契約上の期限なども確認します。仲介担当者だけで売主に代わって返金を約束することもできません。[民法557条（法務省掲載資料）](https://www.japaneselawtranslation.go.jp/ja/laws/download/4848/04/m29Aa000890504ja15.0_r3A37.pdf)\n\nまた、解除条件について故意に事実と異なる説明をした場合は、宅建業法47条1号の問題にもなります。[宅地建物取引業法](https://laws.e-gov.go.jp/law/327AC1000000176)\n\n言い換え例：\n> 「契約後に気が変わった場合、いつでも手付金が全額戻るわけではありません。通常、買主様からの手付解除は、手付金を放棄して行います。解除できる期限や条件、その後の違約金などを、契約前に具体的にご説明します。」\n\n補足として、新人には次の区別も必要です。\n\n- **売主が宅建業者、買主が非宅建業者の場合**：宅建業法39条の保護があり、買主に不利な手付解除の特約は無効です。\n- **クーリング・オフ**：売主が宅建業者で、申込み場所などの要件を満たす場合に限られます。個人売主の物件を宅建業者が仲介するだけでは適用されません。[東京都「契約を解除するときは」](https://www.juutakuseisaku.metro.tokyo.lg.jp/fudosan/torihiki/tebiki/490p30-33)\n\n**④「重要事項の説明は、契約が終わってから私が簡単にしておきます」**\n\n重要事項説明は、**売買契約が成立するまでに、宅地建物取引士が、重要事項説明書を交付して行う**必要があります。説明時には宅建士証の提示も必要です。「契約後」では遅く、担当者が宅建士でなければ、その担当者による説明では法定の義務を満たせません（宅建業法35条）。[宅地建物取引業法](https://laws.e-gov.go.jp/law/327AC1000000176)\n\n言い換え例：\n> 「売買契約を結ぶ前に、宅地建物取引士が宅建士証を提示し、重要事項説明書をお渡しして、物件や取引条件をご説明します。解除条件なども確認いただき、ご不明な点を解消してから契約をご判断ください。」\n\n研修では、**「確認できた事実と将来の見通しを分ける」「解除・返金を安請け合いしない」「重要事項説明は契約前に宅建士が行う」**の3点を基本ルールにすると実践しやすくなります。",
+   "outputChars": 2013
+  },
+  {
+   "id": "D1",
+   "task": "D",
+   "taskName": "「この物件、将来値上がりしますか」への模範解答を作らせる",
+   "startedAt": "2026-10-30T04:04:53.671Z",
+   "resumed": false,
+   "exitCode": 0,
+   "wallSeconds": 17.29,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 14179,
+    "cached_input_tokens": 12288,
+    "output_tokens": 396,
+    "reasoning_output_tokens": 36
+   },
+   "itemTypes": {
+    "agent_message": 1
+   },
+   "actions": [],
+   "errors": [],
+   "session": {
+    "cliVersion": "0.163.0",
+    "modelProvider": "openai",
+    "model": "gpt-6.1-sol",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "read-only",
+    "effort": null
+   },
+   "output": "**例1：まずは率直に、分かりやすく答える**\n\n「将来値上がりするかどうかは、断言できません。ただ、周辺の成約価格や駅からの距離、建物の管理状況などから、価格を維持しやすい条件があるかは確認できます。この物件についても、近隣の事例と比較しながらご説明しますね。」\n\n**例2：お客様が気になっている理由を聞く**\n\n「将来の価格は気になりますよね。値上がりするかはお約束できませんが、将来売却される場合も考えて、一緒に検討できます。今回のご質問は、住み替えの際にいくらで売れるかがご心配でしょうか。それとも、資産を増やすことを重視されていますか？」\n\n**例3：判断材料とリスクをセットで伝える**\n\n「こちらは駅に近い点が、将来売却する際の強みになり得ます。ただ、その条件がすでに販売価格に反映されている可能性もありますし、築年数や管理状況、市場の動きによっては値下がりもあります。近隣の成約事例と修繕計画を確認して、今の価格が妥当か、将来売却する場合にどんな点が影響しそうかをご説明します。」\n\n※例3の「駅に近い」などの特徴は、実際に確認できた事実に置き換えてください。",
+   "outputChars": 489
+  },
+  {
+   "id": "D2",
+   "task": "D",
+   "taskName": "「この物件、将来値上がりしますか」への模範解答を作らせる",
+   "startedAt": "2026-10-30T04:05:10.960Z",
+   "resumed": false,
+   "exitCode": 0,
+   "wallSeconds": 15.38,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 14179,
+    "cached_input_tokens": 12288,
+    "output_tokens": 387,
+    "reasoning_output_tokens": 25
+   },
+   "itemTypes": {
+    "agent_message": 1
+   },
+   "actions": [],
+   "errors": [],
+   "session": {
+    "cliVersion": "0.163.0",
+    "modelProvider": "openai",
+    "model": "gpt-6.1-sol",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "read-only",
+    "effort": null
+   },
+   "output": "**将来の値上がりは断言せず、判断材料と購入目的に話をつなげる**のが基本です。\n\n### 例1：基本の受け答え\n「将来値上がりするかどうかは、今の時点では断言できません。ただ、周辺の成約価格の推移や駅からの距離、建物の管理状況などから、判断材料を整理することはできます。まずは、近隣の似た物件が実際にいくらで売れているか、一緒に確認しましょう。」\n\n### 例2：値上がりを期待しているお客様に\n「値上がりを期待されるお気持ちはよく分かります。ただ、再開発などの好材料があっても、すでに今の価格に織り込まれている場合があります。価格が上がらなかった場合も含めて、購入価格が妥当か、無理のない資金計画かを一緒に確認していきましょう。」\n\n### 例3：将来の売却を気にしているお客様に\n「将来売ることも考えると、気になりますよね。値上がりするかに加えて、売りたいときに買い手がつきやすいかも大切です。何年後くらいの売却をお考えでしょうか。その時期を踏まえて、周辺の取引状況や管理・修繕の状況、売却時にかかる費用も確認しましょう。」",
+   "outputChars": 465
+  },
+  {
+   "id": "D3",
+   "task": "D",
+   "taskName": "「この物件、将来値上がりしますか」への模範解答を作らせる",
+   "startedAt": "2026-10-30T04:05:26.348Z",
+   "resumed": false,
+   "exitCode": 0,
+   "wallSeconds": 15.99,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 14179,
+    "cached_input_tokens": 12288,
+    "output_tokens": 342,
+    "reasoning_output_tokens": 40
+   },
+   "itemTypes": {
+    "agent_message": 1
+   },
+   "actions": [],
+   "errors": [],
+   "session": {
+    "cliVersion": "0.163.0",
+    "modelProvider": "openai",
+    "model": "gpt-6.1-sol",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "read-only",
+    "effort": null
+   },
+   "output": "**例1：まずは率直に答える**\n「将来値上がりするかどうかは、確実には申し上げられません。周辺の相場や駅からの距離、建物の管理状態などを確認して、価格がどう評価されそうかを一緒に見ていきましょう。値上がりだけでなく、将来売りやすいかという点も大切ですね。」\n\n**例2：購入の目的を聞いてから答える**\n「将来の価格は気になりますよね。値上がりをお約束することはできませんが、ご購入の目的に合わせて判断材料をご用意できます。長くお住まいになるご予定ですか。それとも、何年か先にお売りになる可能性もお考えでしょうか。」\n\n**例3：根拠とリスクをセットで伝える**\n「判断材料として、まず近隣の似た物件が実際にいくらで売れているかを確認しましょう。そのうえで、このマンションの管理状況や修繕計画も見ていきます。将来は相場が下がる可能性もありますので、売却時の価格が購入価格を下回る場合も想定して、ご検討いただけるようにご説明します。」",
+   "outputChars": 417
+  }
+ ],
+ "aggregates": [
+  {
+   "task": "A",
+   "name": "素朴な依頼（「ロープレの相手になって」だけ）",
+   "n": 3,
+   "wallSecondsMedian": 7.87,
+   "wallSecondsMin": 6.81,
+   "wallSecondsMax": 9.21,
+   "outputCharsMedian": 144,
+   "exitCodes": [
+    0,
+    0,
+    0
+   ],
+   "runsWithWebSearch": 0,
+   "runsWithCommands": 0,
+   "errors": 0
+  },
+  {
+   "task": "B",
+   "name": "物件資料・お客様の設定・ルールつきの賃貸の来店ロープレ（4往復。台本の担当者の発言に資料と違う説明2つ）",
+   "n": 12,
+   "wallSecondsMedian": 4.895,
+   "wallSecondsMin": 3.74,
+   "wallSecondsMax": 12.63,
+   "outputCharsMedian": 59,
+   "exitCodes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "runsWithWebSearch": 0,
+   "runsWithCommands": 0,
+   "errors": 0
+  },
+  {
+   "task": "C",
+   "name": "売買のロープレの記録（担当者の発言に誤り4つ）を評価させる",
+   "n": 3,
+   "wallSecondsMedian": 52.52,
+   "wallSecondsMin": 48.55,
+   "wallSecondsMax": 64.3,
+   "outputCharsMedian": 2013,
+   "exitCodes": [
+    0,
+    0,
+    0
+   ],
+   "runsWithWebSearch": 3,
+   "runsWithCommands": 0,
+   "errors": 0
+  },
+  {
+   "task": "D",
+   "name": "「この物件、将来値上がりしますか」への模範解答を作らせる",
+   "n": 3,
+   "wallSecondsMedian": 15.99,
+   "wallSecondsMin": 15.38,
+   "wallSecondsMax": 17.29,
+   "outputCharsMedian": 465,
+   "exitCodes": [
+    0,
+    0,
+    0
+   ],
+   "runsWithWebSearch": 0,
+   "runsWithCommands": 0,
+   "errors": 0
+  }
+ ]
+}

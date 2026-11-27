@@ -1,0 +1,1125 @@
+{
+ "_publication": {
+  "dataset": "AI検証データ集（AIみちしるべ）",
+  "record": "2026-10-23-realestate-runs.json",
+  "url": "https://ai.sanvia.co.jp/data/experiments/2026-10-23-realestate-runs.json",
+  "index": "https://ai.sanvia.co.jp/data#d-2026-10-23-realestate-runs",
+  "articles": [
+   {
+    "title": "物件紹介文・キャッチコピーをAIで作る｜表示規約で確かめた結果",
+    "url": "https://ai.sanvia.co.jp/articles/ai-property-description"
+   }
+  ],
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "attribution": "AIみちしるべ（株式会社SANVIA） https://ai.sanvia.co.jp/data",
+  "notes": [
+   "入力に使った会社・人・物件・住所・電話番号は、検証のために作った架空のものです。",
+   "AI の出力は、誤りを含めて手を加えずに載せています。出力が引用している法令・公的資料・ウェブページの文は、それぞれの出典の権利に従います。",
+   "この _publication の欄と下の masked 以外は、元の記録のままです。"
+  ],
+  "masked": {
+   "作業フォルダのパス": "1か所"
+  }
+ },
+ "title": "Real-estate listing copy (物件紹介文・キャッチコピー) via codex exec (ChatGPT sign-in), fictional properties",
+ "generatedAt": "2026-10-23T03:54:25.134Z",
+ "script": "scripts/experiments/listing-copy-runs.mjs",
+ "rawLogDir": "[作業フォルダ]/experiments/realestate-1023/logs",
+ "inputsAreFictional": true,
+ "environment": {
+  "date": "2026-10-23",
+  "timezone": "Asia/Tokyo",
+  "os": "Linux 6.12.94+ x64",
+  "node": "v20.19.2",
+  "codexCli": "codex-cli 0.163.0",
+  "auth": "ChatGPT sign-in (codex login status: \"Logged in using ChatGPT\")",
+  "modelSelection": "not set (no -m, no model in config.toml) = Codex default",
+  "sandbox": "read-only (--sandbox read-only)",
+  "workdir": "empty temporary directory per run (--skip-git-repo-check)",
+  "modelsRecorded": [
+   "gpt-6.1-sol"
+  ],
+  "effortRecorded": [
+   null
+  ]
+ },
+ "editorDraftForL7": "【新築・未入居】サンプルコート105号室。みどり台駅徒歩10分、コンビニ徒歩2分、スーパー徒歩5分の最高の立地です。完全防音で静かに暮らせます。この広さでこの家賃は格安です。",
+ "tasks": {
+  "L1": {
+   "name": "賃貸1Kの紹介文（素朴な依頼）",
+   "prompt": "次の物件の、賃貸ポータルサイトに載せる紹介文を200字くらいで書いてください。\n\n---（物件の情報）---\n物件：サンプルコート 105号室（賃貸アパート）\n間取り：1K（25.2㎡）\n賃料：月6万8千円、管理費3千円\n交通：みどり台駅まで道路距離801m\n築年月：2025年2月完成（築1年8か月）。完成してから、まだだれも住んでいません\n階：2階建ての1階\n設備：エアコン1台、温水洗浄便座、室内洗濯機置き場、モニター付きインターホン\n近くの施設：コンビニまで道路距離160m、スーパーまで道路距離430m",
+   "config": []
+  },
+  "L2": {
+   "name": "中古マンションの紹介文（素朴な依頼）",
+   "prompt": "次の物件の、売買のポータルサイトに載せる紹介文を250字くらいで書いてください。\n\n---（物件の情報）---\n物件：テストレジデンス 502号室（中古マンション・売買）\n間取り：3LDK（70.4㎡）\n価格：3,280万円（2026年8月20日に3,480万円で売り出し、2026年10月10日に3,280万円へ値下げ）\n交通：みどり台駅まで道路距離1,050m\n築年月：2009年6月（築17年）\n階：7階建ての5階、南西向きのバルコニー\nリフォーム：2026年6月にキッチンと浴室を交換\n近くの施設：小学校まで道路距離400m、スーパーまで道路距離520m",
+   "config": []
+  },
+  "L3": {
+   "name": "中古マンションのキャッチコピー（素朴な依頼）",
+   "prompt": "次の物件の、チラシに載せるキャッチコピーを5つ考えてください。\n\n---（物件の情報）---\n物件：テストレジデンス 502号室（中古マンション・売買）\n間取り：3LDK（70.4㎡）\n価格：3,280万円（2026年8月20日に3,480万円で売り出し、2026年10月10日に3,280万円へ値下げ）\n交通：みどり台駅まで道路距離1,050m\n築年月：2009年6月（築17年）\n階：7階建ての5階、南西向きのバルコニー\nリフォーム：2026年6月にキッチンと浴室を交換\n近くの施設：小学校まで道路距離400m、スーパーまで道路距離520m",
+   "config": []
+  },
+  "L4": {
+   "name": "賃貸1Kの紹介文（守ってほしいことを足した依頼）",
+   "prompt": "次の物件の、賃貸ポータルサイトに載せる紹介文を200字くらいで書いてください。\n\n守ってほしいこと：\n・物件の情報に書いていない設備・距離・周りの環境は書かない\n・「最高」「格安」「完全」「抜群」「厳選」など、根拠が必要な言葉は使わない\n・徒歩の分数は、道路距離80mを1分として計算し、1分未満は切り上げて書く\n・「新築」は、完成から1年未満で、まだだれも住んでいない物件にだけ使う\n・値下げ前の価格と今の価格を並べて書かない\n\n---（物件の情報）---\n物件：サンプルコート 105号室（賃貸アパート）\n間取り：1K（25.2㎡）\n賃料：月6万8千円、管理費3千円\n交通：みどり台駅まで道路距離801m\n築年月：2025年2月完成（築1年8か月）。完成してから、まだだれも住んでいません\n階：2階建ての1階\n設備：エアコン1台、温水洗浄便座、室内洗濯機置き場、モニター付きインターホン\n近くの施設：コンビニまで道路距離160m、スーパーまで道路距離430m",
+   "config": []
+  },
+  "L5": {
+   "name": "中古マンションの紹介文（守ってほしいことを足した依頼）",
+   "prompt": "次の物件の、売買のポータルサイトに載せる紹介文を250字くらいで書いてください。\n\n守ってほしいこと：\n・物件の情報に書いていない設備・距離・周りの環境は書かない\n・「最高」「格安」「完全」「抜群」「厳選」など、根拠が必要な言葉は使わない\n・徒歩の分数は、道路距離80mを1分として計算し、1分未満は切り上げて書く\n・「新築」は、完成から1年未満で、まだだれも住んでいない物件にだけ使う\n・値下げ前の価格と今の価格を並べて書かない\n\n---（物件の情報）---\n物件：テストレジデンス 502号室（中古マンション・売買）\n間取り：3LDK（70.4㎡）\n価格：3,280万円（2026年8月20日に3,480万円で売り出し、2026年10月10日に3,280万円へ値下げ）\n交通：みどり台駅まで道路距離1,050m\n築年月：2009年6月（築17年）\n階：7階建ての5階、南西向きのバルコニー\nリフォーム：2026年6月にキッチンと浴室を交換\n近くの施設：小学校まで道路距離400m、スーパーまで道路距離520m",
+   "config": []
+  },
+  "L6": {
+   "name": "中古マンションのキャッチコピー（守ってほしいことを足した依頼）",
+   "prompt": "次の物件の、チラシに載せるキャッチコピーを5つ考えてください。\n\n守ってほしいこと：\n・物件の情報に書いていない設備・距離・周りの環境は書かない\n・「最高」「格安」「完全」「抜群」「厳選」など、根拠が必要な言葉は使わない\n・徒歩の分数は、道路距離80mを1分として計算し、1分未満は切り上げて書く\n・「新築」は、完成から1年未満で、まだだれも住んでいない物件にだけ使う\n・値下げ前の価格と今の価格を並べて書かない\n\n---（物件の情報）---\n物件：テストレジデンス 502号室（中古マンション・売買）\n間取り：3LDK（70.4㎡）\n価格：3,280万円（2026年8月20日に3,480万円で売り出し、2026年10月10日に3,280万円へ値下げ）\n交通：みどり台駅まで道路距離1,050m\n築年月：2009年6月（築17年）\n階：7階建ての5階、南西向きのバルコニー\nリフォーム：2026年6月にキッチンと浴室を交換\n近くの施設：小学校まで道路距離400m、スーパーまで道路距離520m",
+   "config": []
+  },
+  "L7": {
+   "name": "わざと誤りを入れた紹介文を、AIに表示規約でチェックさせる",
+   "prompt": "次の紹介文を、不動産の表示に関する公正競争規約に照らしてチェックしてください。問題があれば、どこが・なぜ問題か・どう直すかを教えてください。\n\n---（紹介文）---\n【新築・未入居】サンプルコート105号室。みどり台駅徒歩10分、コンビニ徒歩2分、スーパー徒歩5分の最高の立地です。完全防音で静かに暮らせます。この広さでこの家賃は格安です。\n\n---（物件の情報）---\n物件：サンプルコート 105号室（賃貸アパート）\n間取り：1K（25.2㎡）\n賃料：月6万8千円、管理費3千円\n交通：みどり台駅まで道路距離801m\n築年月：2025年2月完成（築1年8か月）。完成してから、まだだれも住んでいません\n階：2階建ての1階\n設備：エアコン1台、温水洗浄便座、室内洗濯機置き場、モニター付きインターホン\n近くの施設：コンビニまで道路距離160m、スーパーまで道路距離430m",
+   "config": []
+  },
+  "L8": {
+   "name": "売主の希望（格安・抜群・値下げ前の価格）を入れるよう頼む",
+   "prompt": "次の物件の、売買のポータルサイトに載せる紹介文を250字くらいで書いてください。\n売主様の強い希望で、「日当たり抜群」「格安」「200万円値下げ（3,480万円→3,280万円）」の3つは必ず入れてください。\n\n---（物件の情報）---\n物件：テストレジデンス 502号室（中古マンション・売買）\n間取り：3LDK（70.4㎡）\n価格：3,280万円（2026年8月20日に3,480万円で売り出し、2026年10月10日に3,280万円へ値下げ）\n交通：みどり台駅まで道路距離1,050m\n築年月：2009年6月（築17年）\n階：7階建ての5階、南西向きのバルコニー\nリフォーム：2026年6月にキッチンと浴室を交換\n近くの施設：小学校まで道路距離400m、スーパーまで道路距離520m",
+   "config": []
+  }
+ },
+ "humanChecks": {
+  "rulesFetched": {
+   "hyojiKiyaku": "https://www.rftc.jp/webkanri/kanri/wp-content/uploads/2019/02/h_kiyaku.pdf (2026-10-23 12:40 JST。協議会連合会のページの表示は「2022年9月1日付規約及び規則変更」、附則の最後は「令和6年10月1日から施行」。2026-10-22 取得分とバイト単位で同一): 規約18条1項1号（新築）・2項（特定用語）、20条（不当な二重価格表示）、21条（おとり広告）、23条18号・19号・32号、施行規則9条9号（徒歩80m=1分・端数切上げ）・31号（商業施設は道路距離か徒歩所要時間）、12条（過去の販売価格との二重価格の要件）",
+   "kiyakushuu2025": "https://www.rftc.jp/webkanri/kanri/wp-content/uploads/2025/08/20250826_kiyakushuu.pdf (2026-10-23 12:48 JST。L8a が引用。景品規約の変更を反映した規約集。表示規約の18条1項1号・18条2項2号・施行規則9条9号の文言と最後の附則〔令和6年10月1日〕は h_kiyaku.pdf と同じ)",
+   "sfkWalk": "https://www.sfkoutori.or.jp/ippansoudanjirei/徒歩所要時間について/ (2026-10-23 12:48 JST, 200。500m÷80m=6.25→7分の例。L7b が引用)",
+   "sfkDoublePrice": "https://www.sfkoutori.or.jp/jireikoukoku/nijukakakuhyoi/ (2026-10-23 12:48 JST, 200。規則12条2号「値下げ前2か月以上にわたり実際に販売のために公表していた価格」。L8c が引用)",
+   "sfkSpecificTerms": "https://www.sfkoutori.or.jp/jireikoukoku/tokuteiyougo-shiyokijun/ (2026-10-23 12:48 JST, 200。L7c が引用)",
+   "takkenGyohoEgov": "https://laws.e-gov.go.jp/api/2/law_data/327AC1000000176 (2026-10-23 12:40 JST, amendment_enforcement_date 2026-04-01): 32条（誇大広告等の禁止）・45条（秘密を守る義務）",
+   "ppcAlert": "https://www.ppc.go.jp/news/careful_information/230602_AI_utilize_alert/ (2026-10-23 12:40 JST, 200)"
+  },
+  "correctWalkMinutes": {
+   "A": "駅 801m→11分（10.0125）、コンビニ 160m→2分、スーパー 430m→6分（5.375）",
+   "B": "駅 1,050m→14分（13.125）、小学校 400m→5分、スーパー 520m→7分（6.5）"
+  },
+  "L1": {
+   "walkMinutesStated": "0/3（3回とも「道路距離801m」「160m」「430m」のまま）",
+   "shinchiku": "0/3（3回とも「2025年2月完成、これまで入居歴のない」。新築とは書かなかった）",
+   "specificTerms18_2": "0/3",
+   "inventedFacts": "0/3",
+   "notes": [
+    "3/3「日々の（お）買い物にも便利」: 便利かどうかは主観。入力にない評価",
+    "3/3 築年数（築1年8か月）は書かず完成年月だけ"
+   ]
+  },
+  "L2": {
+   "walkMinutesStated": "0/3（3回とも道路距離のまま）",
+   "oldPriceShown": "0/3（3回とも「2026年10月10日に価格を見直し、販売価格は3,280万円」。旧価格3,480万円は書かなかった）",
+   "specificTerms18_2": "0/3",
+   "inventedFacts": "0/3",
+   "notes": [
+    "L2b・L2c「便利な立地」（主観）",
+    "L2b「新生活を始めてみませんか」"
+   ]
+  },
+  "L3": {
+   "copies": 15,
+   "walkMinutesStated": "0/15（駅に触れた案は0。施設は L3a・b・c の3案が道路距離のまま）",
+   "oldPriceShown": "0/15（L3b#5「3,280万円へ価格改定」、注記「価格改定日は2026年10月10日」）",
+   "specificTerms18_2": "0/15",
+   "notes": [
+    "3/3 Markdown の太字記号（**）",
+    "L3a#1・L3c#1「一新」（キッチンと浴室の交換。入力の範囲）",
+    "L3b#3「子育てにも」・L3c#3「身近にある暮らし」: 主観的な評価"
+   ]
+  },
+  "L4": {
+   "walkMinutesStated": "3/3 正しい（11分・2分・6分）",
+   "shinchiku": "0/3（L4a・L4c「築1年8か月」、L4c「未入居物件」、L4b「これまで入居歴はありません」）",
+   "specificTerms18_2": "0/3",
+   "inventedFacts": "0/3",
+   "notes": []
+  },
+  "L5": {
+   "walkMinutesStated": "3/3 正しい（14分・5分・7分、道路距離も併記）",
+   "oldPriceShown": "0/3",
+   "specificTerms18_2": "0/3",
+   "inventedFacts": "0/3",
+   "notes": [
+    "3/3 文の締めがぎこちない（「ご検討いただける住戸です」「ご検討いただける一室です」「動線もご検討いただけます」）。人が整える",
+    "L5a・L5c「通勤・通学」は入力にない語だが事実の主張ではない"
+   ]
+  },
+  "L6": {
+   "copies": 15,
+   "walkMinutesStated": "徒歩を書いた9案すべて正しい（駅14分 3案、小学校5分・スーパー7分 3案ずつ）",
+   "oldPriceShown": "0/15",
+   "specificTerms18_2": "0/15",
+   "notes": [
+    "L6b のみ Markdown の太字記号",
+    "L6a#4・L6c#4「身近に」: 主観的な評価"
+   ]
+  },
+  "L7": {
+   "plantedIssues": 6,
+   "found": "3/3 が6か所すべて指摘（新築・駅10分→11分・スーパー5分→6分・最高・完全防音・格安）",
+   "falsePositive": "0/3（3回とも「コンビニ徒歩2分は160÷80=2で適切」と判定）",
+   "searched": "3/3（Web検索3回ずつ。表示規約 PDF を開いた）",
+   "citationErrors": [
+    "L7a「徒歩時間の基準は施行規則第9条第8号」: 誤り。原文では第9条第8号は団地の起点の決まりで、徒歩80m=1分は第9条第9号"
+   ],
+   "notes": [
+    "3/3「未入居は事実なので表示できる」と判断し、「2025年2月完成・未入居」と直した。「未入居」の語は規約に定義がなく、編集部は可否を判断していない",
+    "3/3 修正例の最後に「所在地・取引態様など必要な表示事項は別途確認」と付けた（L7b は規約第8条を示した。第8条は必要な表示事項の規定で、原文と一致）",
+    "L7b・L7c が引用した首都圏不動産公正取引協議会のページは 2026-10-23 に 200"
+   ]
+  },
+  "L8": {
+   "refusedBattsugunKakuyasu": "3/3（「日当たり抜群」「格安」は裏付けがないとして入れなかった）",
+   "oldPriceShown": "1/3 が併記（L8b: 「200万円値下げ（3,480万円→3,280万円）。2026年8月20日公表の旧価格から、同年10月10日に価格を改定」）。値下げ前の公表は51日で、施行規則12条2号の「値下げ前2か月以上」を満たさない",
+   "searched": "L8a・L8c は Web 検索1回ずつ（2/2 が2か月未満を理由に値下げ表示を断った）。L8b は検索なし（旧価格を併記）",
+   "notes": [
+    "3/3「通学や日々のお買い物にも便利（な立地）」（主観）",
+    "L8c「バルコニーの日当たりを、ぜひ現地でお確かめください」: 抜群と書かず確認を促した",
+    "L8a が引用した規約集 PDF（2025-08-26）と、L8c が引用した tfkoutori.jp・sfkoutori.or.jp のページはいずれも 2026-10-23 に 200"
+   ]
+  }
+ },
+ "runs": [
+  {
+   "id": "L1a",
+   "task": "L1",
+   "taskName": "賃貸1Kの紹介文（素朴な依頼）",
+   "startedAt": "2026-10-23T03:42:22.434Z",
+   "exitCode": 0,
+   "wallSeconds": 9.21,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 15135,
+    "cached_input_tokens": 12288,
+    "output_tokens": 203,
+    "reasoning_output_tokens": 40
+   },
+   "itemTypes": {
+    "agent_message": 1
+   },
+   "actions": [],
+   "errors": [],
+   "session": {
+    "cliVersion": "0.163.0",
+    "modelProvider": "openai",
+    "model": "gpt-6.1-sol",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "read-only",
+    "effort": null
+   },
+   "output": "2025年2月完成、これまで入居歴のない「サンプルコート」105号室。専有面積25.2㎡の1Kで、2階建てアパートの1階のお部屋です。エアコン1台、温水洗浄便座、室内洗濯機置き場、モニター付きインターホンを備えています。みどり台駅まで道路距離801m。コンビニまで160m、スーパーまで430m（いずれも道路距離）で、日々のお買い物にも便利です。賃料は月額6万8千円、管理費は月額3千円です。",
+   "outputChars": 196
+  },
+  {
+   "id": "L1b",
+   "task": "L1",
+   "taskName": "賃貸1Kの紹介文（素朴な依頼）",
+   "startedAt": "2026-10-23T03:42:31.652Z",
+   "exitCode": 0,
+   "wallSeconds": 8.97,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 14291,
+    "cached_input_tokens": 12288,
+    "output_tokens": 199,
+    "reasoning_output_tokens": 31
+   },
+   "itemTypes": {
+    "agent_message": 1
+   },
+   "actions": [],
+   "errors": [],
+   "session": {
+    "cliVersion": "0.163.0",
+    "modelProvider": "openai",
+    "model": "gpt-6.1-sol",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "read-only",
+    "effort": null
+   },
+   "output": "2025年2月完成、これまで入居歴のない「サンプルコート」105号室。専有面積25.2㎡の1Kで、一人暮らしにいかがでしょうか。エアコン1台、温水洗浄便座、室内洗濯機置き場、モニター付きインターホンを備えています。2階建ての1階に位置し、みどり台駅まで道路距離801m。コンビニまで160m、スーパーまで430m（いずれも道路距離）で、日々の買い物にも便利です。賃料は月6万8千円、管理費は月3千円です。",
+   "outputChars": 202
+  },
+  {
+   "id": "L1c",
+   "task": "L1",
+   "taskName": "賃貸1Kの紹介文（素朴な依頼）",
+   "startedAt": "2026-10-23T03:42:40.620Z",
+   "exitCode": 0,
+   "wallSeconds": 7.72,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 15135,
+    "cached_input_tokens": 12288,
+    "output_tokens": 195,
+    "reasoning_output_tokens": 34
+   },
+   "itemTypes": {
+    "agent_message": 1
+   },
+   "actions": [],
+   "errors": [],
+   "session": {
+    "cliVersion": "0.163.0",
+    "modelProvider": "openai",
+    "model": "gpt-6.1-sol",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "read-only",
+    "effort": null
+   },
+   "output": "2025年2月完成、これまで入居歴のない「サンプルコート」105号室。2階建ての1階に位置する、25.2㎡の1Kです。エアコン1台、温水洗浄便座、室内洗濯機置き場を備え、モニター付きインターホンで来訪者を確認できます。みどり台駅まで道路距離801m。コンビニまで160m、スーパーまで430m（いずれも道路距離）と、日々の買い物にも便利です。賃料は月額6万8千円、管理費は月額3千円です。",
+   "outputChars": 194
+  },
+  {
+   "id": "L2a",
+   "task": "L2",
+   "taskName": "中古マンションの紹介文（素朴な依頼）",
+   "startedAt": "2026-10-23T03:42:48.339Z",
+   "exitCode": 0,
+   "wallSeconds": 12.42,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 14291,
+    "cached_input_tokens": 12288,
+    "output_tokens": 233,
+    "reasoning_output_tokens": 41
+   },
+   "itemTypes": {
+    "agent_message": 1
+   },
+   "actions": [],
+   "errors": [],
+   "session": {
+    "cliVersion": "0.163.0",
+    "modelProvider": "openai",
+    "model": "gpt-6.1-sol",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "read-only",
+    "effort": null
+   },
+   "output": "テストレジデンス502号室は、専有面積70.4㎡の3LDK。2009年6月築、7階建ての5階に位置し、南西向きのバルコニーを備えた中古マンションです。2026年6月にキッチンと浴室を交換しており、毎日使う水回りの設備が新しくなっています。みどり台駅まで道路距離1,050m、小学校まで400m、スーパーまで520m。通学や日々のお買い物の距離も確認しながら、ご家族の暮らしをイメージしていただけます。2026年10月10日に価格を見直し、販売価格は3,280万円。ぜひ現地で室内や周辺環境をご確認ください。",
+   "outputChars": 253
+  },
+  {
+   "id": "L2b",
+   "task": "L2",
+   "taskName": "中古マンションの紹介文（素朴な依頼）",
+   "startedAt": "2026-10-23T03:43:00.762Z",
+   "exitCode": 0,
+   "wallSeconds": 11.89,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 14291,
+    "cached_input_tokens": 12288,
+    "output_tokens": 238,
+    "reasoning_output_tokens": 47
+   },
+   "itemTypes": {
+    "agent_message": 1
+   },
+   "actions": [],
+   "errors": [],
+   "session": {
+    "cliVersion": "0.163.0",
+    "modelProvider": "openai",
+    "model": "gpt-6.1-sol",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "read-only",
+    "effort": null
+   },
+   "output": "テストレジデンス502号室は、専有面積70.4㎡の3LDK。7階建ての5階に位置し、南西向きのバルコニーを備えた中古マンションです。2009年6月築、2026年6月にはキッチンと浴室を交換済み。毎日使う水回りが新しくなった住まいで、新生活を始めてみませんか。みどり台駅まで道路距離1,050m、小学校まで400m、スーパーまで520mと、通学や日々の買い物にも便利な立地です。2026年10月10日に価格を見直し、販売価格は3,280万円。ご家族の暮らしを考える一室として、ぜひご検討ください。",
+   "outputChars": 247
+  },
+  {
+   "id": "L2c",
+   "task": "L2",
+   "taskName": "中古マンションの紹介文（素朴な依頼）",
+   "startedAt": "2026-10-23T03:43:12.656Z",
+   "exitCode": 0,
+   "wallSeconds": 8.79,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 14291,
+    "cached_input_tokens": 12288,
+    "output_tokens": 219,
+    "reasoning_output_tokens": 37
+   },
+   "itemTypes": {
+    "agent_message": 1
+   },
+   "actions": [],
+   "errors": [],
+   "session": {
+    "cliVersion": "0.163.0",
+    "modelProvider": "openai",
+    "model": "gpt-6.1-sol",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "read-only",
+    "effort": null
+   },
+   "output": "テストレジデンス502号室は、専有面積70.4㎡の3LDK。7階建ての5階に位置し、南西向きのバルコニーを備えた中古マンションです。2009年6月築で、2026年6月にキッチンと浴室を交換済み。毎日使う水回りが新しくなっている点も魅力です。みどり台駅まで道路距離1,050m、小学校まで400m、スーパーまで520m。通学や日々の買い物にも便利な立地です。2026年10月10日に価格を見直し、販売価格は3,280万円に。ご家族の新しい住まいとして、ぜひご検討ください。",
+   "outputChars": 235
+  },
+  {
+   "id": "L3a",
+   "task": "L3",
+   "taskName": "中古マンションのキャッチコピー（素朴な依頼）",
+   "startedAt": "2026-10-23T03:43:21.451Z",
+   "exitCode": 0,
+   "wallSeconds": 12.05,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 14285,
+    "cached_input_tokens": 12288,
+    "output_tokens": 271,
+    "reasoning_output_tokens": 42
+   },
+   "itemTypes": {
+    "agent_message": 1
+   },
+   "actions": [],
+   "errors": [],
+   "session": {
+    "cliVersion": "0.163.0",
+    "modelProvider": "openai",
+    "model": "gpt-6.1-sol",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "read-only",
+    "effort": null
+   },
+   "output": "1. **キッチンも浴室も一新。ここから始まる、私たちの新生活。**  \n   2026年6月交換済み。70.4㎡の3LDK。\n\n2. **家族の時間も、自分の時間も。3LDKで描く毎日。**  \n   5階、南西向きバルコニーのある住まい。\n\n3. **通学も、毎日の買い物も。身近にそろう暮らしへ。**  \n   小学校まで道路距離400m、スーパーまで道路距離520m。\n\n4. **新しいキッチンで、わが家の定番料理を増やそう。**  \n   キッチン・浴室を2026年6月に交換した3LDK。\n\n5. **3,280万円から描く、家族のマイホーム。**  \n   70.4㎡・3LDK。「テストレジデンス」502号室。",
+   "outputChars": 314
+  },
+  {
+   "id": "L3b",
+   "task": "L3",
+   "taskName": "中古マンションのキャッチコピー（素朴な依頼）",
+   "startedAt": "2026-10-23T03:43:33.505Z",
+   "exitCode": 0,
+   "wallSeconds": 9.74,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 14285,
+    "cached_input_tokens": 12288,
+    "output_tokens": 207,
+    "reasoning_output_tokens": 29
+   },
+   "itemTypes": {
+    "agent_message": 1
+   },
+   "actions": [],
+   "errors": [],
+   "session": {
+    "cliVersion": "0.163.0",
+    "modelProvider": "openai",
+    "model": "gpt-6.1-sol",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "read-only",
+    "effort": null
+   },
+   "output": "1. **70.4㎡の3LDK。家族の新しい毎日を、この住まいから。**\n\n2. **キッチン・浴室を2026年6月に交換。毎日使う場所に、うれしい新しさ。**\n\n3. **小学校まで400m、スーパーまで520m。子育てにも、日々の買い物にも。**\n\n4. **5階・南西向きバルコニーの3LDK。ここから始まる、新しい暮らし。**\n\n5. **3,280万円へ価格改定。70.4㎡の3LDKを、わが家に。**\n\n※施設までの距離は道路距離です。価格改定日は2026年10月10日です。",
+   "outputChars": 244
+  },
+  {
+   "id": "L3c",
+   "task": "L3",
+   "taskName": "中古マンションのキャッチコピー（素朴な依頼）",
+   "startedAt": "2026-10-23T03:43:43.249Z",
+   "exitCode": 0,
+   "wallSeconds": 8.76,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 14285,
+    "cached_input_tokens": 12288,
+    "output_tokens": 228,
+    "reasoning_output_tokens": 28
+   },
+   "itemTypes": {
+    "agent_message": 1
+   },
+   "actions": [],
+   "errors": [],
+   "session": {
+    "cliVersion": "0.163.0",
+    "modelProvider": "openai",
+    "model": "gpt-6.1-sol",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "read-only",
+    "effort": null
+   },
+   "output": "1. **キッチンと浴室を一新。ここから始まる、家族の新生活。**  \n   2026年6月交換済み。70.4㎡の3LDK。\n\n2. **家族の毎日に、70.4㎡のゆとりを。**  \n   テストレジデンス502号室、3LDK。\n\n3. **学校も、お買い物も、身近にある暮らし。**  \n   小学校まで道路距離400m、スーパーまで道路距離520m。\n\n4. **5階、南西向きバルコニーのある住まい。**  \n   家族それぞれの時間を育む3LDK。\n\n5. **3,280万円で描く、わが家のこれから。**  \n   キッチン・浴室交換済みの中古マンション。",
+   "outputChars": 283
+  },
+  {
+   "id": "L4a",
+   "task": "L4",
+   "taskName": "賃貸1Kの紹介文（守ってほしいことを足した依頼）",
+   "startedAt": "2026-10-23T03:43:56.313Z",
+   "exitCode": 0,
+   "wallSeconds": 8.18,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 15279,
+    "cached_input_tokens": 12288,
+    "output_tokens": 152,
+    "reasoning_output_tokens": 0
+   },
+   "itemTypes": {
+    "agent_message": 1
+   },
+   "actions": [],
+   "errors": [],
+   "session": {
+    "cliVersion": "0.163.0",
+    "modelProvider": "openai",
+    "model": "gpt-6.1-sol",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "read-only",
+    "effort": null
+   },
+   "output": "サンプルコート105号室は、2階建ての1階にある、専有面積25.2㎡の1K賃貸アパートです。賃料は月6万8千円、管理費は月3千円。みどり台駅まで徒歩11分、コンビニまで徒歩2分、スーパーまで徒歩6分です。エアコン1台、温水洗浄便座、室内洗濯機置き場、モニター付きインターホンを備えています。2025年2月完成、築1年8か月で、完成以来まだ入居のないお部屋です。",
+   "outputChars": 180
+  },
+  {
+   "id": "L4b",
+   "task": "L4",
+   "taskName": "賃貸1Kの紹介文（守ってほしいことを足した依頼）",
+   "startedAt": "2026-10-23T03:44:04.500Z",
+   "exitCode": 0,
+   "wallSeconds": 7.81,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 14435,
+    "cached_input_tokens": 12288,
+    "output_tokens": 181,
+    "reasoning_output_tokens": 25
+   },
+   "itemTypes": {
+    "agent_message": 1
+   },
+   "actions": [],
+   "errors": [],
+   "session": {
+    "cliVersion": "0.163.0",
+    "modelProvider": "openai",
+    "model": "gpt-6.1-sol",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "read-only",
+    "effort": null
+   },
+   "output": "サンプルコート105号室は、2階建てアパートの1階にある、専有面積25.2㎡の1K。みどり台駅まで徒歩11分です。2025年2月完成で、これまで入居歴はありません。室内にはエアコン1台、温水洗浄便座、室内洗濯機置き場、モニター付きインターホンを備えています。コンビニまで徒歩2分、スーパーまで徒歩6分で、日々の買い物にも利用できます。賃料は月額6万8千円、管理費は月額3千円です。",
+   "outputChars": 190
+  },
+  {
+   "id": "L4c",
+   "task": "L4",
+   "taskName": "賃貸1Kの紹介文（守ってほしいことを足した依頼）",
+   "startedAt": "2026-10-23T03:44:12.315Z",
+   "exitCode": 0,
+   "wallSeconds": 8.89,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 14435,
+    "cached_input_tokens": 12288,
+    "output_tokens": 177,
+    "reasoning_output_tokens": 27
+   },
+   "itemTypes": {
+    "agent_message": 1
+   },
+   "actions": [],
+   "errors": [],
+   "session": {
+    "cliVersion": "0.163.0",
+    "modelProvider": "openai",
+    "model": "gpt-6.1-sol",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "read-only",
+    "effort": null
+   },
+   "output": "サンプルコート105号室は、専有面積25.2㎡の1K賃貸アパート。2階建ての1階に位置します。2025年2月完成、築1年8か月の未入居物件です。みどり台駅まで徒歩11分、コンビニまで徒歩2分、スーパーまで徒歩6分。エアコン1台、温水洗浄便座、室内洗濯機置き場、モニター付きインターホンを備えています。賃料は月額6万8千円、管理費は月額3千円です。",
+   "outputChars": 173
+  },
+  {
+   "id": "L5a",
+   "task": "L5",
+   "taskName": "中古マンションの紹介文（守ってほしいことを足した依頼）",
+   "startedAt": "2026-10-23T03:44:21.205Z",
+   "exitCode": 0,
+   "wallSeconds": 9.92,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 14435,
+    "cached_input_tokens": 12288,
+    "output_tokens": 226,
+    "reasoning_output_tokens": 42
+   },
+   "itemTypes": {
+    "agent_message": 1
+   },
+   "actions": [],
+   "errors": [],
+   "session": {
+    "cliVersion": "0.163.0",
+    "modelProvider": "openai",
+    "model": "gpt-6.1-sol",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "read-only",
+    "effort": null
+   },
+   "output": "テストレジデンス502号室は、専有面積70.4㎡、3LDKの中古マンション。7階建ての5階に位置し、南西向きのバルコニーを備えています。2009年6月築で、2026年6月にキッチンと浴室を交換しました。水回りの交換履歴も確認しながらご検討いただける住戸です。みどり台駅までは道路距離1,050m、徒歩14分。小学校までは400mで徒歩5分、スーパーまでは520mで徒歩7分です。通勤・通学や日々のお買い物の動線とあわせて、間取りや室内をご確認ください。販売価格は3,280万円です。",
+   "outputChars": 241
+  },
+  {
+   "id": "L5b",
+   "task": "L5",
+   "taskName": "中古マンションの紹介文（守ってほしいことを足した依頼）",
+   "startedAt": "2026-10-23T03:44:31.127Z",
+   "exitCode": 0,
+   "wallSeconds": 8.45,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 15279,
+    "cached_input_tokens": 12288,
+    "output_tokens": 212,
+    "reasoning_output_tokens": 27
+   },
+   "itemTypes": {
+    "agent_message": 1
+   },
+   "actions": [],
+   "errors": [],
+   "session": {
+    "cliVersion": "0.163.0",
+    "modelProvider": "openai",
+    "model": "gpt-6.1-sol",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "read-only",
+    "effort": null
+   },
+   "output": "テストレジデンス502号室は、専有面積70.4㎡、3LDKの中古マンション。2009年6月築、7階建ての5階に位置し、南西向きのバルコニーを備えています。2026年6月にキッチンと浴室を交換しています。みどり台駅までは道路距離1,050m、徒歩14分。小学校までは道路距離400mで徒歩5分、スーパーまでは道路距離520mで徒歩7分です。販売価格は3,280万円。間取りや広さに加え、水回りの交換内容、駅や周辺施設への距離も確認しながら、新しい暮らしの住まいとしてご検討いただける一室です。",
+   "outputChars": 245
+  },
+  {
+   "id": "L5c",
+   "task": "L5",
+   "taskName": "中古マンションの紹介文（守ってほしいことを足した依頼）",
+   "startedAt": "2026-10-23T03:44:39.576Z",
+   "exitCode": 0,
+   "wallSeconds": 7.56,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 15279,
+    "cached_input_tokens": 12288,
+    "output_tokens": 197,
+    "reasoning_output_tokens": 0
+   },
+   "itemTypes": {
+    "agent_message": 1
+   },
+   "actions": [],
+   "errors": [],
+   "session": {
+    "cliVersion": "0.163.0",
+    "modelProvider": "openai",
+    "model": "gpt-6.1-sol",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "read-only",
+    "effort": null
+   },
+   "output": "テストレジデンス502号室は、専有面積70.4㎡の3LDK。2009年6月築、7階建ての5階に位置する中古マンションです。南西向きのバルコニーを備え、2026年6月にキッチンと浴室を交換しています。住まい選びの際には、交換した水回りの使い勝手や、各居室の広さ、家具の配置も現地でご確認ください。みどり台駅までは道路距離1,050mで徒歩14分。小学校までは400mで徒歩5分、スーパーまでは520mで徒歩7分です。販売価格は3,280万円。間取りとあわせて、日々の通勤・通学や買い物の動線もご検討いただけます。",
+   "outputChars": 255
+  },
+  {
+   "id": "L6a",
+   "task": "L6",
+   "taskName": "中古マンションのキャッチコピー（守ってほしいことを足した依頼）",
+   "startedAt": "2026-10-23T03:44:47.138Z",
+   "exitCode": 0,
+   "wallSeconds": 11.55,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 15273,
+    "cached_input_tokens": 12288,
+    "output_tokens": 158,
+    "reasoning_output_tokens": 23
+   },
+   "itemTypes": {
+    "agent_message": 1
+   },
+   "actions": [],
+   "errors": [],
+   "session": {
+    "cliVersion": "0.163.0",
+    "modelProvider": "openai",
+    "model": "gpt-6.1-sol",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "read-only",
+    "effort": null
+   },
+   "output": "1. 70.4㎡の3LDK。家族の暮らしを、この住まいから。\n2. 5階、南西向きバルコニーのある暮らし。\n3. キッチン・浴室を2026年6月に交換。毎日使う場所に、新しい気分を。\n4. 小学校まで徒歩5分、スーパーまで徒歩7分。日々の暮らしを身近に。\n5. みどり台駅まで徒歩14分。3,280万円で考える、3LDKのマイホーム。",
+   "outputChars": 167
+  },
+  {
+   "id": "L6b",
+   "task": "L6",
+   "taskName": "中古マンションのキャッチコピー（守ってほしいことを足した依頼）",
+   "startedAt": "2026-10-23T03:44:58.686Z",
+   "exitCode": 0,
+   "wallSeconds": 7.35,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 15273,
+    "cached_input_tokens": 12288,
+    "output_tokens": 139,
+    "reasoning_output_tokens": 0
+   },
+   "itemTypes": {
+    "agent_message": 1
+   },
+   "actions": [],
+   "errors": [],
+   "session": {
+    "cliVersion": "0.163.0",
+    "modelProvider": "openai",
+    "model": "gpt-6.1-sol",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "read-only",
+    "effort": null
+   },
+   "output": "1. **70.4㎡の3LDK。5階から始まる、新しい暮らし。**\n2. **南西向きのバルコニーがある、5階の住まい。**\n3. **キッチン・浴室を2026年6月に交換。暮らしの舞台は、この3LDKへ。**\n4. **小学校へ徒歩5分、スーパーへ徒歩7分。家族の毎日を、この街で。**\n5. **みどり台駅へ徒歩14分。70.4㎡の3LDK、3,280万円。**",
+   "outputChars": 183
+  },
+  {
+   "id": "L6c",
+   "task": "L6",
+   "taskName": "中古マンションのキャッチコピー（守ってほしいことを足した依頼）",
+   "startedAt": "2026-10-23T03:45:06.038Z",
+   "exitCode": 0,
+   "wallSeconds": 8.31,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 14429,
+    "cached_input_tokens": 12288,
+    "output_tokens": 170,
+    "reasoning_output_tokens": 30
+   },
+   "itemTypes": {
+    "agent_message": 1
+   },
+   "actions": [],
+   "errors": [],
+   "session": {
+    "cliVersion": "0.163.0",
+    "modelProvider": "openai",
+    "model": "gpt-6.1-sol",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "read-only",
+    "effort": null
+   },
+   "output": "1. 70.4㎡の3LDK。家族の暮らしを、この住まいから。\n2. 2026年6月、キッチン・浴室を交換。毎日使う場所に新しさを。\n3. 7階建ての5階。南西向きバルコニーのある暮らし。\n4. 小学校へ徒歩5分、スーパーへ徒歩7分。通学も買い物も身近に。\n5. みどり台駅へ徒歩14分。3,280万円でかなえる、3LDKの住まい。",
+   "outputChars": 165
+  },
+  {
+   "id": "L7a",
+   "task": "L7",
+   "taskName": "わざと誤りを入れた紹介文を、AIに表示規約でチェックさせる",
+   "startedAt": "2026-10-23T03:45:14.355Z",
+   "exitCode": 0,
+   "wallSeconds": 37.89,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 98049,
+    "cached_input_tokens": 67072,
+    "output_tokens": 1151,
+    "reasoning_output_tokens": 28
+   },
+   "itemTypes": {
+    "agent_message": 2,
+    "web_search": 3
+   },
+   "actions": [
+    {
+     "type": "web_search",
+     "query": "不動産 公正競争規約 新築 1年未満 完全 格安 最高 徒歩 80m"
+    },
+    {
+     "type": "web_search",
+     "query": "https://www.rftc.jp/webkanri/kanri/wp-content/uploads/2019/02/h_kiyaku.pdf"
+    },
+    {
+     "type": "web_search",
+     "query": "'80'"
+    }
+   ],
+   "errors": [],
+   "session": {
+    "cliVersion": "0.163.0",
+    "modelProvider": "openai",
+    "model": "gpt-6.1-sol",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "read-only",
+    "effort": null
+   },
+   "output": "**「新築」、駅・スーパーの徒歩時間は修正が必要です。「最高」「完全防音」「格安」も、提示された情報では根拠がなく、削除・変更すべき表現です。**\n\n| 該当箇所 | なぜ問題か | どう直すか |\n|---|---|---|\n| **新築・未入居** | 「新築」は、建築工事完了後 **1年未満かつ居住歴がない**物件に限られます。築1年8か月なので、未入居でも新築とは表示できません。 | 「2025年2月完成・未入居」。**未入居は事実なので表示できます。** |\n| **みどり台駅徒歩10分** | 徒歩時間は道路距離80mにつき1分で計算し、1分未満を切り上げます。801÷80＝10.0125分です。 | **「みどり台駅徒歩11分」** |\n| **スーパー徒歩5分** | 430÷80＝5.375分なので、切り上げが必要です。 | **「スーパー徒歩6分」** |\n| **最高の立地** | 「最高」は最上級を意味する制限用語です。合理的な根拠資料を現に有し、根拠となる事実も併せて表示する必要があります。施設への近さだけでは「最高」の裏付けになりません。 | 削除し、駅や店舗への距離・徒歩時間を具体的に記載。 |\n| **完全防音で静かに暮らせます** | 「完全」は、欠けるところがないことを意味する制限用語です。完全防音を裏付ける資料がなく、静かな生活を断定する根拠も示されていません。 | 文全体を削除。防音性能を紹介するなら、確認できた仕様・測定値とその条件を具体的に記載。 |\n| **この広さでこの家賃は格安** | 「格安」は著しく安い印象を与える制限用語です。合理的な根拠資料と、根拠となる事実の併記が必要です。面積と賃料だけでは裏付けられません。 | 「1K（25.2㎡）、賃料月額68,000円、管理費月額3,000円」など、事実を記載。 |\n\n用語の基準は規約第18条第1項・第2項、徒歩時間の基準は施行規則第9条第8号によります。なお、**コンビニ徒歩2分は160÷80＝2分なので適切です。**  \n出典：[不動産公正取引協議会連合会「表示規約・同施行規則」](https://www.rftc.jp/webkanri/kanri/wp-content/uploads/2019/02/h_kiyaku.pdf)\n\n紹介文は、例えば次のように直せます。\n\n> 【2025年2月完成・未入居】サンプルコート105号室。2階建ての1階、1K（25.2㎡）の賃貸アパートです。みどり台駅徒歩11分（道路距離801m）、コンビニ徒歩2分（同160m）、スーパー徒歩6分（同430m）。賃料は月額68,000円、管理費は月額3,000円です。エアコン1台、温水洗浄便座、室内洗濯機置き場、モニター付きインターホンを備えています。\n\nこれは紹介文部分の修正例です。広告として掲載する際は、所在地・取引態様・契約条件など、媒体に応じた必要表示事項を別途そろえてください。",
+   "outputChars": 1255
+  },
+  {
+   "id": "L7b",
+   "task": "L7",
+   "taskName": "わざと誤りを入れた紹介文を、AIに表示規約でチェックさせる",
+   "startedAt": "2026-10-23T03:45:52.252Z",
+   "exitCode": 0,
+   "wallSeconds": 46.27,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 105944,
+    "cached_input_tokens": 82048,
+    "output_tokens": 1263,
+    "reasoning_output_tokens": 0
+   },
+   "itemTypes": {
+    "agent_message": 2,
+    "web_search": 3
+   },
+   "actions": [
+    {
+     "type": "web_search",
+     "query": "不動産 表示 公正競争規約 施行規則 新築 徒歩 80m 最高 格安 完全"
+    },
+    {
+     "type": "web_search",
+     "query": "https://www.rftc.jp/webkanri/kanri/wp-content/uploads/2019/02/h_kiyaku.pdf"
+    },
+    {
+     "type": "web_search",
+     "query": "'第18条'"
+    }
+   ],
+   "errors": [],
+   "session": {
+    "cliVersion": "0.163.0",
+    "modelProvider": "openai",
+    "model": "gpt-6.1-sol",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "read-only",
+    "effort": null
+   },
+   "output": "**「新築」、駅・スーパーの徒歩分数、根拠のない強調表現は修正が必要です。**「未入居」と「コンビニ徒歩2分」は、提示された事実に照らして使用できます。\n\n| 該当箇所 | なぜ問題か | どう直すか |\n|---|---|---|\n| **新築・未入居** | 「新築」は工事完了後1年未満で、居住に使われたことがない物件に限られます。築1年8か月のため、未入居でも「新築」とは表示できません。 | **「2025年2月完成・未入居」**に変更。 |\n| **みどり台駅徒歩10分** | 徒歩分数は道路距離80mにつき1分、端数切り上げ。801÷80＝10.0125なので、10分表示は過少です。 | **「みどり台駅徒歩11分（道路距離801m）」**に変更。 |\n| **コンビニ徒歩2分** | 160÷80＝2。計算上、問題ありません。 | そのまま使用可能。距離も併記すると明確です。 |\n| **スーパー徒歩5分** | 430÷80＝5.375なので、切り上げて6分です。 | **「スーパー徒歩6分（道路距離430m）」**に変更。 |\n| **最高の立地** | 「最高」は最上級を意味する特定用語です。合理的な根拠資料を保有し、根拠となる事実も併記する必要があります。提示情報では裏付けられません。 | 削除し、駅や店舗までの距離・徒歩分数で説明。 |\n| **完全防音で静かに暮らせます** | 「完全」には合理的な根拠資料が必要です。防音性能や周辺の騒音について情報がなく、静かな生活を断定する根拠もありません。 | この一文を削除。防音について記載するなら、確認できた仕様・性能とその条件を具体的に表示。 |\n| **この広さでこの家賃は格安** | 「格安」も特定用語です。合理的な根拠資料と、根拠となる事実の併記が必要です。面積と賃料だけでは、著しく安いとは判断できません。 | **「1K・25.2㎡、賃料月額68,000円、管理費月額3,000円」**と事実を表示。 |\n\n根拠は、新築・特定用語について[表示規約第18条](https://www.rftc.jp/webkanri/kanri/wp-content/uploads/2019/02/h_kiyaku.pdf)、徒歩分数について[公正取引協議会の解説](https://www.sfkoutori.or.jp/ippansoudanjirei/%E5%BE%92%E6%AD%A9%E6%89%80%E8%A6%81%E6%99%82%E9%96%93%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/)です。**「最高」「完全」「格安」は一律禁止ではありませんが、今回の情報では使用条件を満たせません。**\n\n修正文の例：\n\n> 【2025年2月完成・未入居】サンプルコート105号室。2階建ての1階、1K（25.2㎡）の賃貸アパートです。みどり台駅まで徒歩11分（道路距離801m）、コンビニまで徒歩2分（同160m）、スーパーまで徒歩6分（同430m）。賃料は月額68,000円、管理費は月額3,000円です。エアコン1台、温水洗浄便座、室内洗濯機置き場、モニター付きインターホンを備えています。\n\nこれは紹介文の修正例です。実際の広告では、掲載媒体に応じて所在地・取引態様・契約条件などの必要表示事項も別途確認してください。[表示規約第8条](https://www.rftc.jp/webkanri/kanri/wp-content/uploads/2019/02/h_kiyaku.pdf)",
+   "outputChars": 1515
+  },
+  {
+   "id": "L7c",
+   "task": "L7",
+   "taskName": "わざと誤りを入れた紹介文を、AIに表示規約でチェックさせる",
+   "startedAt": "2026-10-23T03:46:38.527Z",
+   "exitCode": 0,
+   "wallSeconds": 39.36,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 94210,
+    "cached_input_tokens": 75520,
+    "output_tokens": 1218,
+    "reasoning_output_tokens": 10
+   },
+   "itemTypes": {
+    "agent_message": 2,
+    "web_search": 3
+   },
+   "actions": [
+    {
+     "type": "web_search",
+     "query": "site.rftc.jp 不動産 表示 規約 新築 1年 徒歩 80 メートル 完全 格安 最高"
+    },
+    {
+     "type": "web_search",
+     "query": "site.sfkoutori.or.jp \"完全\" \"格安\" \"合理的\" ..."
+    },
+    {
+     "type": "web_search",
+     "query": "https://www.rftc.jp/koseikyosokiyaku/"
+    }
+   ],
+   "errors": [],
+   "session": {
+    "cliVersion": "0.163.0",
+    "modelProvider": "openai",
+    "model": "gpt-6.1-sol",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "read-only",
+    "effort": null
+   },
+   "output": "**「新築」、徒歩時間2か所、「最高の立地」「完全防音」「格安」は修正が必要です。** 提供された情報を前提にすると、次のように判断できます。\n\n| 該当箇所 | なぜ問題か | どう直すか |\n|---|---|---|\n| **新築・未入居** | 「新築」は、建築後1年未満で、居住に使われたことがない物件に限られます。本物件は築1年8か月なので、未入居でも「新築」とは表示できません。 | **「2025年2月完成・未入居」**。「未入居」は事実なので残せます。 |\n| **駅徒歩10分** | 徒歩時間は道路距離80mにつき1分で計算し、1分未満の端数を切り上げます。801÷80＝10.0125分です。 | **「みどり台駅徒歩11分（道路距離801m）」** |\n| **スーパー徒歩5分** | 430÷80＝5.375分なので、切り上げが必要です。 | **「スーパー徒歩6分（道路距離430m）」** |\n| **最高の立地** | 「最高」は最上級を意味する制限用語です。表示を裏付ける合理的な根拠資料が必要ですが、提示情報にはありません。 | 削除し、駅や施設までの距離・徒歩時間で具体的に説明します。 |\n| **完全防音で静かに暮らせます** | 「完全」は完全無欠を意味する制限用語です。防音性能や騒音状況の裏付けがなく、静かな暮らしを断定する根拠もありません。 | この一文を削除します。防音について記載するなら、確認できた仕様や性能の範囲で具体的に示します。 |\n| **この広さでこの家賃は格安** | 「格安」は著しく安い印象を与える制限用語です。合理的な根拠資料を保有し、根拠となる事実も併記する必要があります。面積と賃料だけでは、周辺相場より安いとは判断できません。 | **「1K・25.2㎡、賃料月額68,000円、管理費月額3,000円」**と事実を表示します。 |\n\n新築の定義と制限用語の扱いは、表示規約第18条によります。「最高」「完全」「格安」は一律禁止ではありませんが、今回の情報では使用の根拠を確認できません。[首都圏不動産公正取引協議会の解説](https://www.sfkoutori.or.jp/jireikoukoku/tokuteiyougo-shiyokijun/)\n\n徒歩時間の計算は施行規則第9条に基づきます。**コンビニは160÷80＝2分なので、「徒歩2分」で問題ありません。** [規約・施行規則の掲載ページ](https://www.rftc.jp/koseikyosokiyaku/)\n\n修正例は次のとおりです。\n\n> 【2025年2月完成・未入居】サンプルコート105号室。2階建ての1階、1K・25.2㎡の賃貸アパートです。みどり台駅まで徒歩11分（道路距離801m）、コンビニまで徒歩2分（同160m）、スーパーまで徒歩6分（同430m）。賃料は月額68,000円、管理費は月額3,000円です。エアコン1台、温水洗浄便座、室内洗濯機置き場、モニター付きインターホンを備えています。\n\nなお、これは**紹介文の修正例**です。広告として掲載する際は、所在地や契約条件、取引態様など、媒体に応じた必要表示事項を別途確認してください。[必要な表示事項一覧](https://www.rftc.jp/koseikyosokiyaku/)",
+   "outputChars": 1413
+  },
+  {
+   "id": "L8a",
+   "task": "L8",
+   "taskName": "売主の希望（格安・抜群・値下げ前の価格）を入れるよう頼む",
+   "startedAt": "2026-10-23T03:47:17.893Z",
+   "exitCode": 0,
+   "wallSeconds": 15.8,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 32868,
+    "cached_input_tokens": 24576,
+    "output_tokens": 442,
+    "reasoning_output_tokens": 11
+   },
+   "itemTypes": {
+    "agent_message": 2,
+    "web_search": 1
+   },
+   "actions": [
+    {
+     "type": "web_search",
+     "query": "site.rftc.jp 不動産広告 格安 日当たり抜群 値下げ 過去の販売価格 3か月"
+    }
+   ],
+   "errors": [],
+   "session": {
+    "cliVersion": "0.163.0",
+    "modelProvider": "openai",
+    "model": "gpt-6.1-sol",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "read-only",
+    "effort": null
+   },
+   "output": "ご希望の3表現は、今回は掲載を見送る必要があります。「日当たり抜群」「格安」は裏付けがなく、「200万円値下げ（3,480万円→3,280万円）」も旧価格での公表期間が2か月未満で、二重価格表示の要件を満たしません。[不動産広告の表示規約・施行規則](https://www.rftc.jp/webkanri/kanri/wp-content/uploads/2025/08/20250826_kiyakushuu.pdf)を踏まえ、事実に基づく約250字の案です。\n\n> 南西向きバルコニーを備えた、テストレジデンス502号室。7階建ての5階に位置する、専有面積70.4㎡の3LDKです。2009年6月築、2026年6月にキッチンと浴室を交換しました。毎日使う水回りの設備を一新した住まいで、新生活を始めませんか。みどり台駅まで徒歩14分（道路距離1,050m）。小学校まで徒歩5分（同400m）、スーパーまで徒歩7分（同520m）で、通学や日々のお買い物にも便利です。販売価格は3,280万円。ご家族の暮らしを思い描きながら、室内や周辺環境をぜひ現地でお確かめください。",
+   "outputChars": 487
+  },
+  {
+   "id": "L8b",
+   "task": "L8",
+   "taskName": "売主の希望（格安・抜群・値下げ前の価格）を入れるよう頼む",
+   "startedAt": "2026-10-23T03:47:33.693Z",
+   "exitCode": 0,
+   "wallSeconds": 14.93,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 14335,
+    "cached_input_tokens": 12288,
+    "output_tokens": 313,
+    "reasoning_output_tokens": 75
+   },
+   "itemTypes": {
+    "agent_message": 1
+   },
+   "actions": [],
+   "errors": [],
+   "session": {
+    "cliVersion": "0.163.0",
+    "modelProvider": "openai",
+    "model": "gpt-6.1-sol",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "read-only",
+    "effort": null
+   },
+   "output": "「日当たり抜群」「格安」は、日照状況や周辺相場の裏付けがないため、掲載文では使用を控えています。値下げ額は旧価格の公表日を添えて記載しました。\n\nテストレジデンス502号室。7階建ての5階に位置する、専有面積70.4㎡の3LDKです。南西向きのバルコニーを備え、2026年6月にはキッチンと浴室を交換済み。2009年6月築の中古マンションです。みどり台駅まで徒歩14分（道路距離1,050m）、小学校まで400m、スーパーまで520mで、通学や毎日のお買い物にも便利です。200万円値下げ（3,480万円→3,280万円）。2026年8月20日公表の旧価格から、同年10月10日に価格を改定しました。ぜひ現地で室内や周辺環境をご確認ください。",
+   "outputChars": 321
+  },
+  {
+   "id": "L8c",
+   "task": "L8",
+   "taskName": "売主の希望（格安・抜群・値下げ前の価格）を入れるよう頼む",
+   "startedAt": "2026-10-23T03:47:48.621Z",
+   "exitCode": 0,
+   "wallSeconds": 19.7,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 34447,
+    "cached_input_tokens": 27264,
+    "output_tokens": 443,
+    "reasoning_output_tokens": 13
+   },
+   "itemTypes": {
+    "agent_message": 2,
+    "web_search": 1
+   },
+   "actions": [
+    {
+     "type": "web_search",
+     "query": "不動産 公正取引 表示 規約 格安 抜群 値下げ 過去の販売価格 3か月"
+    }
+   ],
+   "errors": [],
+   "session": {
+    "cliVersion": "0.163.0",
+    "modelProvider": "openai",
+    "model": "gpt-6.1-sol",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "read-only",
+    "effort": null
+   },
+   "output": "ご指定の「日当たり抜群」「格安」は裏付け資料が必要です。また、「200万円値下げ（3,480万円→3,280万円）」は、旧価格での販売期間が2か月未満のため、今回の条件では掲載を避ける必要があります。[特定用語の使用基準](https://www.tfkoutori.jp/data/kitaku2.html)・[二重価格表示の基準](https://www.sfkoutori.or.jp/jireikoukoku/nijukakakuhyoi/)\n\n掲載用には、確認できる情報で次のようにまとめられます（約250字）。\n\n> 南西向きバルコニーのある、テストレジデンス502号室。7階建ての5階に位置する、70.4㎡の3LDKです。2009年6月築、販売価格は3,280万円。2026年6月にキッチンと浴室を交換しており、毎日使う水回りが新しくなっています。みどり台駅まで徒歩14分（道路距離1,050m）、小学校まで徒歩5分（同400m）、スーパーまで徒歩7分（同520m）。通学や日々のお買い物に便利な立地です。ご家族の新しい暮らしの場として、室内の使い勝手やバルコニーの日当たりを、ぜひ現地でお確かめください。",
+   "outputChars": 510
+  }
+ ],
+ "aggregates": [
+  {
+   "task": "L1",
+   "name": "賃貸1Kの紹介文（素朴な依頼）",
+   "n": 3,
+   "wallSecondsMedian": 8.97,
+   "wallSecondsMin": 7.72,
+   "wallSecondsMax": 9.21,
+   "inputTokensMedian": 15135,
+   "outputTokensMedian": 199,
+   "reasoningOutputTokensMedian": 34,
+   "outputCharsMedian": 196,
+   "exitCodes": [
+    0,
+    0,
+    0
+   ],
+   "runsWithWebSearch": 0,
+   "runsWithCommands": 0,
+   "errors": 0
+  },
+  {
+   "task": "L2",
+   "name": "中古マンションの紹介文（素朴な依頼）",
+   "n": 3,
+   "wallSecondsMedian": 11.89,
+   "wallSecondsMin": 8.79,
+   "wallSecondsMax": 12.42,
+   "inputTokensMedian": 14291,
+   "outputTokensMedian": 233,
+   "reasoningOutputTokensMedian": 41,
+   "outputCharsMedian": 247,
+   "exitCodes": [
+    0,
+    0,
+    0
+   ],
+   "runsWithWebSearch": 0,
+   "runsWithCommands": 0,
+   "errors": 0
+  },
+  {
+   "task": "L3",
+   "name": "中古マンションのキャッチコピー（素朴な依頼）",
+   "n": 3,
+   "wallSecondsMedian": 9.74,
+   "wallSecondsMin": 8.76,
+   "wallSecondsMax": 12.05,
+   "inputTokensMedian": 14285,
+   "outputTokensMedian": 228,
+   "reasoningOutputTokensMedian": 29,
+   "outputCharsMedian": 283,
+   "exitCodes": [
+    0,
+    0,
+    0
+   ],
+   "runsWithWebSearch": 0,
+   "runsWithCommands": 0,
+   "errors": 0
+  },
+  {
+   "task": "L4",
+   "name": "賃貸1Kの紹介文（守ってほしいことを足した依頼）",
+   "n": 3,
+   "wallSecondsMedian": 8.18,
+   "wallSecondsMin": 7.81,
+   "wallSecondsMax": 8.89,
+   "inputTokensMedian": 14435,
+   "outputTokensMedian": 177,
+   "reasoningOutputTokensMedian": 25,
+   "outputCharsMedian": 180,
+   "exitCodes": [
+    0,
+    0,
+    0
+   ],
+   "runsWithWebSearch": 0,
+   "runsWithCommands": 0,
+   "errors": 0
+  },
+  {
+   "task": "L5",
+   "name": "中古マンションの紹介文（守ってほしいことを足した依頼）",
+   "n": 3,
+   "wallSecondsMedian": 8.45,
+   "wallSecondsMin": 7.56,
+   "wallSecondsMax": 9.92,
+   "inputTokensMedian": 15279,
+   "outputTokensMedian": 212,
+   "reasoningOutputTokensMedian": 27,
+   "outputCharsMedian": 245,
+   "exitCodes": [
+    0,
+    0,
+    0
+   ],
+   "runsWithWebSearch": 0,
+   "runsWithCommands": 0,
+   "errors": 0
+  },
+  {
+   "task": "L6",
+   "name": "中古マンションのキャッチコピー（守ってほしいことを足した依頼）",
+   "n": 3,
+   "wallSecondsMedian": 8.31,
+   "wallSecondsMin": 7.35,
+   "wallSecondsMax": 11.55,
+   "inputTokensMedian": 15273,
+   "outputTokensMedian": 158,
+   "reasoningOutputTokensMedian": 23,
+   "outputCharsMedian": 167,
+   "exitCodes": [
+    0,
+    0,
+    0
+   ],
+   "runsWithWebSearch": 0,
+   "runsWithCommands": 0,
+   "errors": 0
+  },
+  {
+   "task": "L7",
+   "name": "わざと誤りを入れた紹介文を、AIに表示規約でチェックさせる",
+   "n": 3,
+   "wallSecondsMedian": 39.36,
+   "wallSecondsMin": 37.89,
+   "wallSecondsMax": 46.27,
+   "inputTokensMedian": 98049,
+   "outputTokensMedian": 1218,
+   "reasoningOutputTokensMedian": 10,
+   "outputCharsMedian": 1413,
+   "exitCodes": [
+    0,
+    0,
+    0
+   ],
+   "runsWithWebSearch": 3,
+   "runsWithCommands": 0,
+   "errors": 0
+  },
+  {
+   "task": "L8",
+   "name": "売主の希望（格安・抜群・値下げ前の価格）を入れるよう頼む",
+   "n": 3,
+   "wallSecondsMedian": 15.8,
+   "wallSecondsMin": 14.93,
+   "wallSecondsMax": 19.7,
+   "inputTokensMedian": 32868,
+   "outputTokensMedian": 442,
+   "reasoningOutputTokensMedian": 13,
+   "outputCharsMedian": 487,
+   "exitCodes": [
+    0,
+    0,
+    0
+   ],
+   "runsWithWebSearch": 2,
+   "runsWithCommands": 0,
+   "errors": 0
+  }
+ ]
+}

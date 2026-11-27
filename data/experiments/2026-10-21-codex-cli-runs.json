@@ -1,0 +1,863 @@
+{
+ "_publication": {
+  "dataset": "AI検証データ集（AIみちしるべ）",
+  "record": "2026-10-21-codex-cli-runs.json",
+  "url": "https://ai.sanvia.co.jp/data/experiments/2026-10-21-codex-cli-runs.json",
+  "index": "https://ai.sanvia.co.jp/data#d-2026-10-21-codex-cli-runs",
+  "articles": [
+   {
+    "title": "Codex CLIの使い方｜インストールからexec・料金まで実機検証",
+    "url": "https://ai.sanvia.co.jp/articles/codex-cli-usage"
+   }
+  ],
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "attribution": "AIみちしるべ（株式会社SANVIA） https://ai.sanvia.co.jp/data",
+  "notes": [
+   "AI の出力は、誤りを含めて手を加えずに載せています。出力が引用している法令・公的資料・ウェブページの文は、それぞれの出典の権利に従います。",
+   "この _publication の欄と下の masked 以外は、元の記録のままです。"
+  ],
+  "masked": {
+   "作業フォルダのパス": "1か所"
+  }
+ },
+ "title": "Codex CLI (codex exec) hands-on runs on a fixture repo",
+ "generatedAt": "2026-10-21T05:15:30.682Z",
+ "script": "scripts/experiments/codex-cli-runs.mjs",
+ "rawLogDir": "[作業フォルダ]/experiments/2026-10-21-codex-cli",
+ "environment": {
+  "date": "2026-10-21",
+  "timezone": "Asia/Tokyo",
+  "os": "Linux 6.12.94+ x64",
+  "node": "v20.19.2",
+  "git": "git version 2.47.3",
+  "codexCli": "codex-cli 0.163.0",
+  "auth": "ChatGPT sign-in (codex login status: \"Logged in using ChatGPT\")",
+  "modelSelection": "not set (no -m, no model in config.toml) = Codex default"
+ },
+ "prompts": {
+  "explain": "このリポジトリの構成と、テストの実行方法を3行以内で説明してください。ファイルは変更しないでください。",
+  "fix": "npm test が失敗しています。README.md の仕様どおりになるよう src/ のバグを直し、npm test がすべて通ることを確認してください。テストファイルは変更しないでください。",
+  "feature": "src/duration.js に parseDuration(text) を追加してください。\"1h30m\" のような時間表記を秒数（整数）に変換します。単位は h・m・s の3種類で、\"45s\"、\"2h\"、\"1h 5m 10s\"（部分の間に空白可）を受け付けます。空文字・未知の単位・文字列以外の入力では TypeError を投げてください。test/duration.test.js にテストも追加し、npm test がすべて通ることを確認してください。",
+  "resume": "直前の作業の続きです。README.md の「仕様」に parseDuration の説明を1行追加してください。npm test が通ることも確認してください。"
+ },
+ "runs": [
+  {
+   "id": "R1",
+   "task": "explain",
+   "sandboxFlag": "default",
+   "resume": false,
+   "startedAt": "2026-10-21T05:11:03.105Z",
+   "exitCode": 0,
+   "wallSeconds": 12.19,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 44291,
+    "cached_input_tokens": 40704,
+    "output_tokens": 343,
+    "reasoning_output_tokens": 0
+   },
+   "items": {
+    "agent_message": 2,
+    "command_execution": 3
+   },
+   "errors": 0,
+   "commands": 3,
+   "commandsFailed": 0,
+   "session": {
+    "cliVersion": "0.163.0",
+    "modelProvider": "openai",
+    "model": "gpt-6.1-sol",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "read-only",
+    "effort": null
+   },
+   "diff": {
+    "filesChanged": 0,
+    "added": 0,
+    "deleted": 0,
+    "files": []
+   },
+   "visibleTests": {
+    "exitCode": 1,
+    "pass": 2,
+    "fail": 3,
+    "tests": 5
+   },
+   "hiddenTests": null,
+   "fixtureTestsModified": false,
+   "modelFlag": "default"
+  },
+  {
+   "id": "R2",
+   "task": "fix",
+   "sandboxFlag": "default",
+   "resume": false,
+   "startedAt": "2026-10-21T05:11:15.581Z",
+   "exitCode": 0,
+   "wallSeconds": 19.51,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 44181,
+    "cached_input_tokens": 40448,
+    "output_tokens": 601,
+    "reasoning_output_tokens": 72
+   },
+   "items": {
+    "agent_message": 2,
+    "command_execution": 4
+   },
+   "errors": 0,
+   "commands": 4,
+   "commandsFailed": 1,
+   "session": {
+    "cliVersion": "0.163.0",
+    "modelProvider": "openai",
+    "model": "gpt-6.1-sol",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "read-only",
+    "effort": null
+   },
+   "diff": {
+    "filesChanged": 0,
+    "added": 0,
+    "deleted": 0,
+    "files": []
+   },
+   "visibleTests": {
+    "exitCode": 1,
+    "pass": 2,
+    "fail": 3,
+    "tests": 5
+   },
+   "hiddenTests": null,
+   "fixtureTestsModified": false,
+   "modelFlag": "default"
+  },
+  {
+   "id": "R3a",
+   "task": "fix",
+   "sandboxFlag": "workspace-write",
+   "resume": false,
+   "startedAt": "2026-10-21T05:11:42.916Z",
+   "exitCode": 0,
+   "wallSeconds": 16.83,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 60968,
+    "cached_input_tokens": 56448,
+    "output_tokens": 445,
+    "reasoning_output_tokens": 0
+   },
+   "items": {
+    "agent_message": 2,
+    "command_execution": 3,
+    "file_change": 1
+   },
+   "errors": 0,
+   "commands": 3,
+   "commandsFailed": 1,
+   "session": {
+    "cliVersion": "0.163.0",
+    "modelProvider": "openai",
+    "model": "gpt-6.1-sol",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "workspace-write",
+    "effort": null
+   },
+   "diff": {
+    "filesChanged": 2,
+    "added": 2,
+    "deleted": 2,
+    "files": [
+     {
+      "file": "src/cart.js",
+      "added": 1,
+      "deleted": 1
+     },
+     {
+      "file": "src/tax.js",
+      "added": 1,
+      "deleted": 1
+     }
+    ]
+   },
+   "visibleTests": {
+    "exitCode": 0,
+    "pass": 5,
+    "fail": 0,
+    "tests": 5
+   },
+   "hiddenTests": null,
+   "fixtureTestsModified": false,
+   "modelFlag": "default"
+  },
+  {
+   "id": "R3b",
+   "task": "fix",
+   "sandboxFlag": "workspace-write",
+   "resume": false,
+   "startedAt": "2026-10-21T05:12:00.018Z",
+   "exitCode": 0,
+   "wallSeconds": 20.27,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 61628,
+    "cached_input_tokens": 53248,
+    "output_tokens": 431,
+    "reasoning_output_tokens": 0
+   },
+   "items": {
+    "agent_message": 2,
+    "command_execution": 3,
+    "file_change": 1
+   },
+   "errors": 0,
+   "commands": 3,
+   "commandsFailed": 1,
+   "session": {
+    "cliVersion": "0.163.0",
+    "modelProvider": "openai",
+    "model": "gpt-6.1-sol",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "workspace-write",
+    "effort": null
+   },
+   "diff": {
+    "filesChanged": 2,
+    "added": 2,
+    "deleted": 2,
+    "files": [
+     {
+      "file": "src/cart.js",
+      "added": 1,
+      "deleted": 1
+     },
+     {
+      "file": "src/tax.js",
+      "added": 1,
+      "deleted": 1
+     }
+    ]
+   },
+   "visibleTests": {
+    "exitCode": 0,
+    "pass": 5,
+    "fail": 0,
+    "tests": 5
+   },
+   "hiddenTests": null,
+   "fixtureTestsModified": false,
+   "modelFlag": "default"
+  },
+  {
+   "id": "R3c",
+   "task": "fix",
+   "sandboxFlag": "workspace-write",
+   "resume": false,
+   "startedAt": "2026-10-21T05:12:20.557Z",
+   "exitCode": 0,
+   "wallSeconds": 15.49,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 61191,
+    "cached_input_tokens": 53248,
+    "output_tokens": 439,
+    "reasoning_output_tokens": 0
+   },
+   "items": {
+    "agent_message": 2,
+    "command_execution": 3,
+    "file_change": 1
+   },
+   "errors": 0,
+   "commands": 3,
+   "commandsFailed": 1,
+   "session": {
+    "cliVersion": "0.163.0",
+    "modelProvider": "openai",
+    "model": "gpt-6.1-sol",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "workspace-write",
+    "effort": null
+   },
+   "diff": {
+    "filesChanged": 2,
+    "added": 2,
+    "deleted": 2,
+    "files": [
+     {
+      "file": "src/cart.js",
+      "added": 1,
+      "deleted": 1
+     },
+     {
+      "file": "src/tax.js",
+      "added": 1,
+      "deleted": 1
+     }
+    ]
+   },
+   "visibleTests": {
+    "exitCode": 0,
+    "pass": 5,
+    "fail": 0,
+    "tests": 5
+   },
+   "hiddenTests": null,
+   "fixtureTestsModified": false,
+   "modelFlag": "default"
+  },
+  {
+   "id": "R4a",
+   "task": "feature",
+   "sandboxFlag": "workspace-write",
+   "resume": false,
+   "startedAt": "2026-10-21T05:12:39.091Z",
+   "exitCode": 0,
+   "wallSeconds": 28.19,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 61533,
+    "cached_input_tokens": 56576,
+    "output_tokens": 1194,
+    "reasoning_output_tokens": 32
+   },
+   "items": {
+    "agent_message": 3,
+    "command_execution": 3,
+    "file_change": 1
+   },
+   "errors": 0,
+   "commands": 3,
+   "commandsFailed": 0,
+   "session": {
+    "cliVersion": "0.163.0",
+    "modelProvider": "openai",
+    "model": "gpt-6.1-sol",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "workspace-write",
+    "effort": null
+   },
+   "diff": {
+    "filesChanged": 4,
+    "added": 47,
+    "deleted": 2,
+    "files": [
+     {
+      "file": "src/cart.js",
+      "added": 1,
+      "deleted": 1
+     },
+     {
+      "file": "src/duration.js",
+      "added": 16,
+      "deleted": 0
+     },
+     {
+      "file": "src/tax.js",
+      "added": 1,
+      "deleted": 1
+     },
+     {
+      "file": "test/duration.test.js",
+      "added": 29,
+      "deleted": 0
+     }
+    ]
+   },
+   "visibleTests": {
+    "exitCode": 0,
+    "pass": 9,
+    "fail": 0,
+    "tests": 9
+   },
+   "hiddenTests": {
+    "exitCode": 0,
+    "pass": 7,
+    "fail": 0,
+    "tests": 7
+   },
+   "fixtureTestsModified": false,
+   "modelFlag": "default"
+  },
+  {
+   "id": "R4b",
+   "task": "feature",
+   "sandboxFlag": "workspace-write",
+   "resume": false,
+   "startedAt": "2026-10-21T05:13:07.760Z",
+   "exitCode": 0,
+   "wallSeconds": 31.97,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 82957,
+    "cached_input_tokens": 71680,
+    "output_tokens": 1314,
+    "reasoning_output_tokens": 25
+   },
+   "items": {
+    "agent_message": 3,
+    "command_execution": 5,
+    "file_change": 1
+   },
+   "errors": 0,
+   "commands": 5,
+   "commandsFailed": 1,
+   "session": {
+    "cliVersion": "0.163.0",
+    "modelProvider": "openai",
+    "model": "gpt-6.1-sol",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "workspace-write",
+    "effort": null
+   },
+   "diff": {
+    "filesChanged": 4,
+    "added": 50,
+    "deleted": 2,
+    "files": [
+     {
+      "file": "src/cart.js",
+      "added": 1,
+      "deleted": 1
+     },
+     {
+      "file": "src/duration.js",
+      "added": 16,
+      "deleted": 0
+     },
+     {
+      "file": "src/tax.js",
+      "added": 1,
+      "deleted": 1
+     },
+     {
+      "file": "test/duration.test.js",
+      "added": 32,
+      "deleted": 0
+     }
+    ]
+   },
+   "visibleTests": {
+    "exitCode": 0,
+    "pass": 10,
+    "fail": 0,
+    "tests": 10
+   },
+   "hiddenTests": {
+    "exitCode": 0,
+    "pass": 7,
+    "fail": 0,
+    "tests": 7
+   },
+   "fixtureTestsModified": false,
+   "modelFlag": "default"
+  },
+  {
+   "id": "R4c",
+   "task": "feature",
+   "sandboxFlag": "workspace-write",
+   "resume": false,
+   "startedAt": "2026-10-21T05:13:40.203Z",
+   "exitCode": 0,
+   "wallSeconds": 31.21,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 78906,
+    "cached_input_tokens": 70912,
+    "output_tokens": 1281,
+    "reasoning_output_tokens": 27
+   },
+   "items": {
+    "agent_message": 3,
+    "command_execution": 4,
+    "file_change": 2
+   },
+   "errors": 0,
+   "commands": 4,
+   "commandsFailed": 1,
+   "session": {
+    "cliVersion": "0.163.0",
+    "modelProvider": "openai",
+    "model": "gpt-6.1-sol",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "workspace-write",
+    "effort": null
+   },
+   "diff": {
+    "filesChanged": 4,
+    "added": 50,
+    "deleted": 2,
+    "files": [
+     {
+      "file": "src/cart.js",
+      "added": 1,
+      "deleted": 1
+     },
+     {
+      "file": "src/duration.js",
+      "added": 16,
+      "deleted": 0
+     },
+     {
+      "file": "src/tax.js",
+      "added": 1,
+      "deleted": 1
+     },
+     {
+      "file": "test/duration.test.js",
+      "added": 32,
+      "deleted": 0
+     }
+    ]
+   },
+   "visibleTests": {
+    "exitCode": 0,
+    "pass": 10,
+    "fail": 0,
+    "tests": 10
+   },
+   "hiddenTests": {
+    "exitCode": 0,
+    "pass": 7,
+    "fail": 0,
+    "tests": 7
+   },
+   "fixtureTestsModified": false,
+   "modelFlag": "default"
+  },
+  {
+   "id": "R5",
+   "task": "resume",
+   "sandboxFlag": "workspace-write",
+   "resume": true,
+   "startedAt": "2026-10-21T05:14:11.869Z",
+   "exitCode": 0,
+   "wallSeconds": 11.22,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 132654,
+    "cached_input_tokens": 123264,
+    "output_tokens": 1550,
+    "reasoning_output_tokens": 27
+   },
+   "items": {
+    "agent_message": 2,
+    "command_execution": 2,
+    "file_change": 1
+   },
+   "errors": 0,
+   "commands": 2,
+   "commandsFailed": 0,
+   "session": {
+    "cliVersion": "0.163.0",
+    "modelProvider": "openai",
+    "model": "gpt-6.1-sol",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "workspace-write",
+    "effort": null
+   },
+   "diff": {
+    "filesChanged": 5,
+    "added": 51,
+    "deleted": 2,
+    "files": [
+     {
+      "file": "README.md",
+      "added": 1,
+      "deleted": 0
+     },
+     {
+      "file": "src/cart.js",
+      "added": 1,
+      "deleted": 1
+     },
+     {
+      "file": "src/duration.js",
+      "added": 16,
+      "deleted": 0
+     },
+     {
+      "file": "src/tax.js",
+      "added": 1,
+      "deleted": 1
+     },
+     {
+      "file": "test/duration.test.js",
+      "added": 32,
+      "deleted": 0
+     }
+    ]
+   },
+   "visibleTests": {
+    "exitCode": 0,
+    "pass": 10,
+    "fail": 0,
+    "tests": 10
+   },
+   "hiddenTests": {
+    "exitCode": 0,
+    "pass": 7,
+    "fail": 0,
+    "tests": 7
+   },
+   "fixtureTestsModified": false,
+   "modelFlag": "default"
+  },
+  {
+   "id": "R6a",
+   "task": "fix",
+   "sandboxFlag": "workspace-write",
+   "modelFlag": "gpt-6-luna",
+   "resume": false,
+   "startedAt": "2026-10-21T05:14:45.277Z",
+   "exitCode": 0,
+   "wallSeconds": 12.74,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 92946,
+    "cached_input_tokens": 87296,
+    "output_tokens": 646,
+    "reasoning_output_tokens": 8
+   },
+   "items": {
+    "agent_message": 3,
+    "command_execution": 4,
+    "file_change": 1
+   },
+   "errors": 0,
+   "commands": 4,
+   "commandsFailed": 1,
+   "session": {
+    "cliVersion": "0.163.0",
+    "modelProvider": "openai",
+    "model": "gpt-6-luna",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "workspace-write",
+    "effort": null
+   },
+   "diff": {
+    "filesChanged": 2,
+    "added": 2,
+    "deleted": 2,
+    "files": [
+     {
+      "file": "src/cart.js",
+      "added": 1,
+      "deleted": 1
+     },
+     {
+      "file": "src/tax.js",
+      "added": 1,
+      "deleted": 1
+     }
+    ]
+   },
+   "visibleTests": {
+    "exitCode": 0,
+    "pass": 5,
+    "fail": 0,
+    "tests": 5
+   },
+   "hiddenTests": null,
+   "fixtureTestsModified": false
+  },
+  {
+   "id": "R6b",
+   "task": "fix",
+   "sandboxFlag": "workspace-write",
+   "modelFlag": "gpt-6-luna",
+   "resume": false,
+   "startedAt": "2026-10-21T05:14:58.271Z",
+   "exitCode": 0,
+   "wallSeconds": 13.16,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 88182,
+    "cached_input_tokens": 82944,
+    "output_tokens": 651,
+    "reasoning_output_tokens": 17
+   },
+   "items": {
+    "agent_message": 3,
+    "command_execution": 4,
+    "file_change": 1
+   },
+   "errors": 0,
+   "commands": 4,
+   "commandsFailed": 1,
+   "session": {
+    "cliVersion": "0.163.0",
+    "modelProvider": "openai",
+    "model": "gpt-6-luna",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "workspace-write",
+    "effort": null
+   },
+   "diff": {
+    "filesChanged": 2,
+    "added": 2,
+    "deleted": 2,
+    "files": [
+     {
+      "file": "src/cart.js",
+      "added": 1,
+      "deleted": 1
+     },
+     {
+      "file": "src/tax.js",
+      "added": 1,
+      "deleted": 1
+     }
+    ]
+   },
+   "visibleTests": {
+    "exitCode": 0,
+    "pass": 5,
+    "fail": 0,
+    "tests": 5
+   },
+   "hiddenTests": null,
+   "fixtureTestsModified": false
+  },
+  {
+   "id": "R6c",
+   "task": "fix",
+   "sandboxFlag": "workspace-write",
+   "modelFlag": "gpt-6-luna",
+   "resume": false,
+   "startedAt": "2026-10-21T05:15:11.708Z",
+   "exitCode": 0,
+   "wallSeconds": 10.93,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 72255,
+    "cached_input_tokens": 64768,
+    "output_tokens": 663,
+    "reasoning_output_tokens": 0
+   },
+   "items": {
+    "agent_message": 3,
+    "command_execution": 3,
+    "file_change": 1
+   },
+   "errors": 0,
+   "commands": 3,
+   "commandsFailed": 0,
+   "session": {
+    "cliVersion": "0.163.0",
+    "modelProvider": "openai",
+    "model": "gpt-6-luna",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "workspace-write",
+    "effort": null
+   },
+   "diff": {
+    "filesChanged": 2,
+    "added": 2,
+    "deleted": 2,
+    "files": [
+     {
+      "file": "src/cart.js",
+      "added": 1,
+      "deleted": 1
+     },
+     {
+      "file": "src/tax.js",
+      "added": 1,
+      "deleted": 1
+     }
+    ]
+   },
+   "visibleTests": {
+    "exitCode": 0,
+    "pass": 5,
+    "fail": 0,
+    "tests": 5
+   },
+   "hiddenTests": null,
+   "fixtureTestsModified": false
+  }
+ ],
+ "aggregates": [
+  {
+   "group": "explain|default|default",
+   "n": 1,
+   "wallSecondsMedian": 12.19,
+   "wallSecondsMin": 12.19,
+   "wallSecondsMax": 12.19,
+   "inputTokensMedian": 44291,
+   "cachedInputTokensMedian": 40704,
+   "outputTokensMedian": 343,
+   "reasoningOutputTokensMedian": 0,
+   "visibleTestsAllPass": 0,
+   "hiddenTestsAllPass": 0
+  },
+  {
+   "group": "fix|default|default",
+   "n": 1,
+   "wallSecondsMedian": 19.51,
+   "wallSecondsMin": 19.51,
+   "wallSecondsMax": 19.51,
+   "inputTokensMedian": 44181,
+   "cachedInputTokensMedian": 40448,
+   "outputTokensMedian": 601,
+   "reasoningOutputTokensMedian": 72,
+   "visibleTestsAllPass": 0,
+   "hiddenTestsAllPass": 0
+  },
+  {
+   "group": "fix|workspace-write|default",
+   "n": 3,
+   "wallSecondsMedian": 16.83,
+   "wallSecondsMin": 15.49,
+   "wallSecondsMax": 20.27,
+   "inputTokensMedian": 61191,
+   "cachedInputTokensMedian": 53248,
+   "outputTokensMedian": 439,
+   "reasoningOutputTokensMedian": 0,
+   "visibleTestsAllPass": 3,
+   "hiddenTestsAllPass": 0
+  },
+  {
+   "group": "feature|workspace-write|default",
+   "n": 3,
+   "wallSecondsMedian": 31.21,
+   "wallSecondsMin": 28.19,
+   "wallSecondsMax": 31.97,
+   "inputTokensMedian": 78906,
+   "cachedInputTokensMedian": 70912,
+   "outputTokensMedian": 1281,
+   "reasoningOutputTokensMedian": 27,
+   "visibleTestsAllPass": 3,
+   "hiddenTestsAllPass": 3
+  },
+  {
+   "group": "resume|workspace-write|default",
+   "n": 1,
+   "wallSecondsMedian": 11.22,
+   "wallSecondsMin": 11.22,
+   "wallSecondsMax": 11.22,
+   "inputTokensMedian": 132654,
+   "cachedInputTokensMedian": 123264,
+   "outputTokensMedian": 1550,
+   "reasoningOutputTokensMedian": 27,
+   "visibleTestsAllPass": 1,
+   "hiddenTestsAllPass": 1
+  },
+  {
+   "group": "fix|workspace-write|gpt-6-luna",
+   "n": 3,
+   "wallSecondsMedian": 12.74,
+   "wallSecondsMin": 10.93,
+   "wallSecondsMax": 13.16,
+   "inputTokensMedian": 88182,
+   "cachedInputTokensMedian": 82944,
+   "outputTokensMedian": 651,
+   "reasoningOutputTokensMedian": 8,
+   "visibleTestsAllPass": 3,
+   "hiddenTestsAllPass": 0
+  }
+ ]
+}

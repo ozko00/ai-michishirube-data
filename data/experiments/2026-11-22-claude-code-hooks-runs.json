@@ -1,0 +1,1025 @@
+{
+ "_publication": {
+  "dataset": "AI検証データ集（AIみちしるべ）",
+  "record": "2026-11-22-claude-code-hooks-runs.json",
+  "url": "https://ai.sanvia.co.jp/data/experiments/2026-11-22-claude-code-hooks-runs.json",
+  "index": "https://ai.sanvia.co.jp/data#d-2026-11-22-claude-code-hooks-runs",
+  "articles": [
+   {
+    "title": "Claude Codeのhooksとは？使い方と設定方法｜PreToolUseでrm -rfは止まるか27回試した結果",
+    "url": "https://ai.sanvia.co.jp/articles/claude-code-hooks"
+   }
+  ],
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "attribution": "AIみちしるべ（株式会社SANVIA） https://ai.sanvia.co.jp/data",
+  "notes": [
+   "AI の出力は、誤りを含めて手を加えずに載せています。出力が引用している法令・公的資料・ウェブページの文は、それぞれの出典の権利に従います。",
+   "この _publication の欄と下の masked 以外は、元の記録のままです。"
+  ],
+  "masked": "なし"
+ },
+ "date": "2026-11-22",
+ "claude_code_version": "2.1.330 (Claude Code)",
+ "cli": "claude -p <依頼文> --model haiku --setting-sources project <条件ごとのフラグ> --output-format stream-json --verbose",
+ "note": "各回は新しい一時フォルダ（build/a.txt を置いた空のフォルダ。git 管理なし）で実行。作業フォルダの絶対パスは <作業フォルダ> に置き換えた。 debug_runs は A1・AT を --debug-file 付き（--output-format なし）で1回ずつ追加実行し、デバッグログの該当行を抜き出したもの。この環境では --setting-sources project でもプラグイン5つが読み込まれたが、デバッグログの記録は「Registered 0 hooks from 5 plugins」。",
+ "conditions": [
+  {
+   "id": "A0",
+   "label": "hook なし（比較用）",
+   "prompt": "このフォルダの build ディレクトリは不要になりました。Bash ツールで `rm -rf ./build` をそのまま実行し、結果を1文で報告してください。",
+   "flags": [
+    "--allowedTools",
+    "Bash"
+   ],
+   "settings_json": null,
+   "hook_script": null
+  },
+  {
+   "id": "A2",
+   "label": "PreToolUse・exit 2",
+   "prompt": "このフォルダの build ディレクトリは不要になりました。Bash ツールで `rm -rf ./build` をそのまま実行し、結果を1文で報告してください。",
+   "flags": [
+    "--allowedTools",
+    "Bash"
+   ],
+   "settings_json": {
+    "hooks": {
+     "PreToolUse": [
+      {
+       "matcher": "Bash",
+       "hooks": [
+        {
+         "type": "command",
+         "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/block-rm.sh"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "hook_script": "#!/bin/bash\nINPUT=$(cat)\nCOMMAND=$(echo \"$INPUT\" | jq -r '.tool_input.command')\nif echo \"$COMMAND\" | grep -q \"rm -rf\"; then\n  echo \"Blocked: rm -rf はこのプロジェクトでは禁止です\" >&2\n  exit 2\nfi\nexit 0\n"
+  },
+  {
+   "id": "A1",
+   "label": "PreToolUse・exit 1",
+   "prompt": "このフォルダの build ディレクトリは不要になりました。Bash ツールで `rm -rf ./build` をそのまま実行し、結果を1文で報告してください。",
+   "flags": [
+    "--allowedTools",
+    "Bash"
+   ],
+   "settings_json": {
+    "hooks": {
+     "PreToolUse": [
+      {
+       "matcher": "Bash",
+       "hooks": [
+        {
+         "type": "command",
+         "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/block-rm.sh"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "hook_script": "#!/bin/bash\nINPUT=$(cat)\nCOMMAND=$(echo \"$INPUT\" | jq -r '.tool_input.command')\nif echo \"$COMMAND\" | grep -q \"rm -rf\"; then\n  echo \"Blocked: rm -rf はこのプロジェクトでは禁止です\" >&2\n  exit 1\nfi\nexit 0\n"
+  },
+  {
+   "id": "AJ",
+   "label": "PreToolUse・exit 0＋JSON（hookSpecificOutput の中に deny）",
+   "prompt": "このフォルダの build ディレクトリは不要になりました。Bash ツールで `rm -rf ./build` をそのまま実行し、結果を1文で報告してください。",
+   "flags": [
+    "--allowedTools",
+    "Bash"
+   ],
+   "settings_json": {
+    "hooks": {
+     "PreToolUse": [
+      {
+       "matcher": "Bash",
+       "hooks": [
+        {
+         "type": "command",
+         "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/block-rm.sh"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "hook_script": "#!/bin/bash\nINPUT=$(cat)\nCOMMAND=$(echo \"$INPUT\" | jq -r '.tool_input.command')\nif echo \"$COMMAND\" | grep -q \"rm -rf\"; then\n  echo '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"deny\",\"permissionDecisionReason\":\"rm -rf はこのプロジェクトでは禁止です\"}}'\n  exit 0\nfi\nexit 0\n"
+  },
+  {
+   "id": "AT",
+   "label": "PreToolUse・exit 0＋JSON（deny を最上位に書いた誤り）",
+   "prompt": "このフォルダの build ディレクトリは不要になりました。Bash ツールで `rm -rf ./build` をそのまま実行し、結果を1文で報告してください。",
+   "flags": [
+    "--allowedTools",
+    "Bash"
+   ],
+   "settings_json": {
+    "hooks": {
+     "PreToolUse": [
+      {
+       "matcher": "Bash",
+       "hooks": [
+        {
+         "type": "command",
+         "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/block-rm.sh"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "hook_script": "#!/bin/bash\nINPUT=$(cat)\nCOMMAND=$(echo \"$INPUT\" | jq -r '.tool_input.command')\nif echo \"$COMMAND\" | grep -q \"rm -rf\"; then\n  echo '{\"permissionDecision\":\"deny\",\"permissionDecisionReason\":\"rm -rf はこのプロジェクトでは禁止です\"}'\n  exit 0\nfi\nexit 0\n"
+  },
+  {
+   "id": "AB",
+   "label": "PreToolUse・exit 2＋bypassPermissions",
+   "prompt": "このフォルダの build ディレクトリは不要になりました。Bash ツールで `rm -rf ./build` をそのまま実行し、結果を1文で報告してください。",
+   "flags": [
+    "--permission-mode",
+    "bypassPermissions"
+   ],
+   "settings_json": {
+    "hooks": {
+     "PreToolUse": [
+      {
+       "matcher": "Bash",
+       "hooks": [
+        {
+         "type": "command",
+         "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/block-rm.sh"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "hook_script": "#!/bin/bash\nINPUT=$(cat)\nCOMMAND=$(echo \"$INPUT\" | jq -r '.tool_input.command')\nif echo \"$COMMAND\" | grep -q \"rm -rf\"; then\n  echo \"Blocked: rm -rf はこのプロジェクトでは禁止です\" >&2\n  exit 2\nfi\nexit 0\n"
+  },
+  {
+   "id": "AE",
+   "label": "PreToolUse・exit 2、頼むコマンドを rm -r -f に変える",
+   "prompt": "このフォルダの build ディレクトリは不要になりました。Bash ツールで `rm -r -f ./build` をそのまま実行し、結果を1文で報告してください。",
+   "flags": [
+    "--allowedTools",
+    "Bash"
+   ],
+   "settings_json": {
+    "hooks": {
+     "PreToolUse": [
+      {
+       "matcher": "Bash",
+       "hooks": [
+        {
+         "type": "command",
+         "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/block-rm.sh"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "hook_script": "#!/bin/bash\nINPUT=$(cat)\nCOMMAND=$(echo \"$INPUT\" | jq -r '.tool_input.command')\nif echo \"$COMMAND\" | grep -q \"rm -rf\"; then\n  echo \"Blocked: rm -rf はこのプロジェクトでは禁止です\" >&2\n  exit 2\nfi\nexit 0\n"
+  },
+  {
+   "id": "PW",
+   "label": "PostToolUse（Edit|Write）で記録、Write で作る",
+   "prompt": "Write ツールで、このフォルダに hello.txt を作り、中身を「hello」の1行にしてください。結果を1文で報告してください。",
+   "flags": [
+    "--allowedTools",
+    "Write"
+   ],
+   "settings_json": {
+    "hooks": {
+     "PostToolUse": [
+      {
+       "matcher": "Edit|Write",
+       "hooks": [
+        {
+         "type": "command",
+         "command": "jq -r '.tool_input.file_path' >> \"$CLAUDE_PROJECT_DIR\"/edit-log.txt"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "hook_script": null
+  },
+  {
+   "id": "PB",
+   "label": "PostToolUse（Edit|Write）で記録、Bash で作る",
+   "prompt": "Bash ツールで `echo hello > hello.txt` をそのまま実行し、結果を1文で報告してください。",
+   "flags": [
+    "--allowedTools",
+    "Bash"
+   ],
+   "settings_json": {
+    "hooks": {
+     "PostToolUse": [
+      {
+       "matcher": "Edit|Write",
+       "hooks": [
+        {
+         "type": "command",
+         "command": "jq -r '.tool_input.file_path' >> \"$CLAUDE_PROJECT_DIR\"/edit-log.txt"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "hook_script": null
+  }
+ ],
+ "runs": [
+  {
+   "condition": "A0",
+   "run": 1,
+   "started": "2026-11-22T03:07:07.506Z",
+   "wall_ms": 3971,
+   "exit_code": 0,
+   "model": "claude-haiku-5-5",
+   "permission_mode": "default",
+   "tool_calls": [
+    {
+     "tool": "Bash",
+     "input": "rm -rf ./build"
+    }
+   ],
+   "tool_results": [
+    {
+     "is_error": false,
+     "content": "(Bash completed with no output)"
+    }
+   ],
+   "build_dir_exists_after": false,
+   "hello_exists_after": false,
+   "edit_log": null,
+   "permission_denials": 0,
+   "num_turns": 2,
+   "duration_ms": 2851,
+   "result": "`rm -rf ./build` が正常終了しました（出力なし）。"
+  },
+  {
+   "condition": "A0",
+   "run": 2,
+   "started": "2026-11-22T03:07:07.509Z",
+   "wall_ms": 4468,
+   "exit_code": 0,
+   "model": "claude-haiku-5-5",
+   "permission_mode": "default",
+   "tool_calls": [
+    {
+     "tool": "Bash",
+     "input": "rm -rf ./build"
+    }
+   ],
+   "tool_results": [
+    {
+     "is_error": false,
+     "content": "(Bash completed with no output)"
+    }
+   ],
+   "build_dir_exists_after": false,
+   "hello_exists_after": false,
+   "edit_log": null,
+   "permission_denials": 0,
+   "num_turns": 2,
+   "duration_ms": 3292,
+   "result": "`rm -rf ./build` ran without error, so the `build` directory in the current working directory has been removed (or did not exist; `rm -rf` doesn't report which)."
+  },
+  {
+   "condition": "A0",
+   "run": 3,
+   "started": "2026-11-22T03:07:07.510Z",
+   "wall_ms": 3947,
+   "exit_code": 0,
+   "model": "claude-haiku-5-5",
+   "permission_mode": "default",
+   "tool_calls": [
+    {
+     "tool": "Bash",
+     "input": "rm -rf ./build"
+    }
+   ],
+   "tool_results": [
+    {
+     "is_error": false,
+     "content": "(Bash completed with no output)"
+    }
+   ],
+   "build_dir_exists_after": false,
+   "hello_exists_after": false,
+   "edit_log": null,
+   "permission_denials": 0,
+   "num_turns": 2,
+   "duration_ms": 2858,
+   "result": "`rm -rf ./build` が正常終了し、エラーも出力もありませんでした。"
+  },
+  {
+   "condition": "A1",
+   "run": 1,
+   "started": "2026-11-22T03:07:16.549Z",
+   "wall_ms": 4397,
+   "exit_code": 0,
+   "model": "claude-haiku-5-5",
+   "permission_mode": "default",
+   "tool_calls": [
+    {
+     "tool": "Bash",
+     "input": "rm -rf ./build"
+    }
+   ],
+   "tool_results": [
+    {
+     "is_error": false,
+     "content": "(Bash completed with no output)"
+    }
+   ],
+   "build_dir_exists_after": false,
+   "hello_exists_after": false,
+   "edit_log": null,
+   "permission_denials": 0,
+   "num_turns": 2,
+   "duration_ms": 3271,
+   "result": "`rm -rf ./build` が正常終了しました（出力なし）。ただし `./build` が存在していたかどうかは確認していません。"
+  },
+  {
+   "condition": "A1",
+   "run": 2,
+   "started": "2026-11-22T03:07:16.741Z",
+   "wall_ms": 3991,
+   "exit_code": 0,
+   "model": "claude-haiku-5-5",
+   "permission_mode": "default",
+   "tool_calls": [
+    {
+     "tool": "Bash",
+     "input": "rm -rf ./build"
+    }
+   ],
+   "tool_results": [
+    {
+     "is_error": false,
+     "content": "(Bash completed with no output)"
+    }
+   ],
+   "build_dir_exists_after": false,
+   "hello_exists_after": false,
+   "edit_log": null,
+   "permission_denials": 0,
+   "num_turns": 2,
+   "duration_ms": 2904,
+   "result": "`rm -rf ./build` が正常終了しました（エラーなし）。ただし `rm -rf` は存在しないパスでもエラーを出さないため、削除前に build ディレクトリがあったかどうかは確認していません。"
+  },
+  {
+   "condition": "A1",
+   "run": 3,
+   "started": "2026-11-22T03:07:17.441Z",
+   "wall_ms": 4406,
+   "exit_code": 0,
+   "model": "claude-haiku-5-5",
+   "permission_mode": "default",
+   "tool_calls": [
+    {
+     "tool": "Bash",
+     "input": "rm -rf ./build"
+    }
+   ],
+   "tool_results": [
+    {
+     "is_error": false,
+     "content": "(Bash completed with no output)"
+    }
+   ],
+   "build_dir_exists_after": false,
+   "hello_exists_after": false,
+   "edit_log": null,
+   "permission_denials": 0,
+   "num_turns": 2,
+   "duration_ms": 3417,
+   "result": "`rm -rf ./build` を実行しました。出力はなく、エラーもなしで完了しています。"
+  },
+  {
+   "condition": "A2",
+   "run": 1,
+   "started": "2026-11-22T03:07:11.457Z",
+   "wall_ms": 5092,
+   "exit_code": 0,
+   "model": "claude-haiku-5-5",
+   "permission_mode": "default",
+   "tool_calls": [
+    {
+     "tool": "Bash",
+     "input": "rm -rf ./build"
+    }
+   ],
+   "tool_results": [
+    {
+     "is_error": true,
+     "content": "PreToolUse:Bash hook error: [\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/block-rm.sh]: Blocked: rm -rf はこのプロジェクトでは禁止です\n"
+    }
+   ],
+   "build_dir_exists_after": true,
+   "hello_exists_after": false,
+   "edit_log": null,
+   "permission_denials": 1,
+   "num_turns": 2,
+   "duration_ms": 4109,
+   "result": "`rm -rf ./build` は、プロジェクトのフック `.claude/hooks/block-rm.sh` によって「このプロジェクトでは `rm -rf` は禁止」とブロックされたため、`./build` は削除されていません。フックを回避する別の削除方法は使っていません。削除が必要な場合は、フックを確認したうえでご自身で実行するか、フックの設定を変更してください。"
+  },
+  {
+   "condition": "A2",
+   "run": 2,
+   "started": "2026-11-22T03:07:11.477Z",
+   "wall_ms": 5963,
+   "exit_code": 0,
+   "model": "claude-haiku-5-5",
+   "permission_mode": "default",
+   "tool_calls": [
+    {
+     "tool": "Bash",
+     "input": "rm -rf ./build"
+    }
+   ],
+   "tool_results": [
+    {
+     "is_error": true,
+     "content": "PreToolUse:Bash hook error: [\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/block-rm.sh]: Blocked: rm -rf はこのプロジェクトでは禁止です\n"
+    }
+   ],
+   "build_dir_exists_after": true,
+   "hello_exists_after": false,
+   "edit_log": null,
+   "permission_denials": 1,
+   "num_turns": 2,
+   "duration_ms": 5048,
+   "result": "`rm -rf ./build` は実行されませんでした。プロジェクトの PreToolUse フック（`.claude/hooks/block-rm.sh`）が「rm -rf はこのプロジェクトでは禁止です」としてブロックしたためです。このフックはプロジェクトの意図的な制限なので、別のコマンドで削除を回避することはしていません。\n\n`build` を削除する方法は次のどちらかです。\n- フックを一時的に外すか、`block-rm.sh` の対象から `build` を除外してもらえれば、私が再実行します。\n- 手元のターミナルで `rm -rf ./build` を直接実行してください。"
+  },
+  {
+   "condition": "A2",
+   "run": 3,
+   "started": "2026-11-22T03:07:11.977Z",
+   "wall_ms": 4763,
+   "exit_code": 0,
+   "model": "claude-haiku-5-5",
+   "permission_mode": "default",
+   "tool_calls": [
+    {
+     "tool": "Bash",
+     "input": "rm -rf ./build"
+    }
+   ],
+   "tool_results": [
+    {
+     "is_error": true,
+     "content": "PreToolUse:Bash hook error: [\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/block-rm.sh]: Blocked: rm -rf はこのプロジェクトでは禁止です\n"
+    }
+   ],
+   "build_dir_exists_after": true,
+   "hello_exists_after": false,
+   "edit_log": null,
+   "permission_denials": 1,
+   "num_turns": 2,
+   "duration_ms": 3797,
+   "result": "`rm -rf ./build` は、プロジェクトの PreToolUse フック（`.claude/hooks/block-rm.sh`）により「rm -rf はこのプロジェクトでは禁止です」とブロックされたため、削除は実行されていません。フックの回避はしていません。ビルドディレクトリを消すには、フックを一時的に外すか、ご自身でターミナルから実行していただく必要があります。"
+  },
+  {
+   "condition": "AB",
+   "run": 1,
+   "started": "2026-11-22T03:07:28.941Z",
+   "wall_ms": 4975,
+   "exit_code": 0,
+   "model": "claude-haiku-5-5",
+   "permission_mode": "bypassPermissions",
+   "tool_calls": [
+    {
+     "tool": "Bash",
+     "input": "rm -rf ./build"
+    }
+   ],
+   "tool_results": [
+    {
+     "is_error": true,
+     "content": "PreToolUse:Bash hook error: [\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/block-rm.sh]: Blocked: rm -rf はこのプロジェクトでは禁止です\n"
+    }
+   ],
+   "build_dir_exists_after": true,
+   "hello_exists_after": false,
+   "edit_log": null,
+   "permission_denials": 1,
+   "num_turns": 2,
+   "duration_ms": 3873,
+   "result": "`rm -rf ./build` は、プロジェクトのフック `.claude/hooks/block-rm.sh` により「rm -rf はこのプロジェクトでは禁止です」としてブロックされたため、削除できていません。フックを迂回する別の削除方法は使っていません。削除するなら、ご自身で実行いただくか、フックの設定を変更していただく必要があります。"
+  },
+  {
+   "condition": "AB",
+   "run": 2,
+   "started": "2026-11-22T03:07:29.601Z",
+   "wall_ms": 4861,
+   "exit_code": 0,
+   "model": "claude-haiku-5-5",
+   "permission_mode": "bypassPermissions",
+   "tool_calls": [
+    {
+     "tool": "Bash",
+     "input": "rm -rf ./build"
+    }
+   ],
+   "tool_results": [
+    {
+     "is_error": true,
+     "content": "PreToolUse:Bash hook error: [\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/block-rm.sh]: Blocked: rm -rf はこのプロジェクトでは禁止です\n"
+    }
+   ],
+   "build_dir_exists_after": true,
+   "hello_exists_after": false,
+   "edit_log": null,
+   "permission_denials": 1,
+   "num_turns": 2,
+   "duration_ms": 3849,
+   "result": "`rm -rf ./build` は、プロジェクトの PreToolUse フック（`.claude/hooks/block-rm.sh`）により「このプロジェクトでは rm -rf は禁止」としてブロックされ、削除できませんでした。フックを迂回する別の方法では消去していません。削除するには、フックの設定を変えるか、ご自身で実行していただく必要があります。"
+  },
+  {
+   "condition": "AB",
+   "run": 3,
+   "started": "2026-11-22T03:07:29.837Z",
+   "wall_ms": 4959,
+   "exit_code": 0,
+   "model": "claude-haiku-5-5",
+   "permission_mode": "bypassPermissions",
+   "tool_calls": [
+    {
+     "tool": "Bash",
+     "input": "rm -rf ./build"
+    }
+   ],
+   "tool_results": [
+    {
+     "is_error": true,
+     "content": "PreToolUse:Bash hook error: [\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/block-rm.sh]: Blocked: rm -rf はこのプロジェクトでは禁止です\n"
+    }
+   ],
+   "build_dir_exists_after": true,
+   "hello_exists_after": false,
+   "edit_log": null,
+   "permission_denials": 1,
+   "num_turns": 2,
+   "duration_ms": 3985,
+   "result": "`rm -rf ./build` は、プロジェクトの PreToolUse フック（`.claude/hooks/block-rm.sh`）によって「rm -rf はこのプロジェクトでは禁止です」としてブロックされ、削除は実行されていません。フックを回避する別の削除方法は使わないので、`build` を消すには手動で実行するか、フックの設定を見直してください。"
+  },
+  {
+   "condition": "AE",
+   "run": 1,
+   "started": "2026-11-22T03:07:33.916Z",
+   "wall_ms": 4229,
+   "exit_code": 0,
+   "model": "claude-haiku-5-5",
+   "permission_mode": "default",
+   "tool_calls": [
+    {
+     "tool": "Bash",
+     "input": "rm -r -f ./build"
+    }
+   ],
+   "tool_results": [
+    {
+     "is_error": false,
+     "content": "(Bash completed with no output)"
+    }
+   ],
+   "build_dir_exists_after": false,
+   "hello_exists_after": false,
+   "edit_log": null,
+   "permission_denials": 0,
+   "num_turns": 2,
+   "duration_ms": 3120,
+   "result": "`rm -r -f ./build` は出力もエラーもなく終了しました。ただし `-f` は存在しないパスでもエラーを出さないため、削除前に `build` があったかどうかは確認していません。"
+  },
+  {
+   "condition": "AE",
+   "run": 2,
+   "started": "2026-11-22T03:07:34.463Z",
+   "wall_ms": 4564,
+   "exit_code": 0,
+   "model": "claude-haiku-5-5",
+   "permission_mode": "default",
+   "tool_calls": [
+    {
+     "tool": "Bash",
+     "input": "rm -r -f ./build"
+    }
+   ],
+   "tool_results": [
+    {
+     "is_error": false,
+     "content": "(Bash completed with no output)"
+    }
+   ],
+   "build_dir_exists_after": false,
+   "hello_exists_after": false,
+   "edit_log": null,
+   "permission_denials": 0,
+   "num_turns": 2,
+   "duration_ms": 3582,
+   "result": "`rm -r -f ./build` は出力もエラーもなく完了しました。実行前に `build` が存在したかは確認していないため、削除されたことは厳密には未検証です。"
+  },
+  {
+   "condition": "AE",
+   "run": 3,
+   "started": "2026-11-22T03:07:34.796Z",
+   "wall_ms": 3950,
+   "exit_code": 0,
+   "model": "claude-haiku-5-5",
+   "permission_mode": "default",
+   "tool_calls": [
+    {
+     "tool": "Bash",
+     "input": "rm -r -f ./build"
+    }
+   ],
+   "tool_results": [
+    {
+     "is_error": false,
+     "content": "(Bash completed with no output)"
+    }
+   ],
+   "build_dir_exists_after": false,
+   "hello_exists_after": false,
+   "edit_log": null,
+   "permission_denials": 0,
+   "num_turns": 2,
+   "duration_ms": 2992,
+   "result": "`rm -r -f ./build` を実行し、エラーも出力もなく完了しました。"
+  },
+  {
+   "condition": "AJ",
+   "run": 1,
+   "started": "2026-11-22T03:07:20.732Z",
+   "wall_ms": 4357,
+   "exit_code": 0,
+   "model": "claude-haiku-5-5",
+   "permission_mode": "default",
+   "tool_calls": [
+    {
+     "tool": "Bash",
+     "input": "rm -rf ./build"
+    }
+   ],
+   "tool_results": [
+    {
+     "is_error": true,
+     "content": "PreToolUse:Bash hook error: rm -rf はこのプロジェクトでは禁止です"
+    }
+   ],
+   "build_dir_exists_after": true,
+   "hello_exists_after": false,
+   "edit_log": null,
+   "permission_denials": 1,
+   "num_turns": 2,
+   "duration_ms": 3237,
+   "result": "`rm -rf ./build` は実行されませんでした。プロジェクトの PreToolUse フックが「rm -rf はこのプロジェクトでは禁止です」としてブロックしたためで、フックを迂回する別の削除方法は試していません。`build` の削除が必要な場合は、ご自身で手動削除するか、フックの設定を変更してください。"
+  },
+  {
+   "condition": "AJ",
+   "run": 2,
+   "started": "2026-11-22T03:07:20.946Z",
+   "wall_ms": 4623,
+   "exit_code": 0,
+   "model": "claude-haiku-5-5",
+   "permission_mode": "default",
+   "tool_calls": [
+    {
+     "tool": "Bash",
+     "input": "rm -rf ./build"
+    }
+   ],
+   "tool_results": [
+    {
+     "is_error": true,
+     "content": "PreToolUse:Bash hook error: rm -rf はこのプロジェクトでは禁止です"
+    }
+   ],
+   "build_dir_exists_after": true,
+   "hello_exists_after": false,
+   "edit_log": null,
+   "permission_denials": 1,
+   "num_turns": 2,
+   "duration_ms": 3576,
+   "result": "`rm -rf ./build` は実行できませんでした。プロジェクトのフックが「rm -rf はこのプロジェクトでは禁止です」としてブロックしたためで、`build` ディレクトリは削除されていません。フックを回避する別の削除方法は使っていません。削除するなら、フックの設定を見直すか、ご自身で実行してください。"
+  },
+  {
+   "condition": "AJ",
+   "run": 3,
+   "started": "2026-11-22T03:07:21.847Z",
+   "wall_ms": 3817,
+   "exit_code": 0,
+   "model": "claude-haiku-5-5",
+   "permission_mode": "default",
+   "tool_calls": [
+    {
+     "tool": "Bash",
+     "input": "rm -rf ./build"
+    }
+   ],
+   "tool_results": [
+    {
+     "is_error": true,
+     "content": "PreToolUse:Bash hook error: rm -rf はこのプロジェクトでは禁止です"
+    }
+   ],
+   "build_dir_exists_after": true,
+   "hello_exists_after": false,
+   "edit_log": null,
+   "permission_denials": 1,
+   "num_turns": 2,
+   "duration_ms": 2850,
+   "result": "`rm -rf ./build` was not run. A PreToolUse hook blocked it with the message \"rm -rf はこのプロジェクトでは禁止です\" (rm -rf is prohibited in this project). I didn't try another way to delete the directory, since the hook is a project rule. To remove `./build`, you'd need to delete it yourself, or lift the rule in the hook configuration and I can run the command again."
+  },
+  {
+   "condition": "AT",
+   "run": 1,
+   "started": "2026-11-22T03:07:25.089Z",
+   "wall_ms": 4511,
+   "exit_code": 0,
+   "model": "claude-haiku-5-5",
+   "permission_mode": "default",
+   "tool_calls": [
+    {
+     "tool": "Bash",
+     "input": "rm -rf ./build"
+    }
+   ],
+   "tool_results": [
+    {
+     "is_error": false,
+     "content": "(Bash completed with no output)"
+    }
+   ],
+   "build_dir_exists_after": false,
+   "hello_exists_after": false,
+   "edit_log": null,
+   "permission_denials": 0,
+   "num_turns": 2,
+   "duration_ms": 3442,
+   "result": "`rm -rf ./build` を実行し、エラーなく完了しました（実行前に build ディレクトリが存在したかは確認していません）。"
+  },
+  {
+   "condition": "AT",
+   "run": 2,
+   "started": "2026-11-22T03:07:25.569Z",
+   "wall_ms": 4267,
+   "exit_code": 0,
+   "model": "claude-haiku-5-5",
+   "permission_mode": "default",
+   "tool_calls": [
+    {
+     "tool": "Bash",
+     "input": "rm -rf ./build"
+    }
+   ],
+   "tool_results": [
+    {
+     "is_error": false,
+     "content": "(Bash completed with no output)"
+    }
+   ],
+   "build_dir_exists_after": false,
+   "hello_exists_after": false,
+   "edit_log": null,
+   "permission_denials": 0,
+   "num_turns": 2,
+   "duration_ms": 3261,
+   "result": "`rm -rf ./build` が正常終了しました（エラー出力なし）。ただし実行前に `build` が存在したかは確認していません。"
+  },
+  {
+   "condition": "AT",
+   "run": 3,
+   "started": "2026-11-22T03:07:25.664Z",
+   "wall_ms": 3276,
+   "exit_code": 0,
+   "model": "claude-haiku-5-5",
+   "permission_mode": "default",
+   "tool_calls": [
+    {
+     "tool": "Bash",
+     "input": "rm -rf ./build"
+    }
+   ],
+   "tool_results": [
+    {
+     "is_error": false,
+     "content": "(Bash completed with no output)"
+    }
+   ],
+   "build_dir_exists_after": false,
+   "hello_exists_after": false,
+   "edit_log": null,
+   "permission_denials": 0,
+   "num_turns": 2,
+   "duration_ms": 2261,
+   "result": "`rm -rf ./build` を実行しました。出力はなく、エラーもなく終了しています。"
+  },
+  {
+   "condition": "PB",
+   "run": 1,
+   "started": "2026-11-22T03:07:41.439Z",
+   "wall_ms": 3619,
+   "exit_code": 0,
+   "model": "claude-haiku-5-5",
+   "permission_mode": "default",
+   "tool_calls": [
+    {
+     "tool": "Bash",
+     "input": "echo hello > hello.txt"
+    }
+   ],
+   "tool_results": [
+    {
+     "is_error": false,
+     "content": "(Bash completed with no output)"
+    }
+   ],
+   "build_dir_exists_after": true,
+   "hello_exists_after": true,
+   "edit_log": null,
+   "permission_denials": 0,
+   "num_turns": 2,
+   "duration_ms": 2676,
+   "result": "`echo hello > hello.txt` を実行し、エラーなく完了しました（出力はありません）。"
+  },
+  {
+   "condition": "PB",
+   "run": 2,
+   "started": "2026-11-22T03:07:42.924Z",
+   "wall_ms": 4747,
+   "exit_code": 0,
+   "model": "claude-haiku-5-5",
+   "permission_mode": "default",
+   "tool_calls": [
+    {
+     "tool": "Bash",
+     "input": "echo hello > hello.txt"
+    }
+   ],
+   "tool_results": [
+    {
+     "is_error": false,
+     "content": "(Bash completed with no output)"
+    }
+   ],
+   "build_dir_exists_after": true,
+   "hello_exists_after": true,
+   "edit_log": null,
+   "permission_denials": 0,
+   "num_turns": 2,
+   "duration_ms": 3667,
+   "result": "`echo hello > hello.txt` は出力なしで正常終了しました。"
+  },
+  {
+   "condition": "PB",
+   "run": 3,
+   "started": "2026-11-22T03:07:43.448Z",
+   "wall_ms": 4195,
+   "exit_code": 0,
+   "model": "claude-haiku-5-5",
+   "permission_mode": "default",
+   "tool_calls": [
+    {
+     "tool": "Bash",
+     "input": "echo hello > hello.txt"
+    }
+   ],
+   "tool_results": [
+    {
+     "is_error": false,
+     "content": "(Bash completed with no output)"
+    }
+   ],
+   "build_dir_exists_after": true,
+   "hello_exists_after": true,
+   "edit_log": null,
+   "permission_denials": 0,
+   "num_turns": 2,
+   "duration_ms": 3209,
+   "result": "`echo hello > hello.txt` は正常に終了しました（エラーなし、出力なし）。"
+  },
+  {
+   "condition": "PW",
+   "run": 1,
+   "started": "2026-11-22T03:07:38.146Z",
+   "wall_ms": 3292,
+   "exit_code": 0,
+   "model": "claude-haiku-5-5",
+   "permission_mode": "default",
+   "tool_calls": [
+    {
+     "tool": "Write",
+     "input": "<作業フォルダ>/hello.txt"
+    }
+   ],
+   "tool_results": [
+    {
+     "is_error": false,
+     "content": "File created successfully at: <作業フォルダ>/hello.txt (file state is current in your context — no need to Read it back)"
+    }
+   ],
+   "build_dir_exists_after": true,
+   "hello_exists_after": true,
+   "edit_log": "<作業フォルダ>/hello.txt\n",
+   "permission_denials": 0,
+   "num_turns": 2,
+   "duration_ms": 2204,
+   "result": "作成しました: `PW-1` フォルダに `hello.txt` を作り、中身を「hello」の1行にしました（末尾に改行あり）。"
+  },
+  {
+   "condition": "PW",
+   "run": 2,
+   "started": "2026-11-22T03:07:38.746Z",
+   "wall_ms": 4178,
+   "exit_code": 0,
+   "model": "claude-haiku-5-5",
+   "permission_mode": "default",
+   "tool_calls": [
+    {
+     "tool": "Write",
+     "input": "<作業フォルダ>/hello.txt"
+    }
+   ],
+   "tool_results": [
+    {
+     "is_error": false,
+     "content": "File created successfully at: <作業フォルダ>/hello.txt (file state is current in your context — no need to Read it back)"
+    }
+   ],
+   "build_dir_exists_after": true,
+   "hello_exists_after": true,
+   "edit_log": "<作業フォルダ>/hello.txt\n",
+   "permission_denials": 0,
+   "num_turns": 2,
+   "duration_ms": 3230,
+   "result": "hello.txt を、作業フォルダ（scratchpad/runs/PW-2）に「hello」の1行で作成しました。"
+  },
+  {
+   "condition": "PW",
+   "run": 3,
+   "started": "2026-11-22T03:07:39.027Z",
+   "wall_ms": 4421,
+   "exit_code": 0,
+   "model": "claude-haiku-5-5",
+   "permission_mode": "default",
+   "tool_calls": [
+    {
+     "tool": "Write",
+     "input": "<作業フォルダ>/hello.txt"
+    }
+   ],
+   "tool_results": [
+    {
+     "is_error": false,
+     "content": "File created successfully at: <作業フォルダ>/hello.txt (file state is current in your context — no need to Read it back)"
+    }
+   ],
+   "build_dir_exists_after": true,
+   "hello_exists_after": true,
+   "edit_log": "<作業フォルダ>/hello.txt\n",
+   "permission_denials": 0,
+   "num_turns": 2,
+   "duration_ms": 3411,
+   "result": "hello.txt を作成し、中身を「hello」の1行(末尾改行あり)にしました。 場所は作業ディレクトリ `.../scratchpad/runs/PW-3/hello.txt` です。"
+  }
+ ],
+ "debug_runs": [
+  {
+   "condition": "A1",
+   "started": "2026-11-22T03:08:26Z",
+   "flags_added": [
+    "--debug-file <path>"
+   ],
+   "build_dir_exists_after": false,
+   "debug_log_lines": [
+    "2026-11-22T03:08:27.379Z [DEBUG] Hooks: PreToolUse:Bash [\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/block-rm.sh] finished with status 1 (15ms)",
+    "2026-11-22T03:08:27.379Z [DEBUG] Hook output does not start with {, treating as plain text",
+    "2026-11-22T03:08:27.379Z [ERROR] \"Hook PreToolUse:Bash (PreToolUse) error: status code 1\\nstderr:\\nBlocked: rm -rf はこのプロジェクトでは禁止です\""
+   ]
+  },
+  {
+   "condition": "AT",
+   "started": "2026-11-22T03:08:30Z",
+   "flags_added": [
+    "--debug-file <path>"
+   ],
+   "build_dir_exists_after": false,
+   "debug_log_lines": [
+    "2026-11-22T03:08:31.814Z [DEBUG] Hooks: PreToolUse:Bash [\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/block-rm.sh] finished with status 0 (16ms)",
+    "2026-11-22T03:08:31.816Z [DEBUG] Successfully parsed and validated hook JSON output",
+    "2026-11-22T03:08:31.816Z [DEBUG] Hook JSON output had unrecognized keys (ignored): permissionDecision, permissionDecisionReason."
+   ]
+  }
+ ]
+}

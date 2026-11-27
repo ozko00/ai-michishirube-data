@@ -1,0 +1,429 @@
+{
+ "_publication": {
+  "dataset": "AI検証データ集（AIみちしるべ）",
+  "record": "2026-10-26-mcp-sdk-client-check.json",
+  "url": "https://ai.sanvia.co.jp/data/experiments/2026-10-26-mcp-sdk-client-check.json",
+  "index": "https://ai.sanvia.co.jp/data#d-2026-10-26-mcp-sdk-client-check",
+  "articles": [
+   {
+    "title": "MCPサーバーの作り方｜TypeScriptで自作しCodexにつないだ27回の検証",
+    "url": "https://ai.sanvia.co.jp/articles/mcp-server-build"
+   }
+  ],
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "attribution": "AIみちしるべ（株式会社SANVIA） https://ai.sanvia.co.jp/data",
+  "notes": [
+   "AI の出力は、誤りを含めて手を加えずに載せています。出力が引用している法令・公的資料・ウェブページの文は、それぞれの出典の権利に従います。",
+   "この _publication の欄と下の masked 以外は、元の記録のままです。"
+  ],
+  "masked": "なし"
+ },
+ "fetchedAt": "2026-10-26 14:2x JST",
+ "note": "AI を使わない確認。client-check.ts を server.connect() 版（実験A〜K と同じ接続方法）と serveStdio 版（記事の最終版）で各10回。Inspector CLI 0.x（npx @modelcontextprotocol/inspector, npm latest 2.12.0）で tools/list を modern（2026-07-28）/legacy（2025 年版）の両方で実行。",
+ "clientCheck_connect": {
+  "node": "v24.22.1",
+  "results": [
+   {
+    "i": 1,
+    "connectMs": 162.6,
+    "listAndCallMs": 25.9,
+    "tools": [
+     "search_articles"
+    ],
+    "annotations": {
+     "readOnlyHint": true
+    },
+    "hitLines": 2,
+    "protocol": {
+     "name": "michishirube",
+     "version": "1.0.0"
+    }
+   },
+   {
+    "i": 2,
+    "connectMs": 157.9,
+    "listAndCallMs": 20.1,
+    "tools": [
+     "search_articles"
+    ],
+    "annotations": {
+     "readOnlyHint": true
+    },
+    "hitLines": 2,
+    "protocol": {
+     "name": "michishirube",
+     "version": "1.0.0"
+    }
+   },
+   {
+    "i": 3,
+    "connectMs": 158.9,
+    "listAndCallMs": 19.8,
+    "tools": [
+     "search_articles"
+    ],
+    "annotations": {
+     "readOnlyHint": true
+    },
+    "hitLines": 2,
+    "protocol": {
+     "name": "michishirube",
+     "version": "1.0.0"
+    }
+   },
+   {
+    "i": 4,
+    "connectMs": 176.6,
+    "listAndCallMs": 20.7,
+    "tools": [
+     "search_articles"
+    ],
+    "annotations": {
+     "readOnlyHint": true
+    },
+    "hitLines": 2,
+    "protocol": {
+     "name": "michishirube",
+     "version": "1.0.0"
+    }
+   },
+   {
+    "i": 5,
+    "connectMs": 152.4,
+    "listAndCallMs": 19.9,
+    "tools": [
+     "search_articles"
+    ],
+    "annotations": {
+     "readOnlyHint": true
+    },
+    "hitLines": 2,
+    "protocol": {
+     "name": "michishirube",
+     "version": "1.0.0"
+    }
+   },
+   {
+    "i": 6,
+    "connectMs": 167.8,
+    "listAndCallMs": 19.5,
+    "tools": [
+     "search_articles"
+    ],
+    "annotations": {
+     "readOnlyHint": true
+    },
+    "hitLines": 2,
+    "protocol": {
+     "name": "michishirube",
+     "version": "1.0.0"
+    }
+   },
+   {
+    "i": 7,
+    "connectMs": 148.9,
+    "listAndCallMs": 22.9,
+    "tools": [
+     "search_articles"
+    ],
+    "annotations": {
+     "readOnlyHint": true
+    },
+    "hitLines": 2,
+    "protocol": {
+     "name": "michishirube",
+     "version": "1.0.0"
+    }
+   },
+   {
+    "i": 8,
+    "connectMs": 154.3,
+    "listAndCallMs": 20.1,
+    "tools": [
+     "search_articles"
+    ],
+    "annotations": {
+     "readOnlyHint": true
+    },
+    "hitLines": 2,
+    "protocol": {
+     "name": "michishirube",
+     "version": "1.0.0"
+    }
+   },
+   {
+    "i": 9,
+    "connectMs": 220,
+    "listAndCallMs": 29.4,
+    "tools": [
+     "search_articles"
+    ],
+    "annotations": {
+     "readOnlyHint": true
+    },
+    "hitLines": 2,
+    "protocol": {
+     "name": "michishirube",
+     "version": "1.0.0"
+    }
+   },
+   {
+    "i": 10,
+    "connectMs": 163.5,
+    "listAndCallMs": 19.4,
+    "tools": [
+     "search_articles"
+    ],
+    "annotations": {
+     "readOnlyHint": true
+    },
+    "hitLines": 2,
+    "protocol": {
+     "name": "michishirube",
+     "version": "1.0.0"
+    }
+   }
+  ]
+ },
+ "clientCheck_serveStdio": {
+  "node": "v24.22.1",
+  "results": [
+   {
+    "i": 1,
+    "connectMs": 163.3,
+    "listAndCallMs": 28,
+    "tools": [
+     "search_articles"
+    ],
+    "annotations": {
+     "readOnlyHint": true
+    },
+    "hitLines": 3,
+    "protocol": {
+     "name": "michishirube",
+     "version": "1.0.0"
+    }
+   },
+   {
+    "i": 2,
+    "connectMs": 152.6,
+    "listAndCallMs": 23.6,
+    "tools": [
+     "search_articles"
+    ],
+    "annotations": {
+     "readOnlyHint": true
+    },
+    "hitLines": 3,
+    "protocol": {
+     "name": "michishirube",
+     "version": "1.0.0"
+    }
+   },
+   {
+    "i": 3,
+    "connectMs": 153.9,
+    "listAndCallMs": 20.3,
+    "tools": [
+     "search_articles"
+    ],
+    "annotations": {
+     "readOnlyHint": true
+    },
+    "hitLines": 3,
+    "protocol": {
+     "name": "michishirube",
+     "version": "1.0.0"
+    }
+   },
+   {
+    "i": 4,
+    "connectMs": 159.5,
+    "listAndCallMs": 20.6,
+    "tools": [
+     "search_articles"
+    ],
+    "annotations": {
+     "readOnlyHint": true
+    },
+    "hitLines": 3,
+    "protocol": {
+     "name": "michishirube",
+     "version": "1.0.0"
+    }
+   },
+   {
+    "i": 5,
+    "connectMs": 159.8,
+    "listAndCallMs": 20.4,
+    "tools": [
+     "search_articles"
+    ],
+    "annotations": {
+     "readOnlyHint": true
+    },
+    "hitLines": 3,
+    "protocol": {
+     "name": "michishirube",
+     "version": "1.0.0"
+    }
+   },
+   {
+    "i": 6,
+    "connectMs": 149,
+    "listAndCallMs": 22.2,
+    "tools": [
+     "search_articles"
+    ],
+    "annotations": {
+     "readOnlyHint": true
+    },
+    "hitLines": 3,
+    "protocol": {
+     "name": "michishirube",
+     "version": "1.0.0"
+    }
+   },
+   {
+    "i": 7,
+    "connectMs": 147.2,
+    "listAndCallMs": 22.2,
+    "tools": [
+     "search_articles"
+    ],
+    "annotations": {
+     "readOnlyHint": true
+    },
+    "hitLines": 3,
+    "protocol": {
+     "name": "michishirube",
+     "version": "1.0.0"
+    }
+   },
+   {
+    "i": 8,
+    "connectMs": 161,
+    "listAndCallMs": 21.5,
+    "tools": [
+     "search_articles"
+    ],
+    "annotations": {
+     "readOnlyHint": true
+    },
+    "hitLines": 3,
+    "protocol": {
+     "name": "michishirube",
+     "version": "1.0.0"
+    }
+   },
+   {
+    "i": 9,
+    "connectMs": 159.3,
+    "listAndCallMs": 31.2,
+    "tools": [
+     "search_articles"
+    ],
+    "annotations": {
+     "readOnlyHint": true
+    },
+    "hitLines": 3,
+    "protocol": {
+     "name": "michishirube",
+     "version": "1.0.0"
+    }
+   },
+   {
+    "i": 10,
+    "connectMs": 204,
+    "listAndCallMs": 21.8,
+    "tools": [
+     "search_articles"
+    ],
+    "annotations": {
+     "readOnlyHint": true
+    },
+    "hitLines": 3,
+    "protocol": {
+     "name": "michishirube",
+     "version": "1.0.0"
+    }
+   }
+  ]
+ },
+ "inspector": {
+  "inspector-modern": {
+   "tools": [
+    {
+     "name": "search_articles",
+     "description": "AIみちしるべ（ai.sanvia.co.jp）の記事を検索する。キーワードをタイトル・説明文・カテゴリから探し、該当件数と、各記事の公開日・更新日・URLを返す。",
+     "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "keyword": {
+        "type": "string",
+        "description": "探す語。例: 不動産, Codex"
+       }
+      },
+      "required": [
+       "keyword"
+      ]
+     },
+     "annotations": {
+      "readOnlyHint": true
+     }
+    }
+   ]
+  },
+  "inspector-legacy": {
+   "tools": [
+    {
+     "name": "search_articles",
+     "description": "AIみちしるべ（ai.sanvia.co.jp）の記事を検索する。キーワードをタイトル・説明文・カテゴリから探し、該当件数と、各記事の公開日・更新日・URLを返す。",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "keyword": {
+        "type": "string",
+        "description": "探す語。例: 不動産, Codex"
+       }
+      },
+      "required": [
+       "keyword"
+      ],
+      "$schema": "https://json-schema.org/draft/2020-12/schema"
+     },
+     "annotations": {
+      "readOnlyHint": true
+     }
+    }
+   ]
+  },
+  "inspector-connect-modern": "",
+  "inspector-connect-legacy": {
+   "tools": [
+    {
+     "name": "search_articles",
+     "description": "AIみちしるべ（ai.sanvia.co.jp）の記事を検索する。キーワードをタイトル・説明文・カテゴリから探し、該当件数と、各記事の公開日・更新日・URLを返す。",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "keyword": {
+        "type": "string",
+        "description": "探す語。例: 不動産, Codex"
+       }
+      },
+      "required": [
+       "keyword"
+      ],
+      "$schema": "https://json-schema.org/draft/2020-12/schema"
+     },
+     "annotations": {
+      "readOnlyHint": true
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "このデータや書式を使うときは、次のように出典を示してください。"
+title: "AIみちしるべ：無料書式と、生成AIの検証データ"
+type: dataset
+authors:
+  - name: "株式会社SANVIA（AIみちしるべ）"
+    website: "https://ai.sanvia.co.jp/"
+url: "https://ai.sanvia.co.jp/data"
+repository-code: "https://github.com/ozko00/ai-michishirube-data"
+abstract: "不動産の実務で使う無料の書式と、Codex CLI・Claude Code に仕事を頼んだ検証の記録（57件・計1295回の実行の一覧と、記録の全文56件）。"
+keywords:
+  - 生成AI
+  - 不動産
+  - 書式
+  - 検証データ
+license: CC-BY-4.0
+date-released: "2026-11-27"

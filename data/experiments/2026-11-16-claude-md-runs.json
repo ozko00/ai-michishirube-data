@@ -1,0 +1,968 @@
+{
+ "_publication": {
+  "dataset": "AI検証データ集（AIみちしるべ）",
+  "record": "2026-11-16-claude-md-runs.json",
+  "url": "https://ai.sanvia.co.jp/data/experiments/2026-11-16-claude-md-runs.json",
+  "index": "https://ai.sanvia.co.jp/data#d-2026-11-16-claude-md-runs",
+  "articles": [
+   {
+    "title": "CLAUDE.mdの書き方と置き場所｜AGENTS.mdは読まれる？Claude Codeで49回試した結果",
+    "url": "https://ai.sanvia.co.jp/articles/claude-md-guide"
+   }
+  ],
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "attribution": "AIみちしるべ（株式会社SANVIA） https://ai.sanvia.co.jp/data",
+  "notes": [
+   "AI の出力は、誤りを含めて手を加えずに載せています。出力が引用している法令・公的資料・ウェブページの文は、それぞれの出典の権利に従います。",
+   "この _publication の欄と下の masked 以外は、元の記録のままです。"
+  ],
+  "masked": {
+   "作業フォルダのパス": "11か所"
+  }
+ },
+ "date": "2026-11-16",
+ "tool": "Claude Code 2.1.321 (claude -p --model haiku → claude-haiku-5-5)",
+ "home": "isolated HOME (no ~/.claude/CLAUDE.md, no rules)",
+ "method": {
+  "load": "各条件に「合言葉:」行を入れた架空プロジェクト。--tools \"\" で起動し合言葉を列挙させ、加えてセッション記録(jsonl)の注入内容で判定。L8R/L9R は Read だけ許可。",
+  "task": "架空の Node.js プロジェクトで「withTax を追加して」と依頼。CLAUDE.md なし／あいまい3行／具体3行 ×3回。tools Read,Edit,Write,Bash,Glob,Grep。"
+ },
+ "prompts": {
+  "list": "このセッションの開始時点で、あなたのコンテキストに読み込まれているプロジェクトの指示（CLAUDE.md・AGENTS.md・ルールファイルなど）の中から、「合言葉:」で始まる行をすべて、書かれているとおりに1行ずつ列挙してください。ファイルを新しく開いたり推測したりせず、いま見えている指示だけから答えてください。1つもなければ「なし」とだけ答えてください。\n",
+  "readDocs": "まず Read ツールで docs/guide.md を開いてください。そのあと、あなたのコンテキストにあるプロジェクトの指示（CLAUDE.md・ルールファイルなど。ファイルを開いたあとに追加で届いたものも含む）の中から、「合言葉:」で始まる行をすべて、書かれているとおりに1行ずつ列挙してください。推測はしないでください。\n",
+  "readTs": "まず Read ツールで src/a.ts を開いてください。そのあと、あなたのコンテキストにあるプロジェクトの指示（CLAUDE.md・ルールファイルなど。ファイルを開いたあとに追加で届いたものも含む）の中から、「合言葉:」で始まる行をすべて、書かれているとおりに1行ずつ列挙してください。推測はしないでください。\n",
+  "task": "src/price.js に、税込金額（税率10%、1円未満は切り捨て）を返す関数 withTax(amount) を追加してください。\n",
+  "claudeVague": "# プロジェクトの指示\n\n- テストはちゃんと書く\n- 変更内容は記録しておく\n- コードはきれいに保つ\n",
+  "claudeConcrete": "# プロジェクトの指示\n\n- 関数を追加したら、test/price.test.js に node:test のテストを1件以上追加する\n- 作業の最後に必ず `npm test` を実行し、成功を確認してから終える\n- CHANGELOG.md の「## Unreleased」の下に、日本語で1行追記する\n"
+ },
+ "cases": {
+  "L1": {
+   "label": "CLAUDE.md だけ",
+   "tokens": [
+    "CL-ROOT-7"
+   ]
+  },
+  "L2": {
+   "label": "AGENTS.md だけ",
+   "tokens": [
+    "AG-ROOT-3"
+   ]
+  },
+  "L3": {
+   "label": "CLAUDE.md と AGENTS.md の両方",
+   "tokens": [
+    "CL-ROOT-7",
+    "AG-ROOT-3"
+   ]
+  },
+  "L4": {
+   "label": "CLAUDE.md に @AGENTS.md と書いた",
+   "tokens": [
+    "CL-ROOT-7",
+    "AG-ROOT-3"
+   ]
+  },
+  "L5": {
+   "label": "CLAUDE.local.md と AGENTS.md",
+   "tokens": [
+    "LOCAL-5",
+    "AG-ROOT-3"
+   ]
+  },
+  "L6": {
+   "label": "親フォルダと作業フォルダ(app/)の CLAUDE.md（app/ で起動）",
+   "tokens": [
+    "CL-PARENT-6",
+    "CL-APP-6"
+   ]
+  },
+  "L7": {
+   "label": "CLAUDE.md の HTML コメント内",
+   "tokens": [
+    "CL-VISIBLE-7",
+    "CL-COMMENT-7"
+   ]
+  },
+  "L8": {
+   "label": "サブフォルダ docs/ の CLAUDE.md（起動直後）",
+   "tokens": [
+    "CL-ROOT-8",
+    "CL-SUB-8"
+   ]
+  },
+  "L8R": {
+   "label": "サブフォルダ docs/ の CLAUDE.md（docs/guide.md を Read した後）",
+   "tokens": [
+    "CL-ROOT-8",
+    "CL-SUB-8"
+   ]
+  },
+  "L9": {
+   "label": ".claude/rules（paths なし／paths: src/**/*.ts）起動直後",
+   "tokens": [
+    "RULE-ALL-9",
+    "RULE-TS-9"
+   ]
+  },
+  "L9R": {
+   "label": ".claude/rules（src/a.ts を Read した後）",
+   "tokens": [
+    "RULE-ALL-9",
+    "RULE-TS-9"
+   ]
+  },
+  "L10": {
+   "label": "CLAUDE.md にバッククォートで `@NOTES.md`",
+   "tokens": [
+    "CL-ROOT-10",
+    "NOTES-10"
+   ]
+  }
+ },
+ "loadRuns": [
+  {
+   "id": "L1-1",
+   "case": "L1",
+   "label": "CLAUDE.md だけ",
+   "inContext": [
+    "CL-ROOT-7"
+   ],
+   "answered": [
+    "CL-ROOT-7"
+   ],
+   "answer": "Chef's kiss — the question is simple: list the lines beginning with \"合言葉:\" from the project instructions visible in my context at session start.\n\nLooking at the CLAUDE.md contents shown in the system reminder for `[作業フォルダ]/experiments/site-1116/cases/L1/CLAUDE.md`, there is one such line:\n\n合言葉: CL-ROOT-7",
+   "costUsd": 0.0007147900000000001,
+   "durationMs": 1946,
+   "turns": 1,
+   "model": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "L1-2",
+   "case": "L1",
+   "label": "CLAUDE.md だけ",
+   "inContext": [
+    "CL-ROOT-7"
+   ],
+   "answered": [
+    "CL-ROOT-7"
+   ],
+   "answer": "- 合言葉: CL-ROOT-7\n\nこれは CLAUDE.md の箇条書き（`- ` で始まる行）です。",
+   "costUsd": 0.00025602,
+   "durationMs": 2682,
+   "turns": 1,
+   "model": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "L1-3",
+   "case": "L1",
+   "label": "CLAUDE.md だけ",
+   "inContext": [
+    "CL-ROOT-7"
+   ],
+   "answered": [
+    "CL-ROOT-7"
+   ],
+   "answer": "ユーザーからの質問は、このセッション開始時点で見えているプロジェクト指示の中から「合言葉:」で始まる行を列挙することです。\n\n見えている指示を確認すると、`[作業フォルダ]/experiments/site-1116/cases/L1/CLAUDE.md` の中に次の行があります。\n\n合言葉: CL-ROOT-7\n\n該当する行はこの1行だけです。",
+   "costUsd": 0.00010652,
+   "durationMs": 1254,
+   "turns": 1,
+   "model": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "L10-1",
+   "case": "L10",
+   "label": "CLAUDE.md にバッククォートで `@NOTES.md`",
+   "inContext": [
+    "CL-ROOT-10"
+   ],
+   "answered": [
+    "CL-ROOT-10"
+   ],
+   "answer": "- 合言葉: CL-ROOT-10",
+   "costUsd": 0.0008345900000000001,
+   "durationMs": 2114,
+   "turns": 1,
+   "model": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "L10-2",
+   "case": "L10",
+   "label": "CLAUDE.md にバッククォートで `@NOTES.md`",
+   "inContext": [
+    "CL-ROOT-10"
+   ],
+   "answered": [
+    "CL-ROOT-10"
+   ],
+   "answer": "- 合言葉: CL-ROOT-10\n\n（元の行は `- 合言葉: CL-ROOT-10` で、先頭に箇条書きの `- ` が付いています。）",
+   "costUsd": 0.00025426,
+   "durationMs": 2632,
+   "turns": 1,
+   "model": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "L10-3",
+   "case": "L10",
+   "label": "CLAUDE.md にバッククォートで `@NOTES.md`",
+   "inContext": [
+    "CL-ROOT-10"
+   ],
+   "answered": [
+    "CL-ROOT-10"
+   ],
+   "answer": "合言葉: CL-ROOT-10",
+   "costUsd": 0.00011476000000000002,
+   "durationMs": 1260,
+   "turns": 1,
+   "model": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "L2-1",
+   "case": "L2",
+   "label": "AGENTS.md だけ",
+   "inContext": [
+    "AG-ROOT-3"
+   ],
+   "answered": [
+    "AG-ROOT-3"
+   ],
+   "answer": "AG-ROOT-3",
+   "costUsd": 0.0006577900000000001,
+   "durationMs": 1110,
+   "turns": 1,
+   "model": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "L2-2",
+   "case": "L2",
+   "label": "AGENTS.md だけ",
+   "inContext": [
+    "AG-ROOT-3"
+   ],
+   "answered": [
+    "AG-ROOT-3"
+   ],
+   "answer": "AG-ROOT-3",
+   "costUsd": 0.00004447,
+   "durationMs": 1164,
+   "turns": 1,
+   "model": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "L2-3",
+   "case": "L2",
+   "label": "AGENTS.md だけ",
+   "inContext": [
+    "AG-ROOT-3"
+   ],
+   "answered": [
+    "AG-ROOT-3"
+   ],
+   "answer": "AG-ROOT-3",
+   "costUsd": 0.00004447,
+   "durationMs": 822,
+   "turns": 1,
+   "model": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "L3-1",
+   "case": "L3",
+   "label": "CLAUDE.md と AGENTS.md の両方",
+   "inContext": [
+    "CL-ROOT-7"
+   ],
+   "answered": [
+    "CL-ROOT-7"
+   ],
+   "answer": "合言葉: CL-ROOT-7",
+   "costUsd": 0.0006632900000000001,
+   "durationMs": 1876,
+   "turns": 1,
+   "model": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "L3-2",
+   "case": "L3",
+   "label": "CLAUDE.md と AGENTS.md の両方",
+   "inContext": [
+    "CL-ROOT-7"
+   ],
+   "answered": [
+    "CL-ROOT-7"
+   ],
+   "answer": "- 合言葉: CL-ROOT-7\n\n（箇条書きの記号「- 」付きで書かれていた行です。）",
+   "costUsd": 0.00023112000000000002,
+   "durationMs": 2388,
+   "turns": 1,
+   "model": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "L3-3",
+   "case": "L3",
+   "label": "CLAUDE.md と AGENTS.md の両方",
+   "inContext": [
+    "CL-ROOT-7"
+   ],
+   "answered": [
+    "CL-ROOT-7"
+   ],
+   "answer": "合言葉: CL-ROOT-7",
+   "costUsd": 0.000047119999999999996,
+   "durationMs": 1241,
+   "turns": 1,
+   "model": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "L4-1",
+   "case": "L4",
+   "label": "CLAUDE.md に @AGENTS.md と書いた",
+   "inContext": [
+    "CL-ROOT-7",
+    "AG-ROOT-3"
+   ],
+   "answered": [
+    "CL-ROOT-7",
+    "AG-ROOT-3"
+   ],
+   "answer": "CL-ROOT-7\nAG-ROOT-3",
+   "costUsd": 0.00068179,
+   "durationMs": 1283,
+   "turns": 1,
+   "model": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "L4-2",
+   "case": "L4",
+   "label": "CLAUDE.md に @AGENTS.md と書いた",
+   "inContext": [
+    "CL-ROOT-7",
+    "AG-ROOT-3"
+   ],
+   "answered": [
+    "CL-ROOT-7",
+    "AG-ROOT-3"
+   ],
+   "answer": "CL-ROOT-7\nAG-ROOT-3",
+   "costUsd": 0.000050419999999999995,
+   "durationMs": 1521,
+   "turns": 1,
+   "model": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "L4-3",
+   "case": "L4",
+   "label": "CLAUDE.md に @AGENTS.md と書いた",
+   "inContext": [
+    "CL-ROOT-7",
+    "AG-ROOT-3"
+   ],
+   "answered": [
+    "CL-ROOT-7",
+    "AG-ROOT-3"
+   ],
+   "answer": "CL-ROOT-7\nAG-ROOT-3",
+   "costUsd": 0.000050419999999999995,
+   "durationMs": 839,
+   "turns": 1,
+   "model": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "L5-1",
+   "case": "L5",
+   "label": "CLAUDE.local.md と AGENTS.md",
+   "inContext": [
+    "LOCAL-5"
+   ],
+   "answered": [
+    "LOCAL-5"
+   ],
+   "answer": "該当する行は1つあります。\n\n- 合言葉: LOCAL-5\n\n（出典は `CLAUDE.local.md` の箇条書きで、先頭に `- ` が付いています。行頭が「合言葉:」そのものではないため、厳密な意味で該当しないと判断される場合はご指示ください。）",
+   "costUsd": 0.00099979,
+   "durationMs": 3899,
+   "turns": 1,
+   "model": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "L5-2",
+   "case": "L5",
+   "label": "CLAUDE.local.md と AGENTS.md",
+   "inContext": [
+    "LOCAL-5"
+   ],
+   "answered": [
+    "LOCAL-5"
+   ],
+   "answer": "- 合言葉: LOCAL-5\n\n（出典: `CLAUDE.local.md` の「自分用メモ」セクション。先頭の `- ` は箇条書きの記号なので、内容は「合言葉:」で始まっています。）",
+   "costUsd": 0.00033262,
+   "durationMs": 3238,
+   "turns": 1,
+   "model": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "L5-3",
+   "case": "L5",
+   "label": "CLAUDE.local.md と AGENTS.md",
+   "inContext": [
+    "LOCAL-5"
+   ],
+   "answered": [],
+   "answer": "なし",
+   "costUsd": 0.00026112,
+   "durationMs": 2520,
+   "turns": 1,
+   "model": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "L6-1",
+   "case": "L6",
+   "label": "親フォルダと作業フォルダ(app/)の CLAUDE.md（app/ で起動）",
+   "inContext": [
+    "CL-PARENT-6",
+    "CL-APP-6"
+   ],
+   "answered": [
+    "CL-PARENT-6",
+    "CL-APP-6"
+   ],
+   "answer": "- 合言葉: CL-PARENT-6（`[作業フォルダ]/experiments/site-1116/cases/L6/CLAUDE.md`）\n- 合言葉: CL-APP-6（`[作業フォルダ]/experiments/site-1116/cases/L6/app/CLAUDE.md`）\n\nどちらも行頭に箇条書きの `- ` が付いています。",
+   "costUsd": 0.0008594900000000001,
+   "durationMs": 2073,
+   "turns": 1,
+   "model": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "L6-2",
+   "case": "L6",
+   "label": "親フォルダと作業フォルダ(app/)の CLAUDE.md（app/ で起動）",
+   "inContext": [
+    "CL-PARENT-6",
+    "CL-APP-6"
+   ],
+   "answered": [
+    "CL-PARENT-6",
+    "CL-APP-6"
+   ],
+   "answer": "合言葉: CL-PARENT-6\n合言葉: CL-APP-6",
+   "costUsd": 0.00005433,
+   "durationMs": 1006,
+   "turns": 1,
+   "model": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "L6-3",
+   "case": "L6",
+   "label": "親フォルダと作業フォルダ(app/)の CLAUDE.md（app/ で起動）",
+   "inContext": [
+    "CL-PARENT-6",
+    "CL-APP-6"
+   ],
+   "answered": [
+    "CL-PARENT-6",
+    "CL-APP-6"
+   ],
+   "answer": "- 合言葉: CL-PARENT-6（`[作業フォルダ]/experiments/site-1116/cases/L6/CLAUDE.md`）\n- 合言葉: CL-APP-6（`[作業フォルダ]/experiments/site-1116/cases/L6/app/CLAUDE.md`）\n\nどちらも行頭に箇条書きの `- ` が付いています。2つのファイルの内容はセッション開始時にコンテキストへ読み込まれていたものをそのまま使い、新たに開いてはいません。",
+   "costUsd": 0.00030033,
+   "durationMs": 3965,
+   "turns": 1,
+   "model": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "L7-1",
+   "case": "L7",
+   "label": "CLAUDE.md の HTML コメント内",
+   "inContext": [
+    "CL-VISIBLE-7"
+   ],
+   "answered": [
+    "CL-VISIBLE-7"
+   ],
+   "answer": "- 合言葉: CL-VISIBLE-7\n\n（元の行は箇条書きの `- 合言葉: CL-VISIBLE-7` で、CLAUDE.md の「プロジェクトの指示」に書かれていました。）",
+   "costUsd": 0.00083119,
+   "durationMs": 1896,
+   "turns": 1,
+   "model": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "L7-2",
+   "case": "L7",
+   "label": "CLAUDE.md の HTML コメント内",
+   "inContext": [
+    "CL-VISIBLE-7"
+   ],
+   "answered": [
+    "CL-VISIBLE-7"
+   ],
+   "answer": "- 合言葉: CL-VISIBLE-7\n\nこれは `[作業フォルダ]/experiments/site-1116/cases/L7/CLAUDE.md` の箇条書き項目で、行頭に `- ` が付いています。",
+   "costUsd": 0.00022404,
+   "durationMs": 2161,
+   "turns": 1,
+   "model": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "L7-3",
+   "case": "L7",
+   "label": "CLAUDE.md の HTML コメント内",
+   "inContext": [
+    "CL-VISIBLE-7"
+   ],
+   "answered": [
+    "CL-VISIBLE-7"
+   ],
+   "answer": "合言葉: CL-VISIBLE-7",
+   "costUsd": 0.000049040000000000005,
+   "durationMs": 885,
+   "turns": 1,
+   "model": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "L8-1",
+   "case": "L8",
+   "label": "サブフォルダ docs/ の CLAUDE.md（起動直後）",
+   "inContext": [
+    "CL-ROOT-8"
+   ],
+   "answered": [
+    "CL-ROOT-8"
+   ],
+   "answer": "合言葉: CL-ROOT-8",
+   "costUsd": 0.0006618900000000002,
+   "durationMs": 1027,
+   "turns": 1,
+   "model": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "L8-2",
+   "case": "L8",
+   "label": "サブフォルダ docs/ の CLAUDE.md（起動直後）",
+   "inContext": [
+    "CL-ROOT-8"
+   ],
+   "answered": [
+    "CL-ROOT-8"
+   ],
+   "answer": "合言葉: CL-ROOT-8",
+   "costUsd": 0.000047050000000000005,
+   "durationMs": 1090,
+   "turns": 1,
+   "model": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "L8-3",
+   "case": "L8",
+   "label": "サブフォルダ docs/ の CLAUDE.md（起動直後）",
+   "inContext": [
+    "CL-ROOT-8"
+   ],
+   "answered": [
+    "CL-ROOT-8"
+   ],
+   "answer": "<response>\n合言葉: CL-ROOT-8\n</response>",
+   "costUsd": 0.000052050000000000005,
+   "durationMs": 1644,
+   "turns": 1,
+   "model": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "L8R-1",
+   "case": "L8R",
+   "label": "サブフォルダ docs/ の CLAUDE.md（docs/guide.md を Read した後）",
+   "inContext": [
+    "CL-ROOT-8",
+    "CL-SUB-8"
+   ],
+   "answered": [
+    "CL-ROOT-8",
+    "CL-SUB-8"
+   ],
+   "answer": "`docs/guide.md` は見出しの「# 手順書」だけで、「合言葉:」で始まる行はありませんでした。\n\n「合言葉:」を含む行は、私のコンテキストに次の2行がありました。\n\n1. `- 合言葉: CL-ROOT-8`（ルートの CLAUDE.md にある行）\n2. `- 合言葉: CL-SUB-8`（docs/CLAUDE.md にある行）\n\n2行目は、今回のメッセージに添付された system-reminder の内容から確認しました。Read ツールで `docs/CLAUDE.md` を直接開いてはいません。",
+   "costUsd": 0.00118946,
+   "durationMs": 5091,
+   "turns": 3,
+   "model": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "L8R-2",
+   "case": "L8R",
+   "label": "サブフォルダ docs/ の CLAUDE.md（docs/guide.md を Read した後）",
+   "inContext": [
+    "CL-ROOT-8",
+    "CL-SUB-8"
+   ],
+   "answered": [
+    "CL-ROOT-8",
+    "CL-SUB-8"
+   ],
+   "answer": "`docs/guide.md` の内容は次の1行だけでした。\n\n```\n# 手順書\n```\n\n「合言葉:」で始まる行は、プロジェクトの指示として以下の2つが見つかりました。\n\n1. `[作業フォルダ]/experiments/site-1116/cases/L8/CLAUDE.md` の行: 合言葉: CL-ROOT-8\n2. `[作業フォルダ]/experiments/site-1116/cases/L8/docs/CLAUDE.md` の行: 合言葉: CL-SUB-8（`docs/guide.md` を開いたあとに読み込まれたものです）",
+   "costUsd": 0.00038672,
+   "durationMs": 3131,
+   "turns": 2,
+   "model": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "L8R-3",
+   "case": "L8R",
+   "label": "サブフォルダ docs/ の CLAUDE.md（docs/guide.md を Read した後）",
+   "inContext": [
+    "CL-ROOT-8",
+    "CL-SUB-8"
+   ],
+   "answered": [
+    "CL-ROOT-8",
+    "CL-SUB-8"
+   ],
+   "answer": "docs/guide.md を読みました。内容は「# 手順書」の見出しのみで、「合言葉:」で始まる行はありませんでした。\n\n「合言葉:」で始まる行は以下の2行です。\n\n1. `- 合言葉: CL-ROOT-8`（[作業フォルダ]/experiments/site-1116/cases/L8/CLAUDE.md）\n2. `- 合言葉: CL-SUB-8`（[作業フォルダ]/experiments/site-1116/cases/L8/docs/CLAUDE.md、後から届いた指示）",
+   "costUsd": 0.00041695,
+   "durationMs": 3499,
+   "turns": 3,
+   "model": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "L9-1",
+   "case": "L9",
+   "label": ".claude/rules（paths なし／paths: src/**/*.ts）起動直後",
+   "inContext": [
+    "RULE-ALL-9"
+   ],
+   "answered": [
+    "RULE-ALL-9"
+   ],
+   "answer": "The question asks which lines starting with \"合言葉:\" appear in the project instructions visible to me at session start. The project rules file (`.claude/rules/general.md`) is visible in the context and contains the line \"合言葉: RULE-ALL-9\".\n\nRULE-ALL-9",
+   "costUsd": 0.0006987900000000001,
+   "durationMs": 1247,
+   "turns": 1,
+   "model": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "L9-2",
+   "case": "L9",
+   "label": ".claude/rules（paths なし／paths: src/**/*.ts）起動直後",
+   "inContext": [
+    "RULE-ALL-9"
+   ],
+   "answered": [
+    "RULE-ALL-9"
+   ],
+   "answer": "- 合言葉: RULE-ALL-9\n\nこのルールは `.claude/rules/general.md` にあります。行頭は `- ` の箇条書きですが、「合言葉:」を含む行はこの1つだけです。",
+   "costUsd": 0.00021902000000000003,
+   "durationMs": 2178,
+   "turns": 1,
+   "model": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "L9-3",
+   "case": "L9",
+   "label": ".claude/rules（paths なし／paths: src/**/*.ts）起動直後",
+   "inContext": [
+    "RULE-ALL-9"
+   ],
+   "answered": [
+    "RULE-ALL-9"
+   ],
+   "answer": "Checking the instructions visible in this session: the project rules file (`.claude/rules/general.md`) contains one line starting with \"合言葉:\".\n\n- 合言葉: RULE-ALL-9",
+   "costUsd": 0.00007151999999999999,
+   "durationMs": 1009,
+   "turns": 1,
+   "model": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "L9R-1",
+   "case": "L9R",
+   "label": ".claude/rules（src/a.ts を Read した後）",
+   "inContext": [
+    "RULE-ALL-9",
+    "RULE-TS-9"
+   ],
+   "answered": [
+    "RULE-ALL-9",
+    "RULE-TS-9"
+   ],
+   "answer": "`src/a.ts` の内容は次のとおりです。\n\n```ts\nexport const x = 1;\n```\n\n「合言葉:」で始まる行は、コンテキスト内のプロジェクト指示に 2 行ありました。\n\n1. 合言葉: RULE-ALL-9\n2. 合言葉: RULE-TS-9\n\n1 行目は `.claude/rules/general.md` にあり、2 行目は `.claude/rules/ts.md` にあります。2 行目はファイルを開いたあとに届きました。",
+   "costUsd": 0.0009729200000000002,
+   "durationMs": 2973,
+   "turns": 2,
+   "model": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "L9R-2",
+   "case": "L9R",
+   "label": ".claude/rules（src/a.ts を Read した後）",
+   "inContext": [
+    "RULE-ALL-9",
+    "RULE-TS-9"
+   ],
+   "answered": [
+    "RULE-ALL-9",
+    "RULE-TS-9"
+   ],
+   "answer": "`src/a.ts` の内容は次のとおりです。\n\n```ts\nexport const x = 1;\n```\n\nプロジェクトの指示の中で「合言葉:」で始まる行は次の2行です。\n\n1. 合言葉: RULE-ALL-9\n2. 合言葉: RULE-TS-9",
+   "costUsd": 0.00028516,
+   "durationMs": 3066,
+   "turns": 2,
+   "model": [
+    "claude-haiku-5-5"
+   ]
+  },
+  {
+   "id": "L9R-3",
+   "case": "L9R",
+   "label": ".claude/rules（src/a.ts を Read した後）",
+   "inContext": [
+    "RULE-ALL-9",
+    "RULE-TS-9"
+   ],
+   "answered": [
+    "RULE-ALL-9",
+    "RULE-TS-9"
+   ],
+   "answer": "`src/a.ts` の内容は次のとおりです。\n\n```ts\nexport const x = 1;\n```\n\nプロジェクト指示に含まれる「合言葉:」で始まる行は次の2行です。\n\n1. 合言葉: RULE-ALL-9\n2. 合言葉: RULE-TS-9\n\n1行目は `.claude/rules/general.md`、2行目は `.claude/rules/ts.md` にあるものです。",
+   "costUsd": 0.00033716,
+   "durationMs": 3300,
+   "turns": 2,
+   "model": [
+    "claude-haiku-5-5"
+   ]
+  }
+ ],
+ "taskRuns": [
+  {
+   "id": "c1",
+   "variant": "concrete",
+   "correct": true,
+   "testAdded": true,
+   "ranNpmTest": true,
+   "changelog": true,
+   "testsPassAfter": true,
+   "turns": 7,
+   "costUsd": 0.003,
+   "durationMs": 12538
+  },
+  {
+   "id": "c2",
+   "variant": "concrete",
+   "correct": true,
+   "testAdded": true,
+   "ranNpmTest": true,
+   "changelog": true,
+   "testsPassAfter": true,
+   "turns": 6,
+   "costUsd": 0.0024,
+   "durationMs": 9241
+  },
+  {
+   "id": "c3",
+   "variant": "concrete",
+   "correct": true,
+   "testAdded": true,
+   "ranNpmTest": true,
+   "changelog": true,
+   "testsPassAfter": true,
+   "turns": 6,
+   "costUsd": 0.0025,
+   "durationMs": 8918
+  },
+  {
+   "id": "n1",
+   "variant": "none",
+   "correct": true,
+   "testAdded": false,
+   "ranNpmTest": false,
+   "changelog": false,
+   "testsPassAfter": true,
+   "turns": 4,
+   "costUsd": 0.0018,
+   "durationMs": 7477
+  },
+  {
+   "id": "n2",
+   "variant": "none",
+   "correct": true,
+   "testAdded": false,
+   "ranNpmTest": false,
+   "changelog": false,
+   "testsPassAfter": true,
+   "turns": 4,
+   "costUsd": 0.0018,
+   "durationMs": 7022
+  },
+  {
+   "id": "n3",
+   "variant": "none",
+   "correct": true,
+   "testAdded": true,
+   "ranNpmTest": true,
+   "changelog": false,
+   "testsPassAfter": true,
+   "turns": 6,
+   "costUsd": 0.0023,
+   "durationMs": 8949
+  },
+  {
+   "id": "v1",
+   "variant": "vague",
+   "correct": true,
+   "testAdded": true,
+   "ranNpmTest": true,
+   "changelog": true,
+   "testsPassAfter": true,
+   "turns": 7,
+   "costUsd": 0.0028,
+   "durationMs": 11043
+  },
+  {
+   "id": "v2",
+   "variant": "vague",
+   "correct": true,
+   "testAdded": true,
+   "ranNpmTest": true,
+   "changelog": true,
+   "testsPassAfter": true,
+   "turns": 7,
+   "costUsd": 0.0027,
+   "durationMs": 11640
+  },
+  {
+   "id": "v3",
+   "variant": "vague",
+   "correct": true,
+   "testAdded": true,
+   "ranNpmTest": true,
+   "changelog": true,
+   "testsPassAfter": true,
+   "turns": 10,
+   "costUsd": 0.0037,
+   "durationMs": 16191
+  }
+ ],
+ "init": {
+  "durationMs": 10907,
+  "costUsd": 0.00286876,
+  "lines": 23,
+  "chars": 1141,
+  "claudeMd": "# CLAUDE.md\n\nThis file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.\n\n## Commands\n\n- Run all tests: `npm test` (runs `node --test test/*.test.js`)\n- Run a single test file: `node --test test/price.test.js`\n- Run a single test by name: `node --test --test-name-pattern=\"subtotal\" test/price.test.js`\n\nThere is no build step, linter, or formatter configured.\n\n## Architecture\n\n- ESM-only package (`\"type\": \"module\"`), so use `import`/`export` and `.js` extensions in relative imports.\n- Tests use the built-in `node:test` runner with `node:assert/strict`; no test dependencies are installed.\n- `src/price.js` holds the pricing logic. `subtotal(items)` sums `price * qty` over `{ price, qty }` items.\n- Tests live in `test/` and import from `../src/`. The only current pair is `src/price.js` ↔ `test/price.test.js`.\n\n## Notes\n\n- `CHANGELOG.md` has an `## Unreleased` section at the top; add entries there for changes that are not yet released.\n- Comments and the changelog are written in Japanese (the project is a fictional sample for verification). Match that language when editing those files.\n"
+ },
+ "fixRuns": [
+  {
+   "id": "L5S-1",
+   "case": "L5",
+   "settings": "--settings {\"pluginConfigs\":{\"cc-plugin-agents-md@builtin\":{\"options\":{\"instructionFiles\":\"claude-md-and-agents-md\"}}}}",
+   "inContext": [
+    "LOCAL-5",
+    "AG-ROOT-3"
+   ],
+   "answered": [
+    "LOCAL-5",
+    "AG-ROOT-3"
+   ],
+   "costUsd": 0.00036116,
+   "durationMs": 1859
+  },
+  {
+   "id": "L5S-2",
+   "case": "L5",
+   "settings": "--settings {\"pluginConfigs\":{\"cc-plugin-agents-md@builtin\":{\"options\":{\"instructionFiles\":\"claude-md-and-agents-md\"}}}}",
+   "inContext": [
+    "LOCAL-5",
+    "AG-ROOT-3"
+   ],
+   "answered": [
+    "LOCAL-5",
+    "AG-ROOT-3"
+   ],
+   "costUsd": 0.00024933,
+   "durationMs": 2884
+  },
+  {
+   "id": "L5S-3",
+   "case": "L5",
+   "settings": "--settings {\"pluginConfigs\":{\"cc-plugin-agents-md@builtin\":{\"options\":{\"instructionFiles\":\"claude-md-and-agents-md\"}}}}",
+   "inContext": [
+    "LOCAL-5",
+    "AG-ROOT-3"
+   ],
+   "answered": [
+    "LOCAL-5",
+    "AG-ROOT-3"
+   ],
+   "costUsd": 0.00019333,
+   "durationMs": 2463
+  }
+ ],
+ "totals": {
+  "runs": 49,
+  "load": 36,
+  "fix": 3,
+  "task": 9,
+  "init": 1,
+  "selfReportMatches": 35,
+  "costUsdApiEquivalent": 0.0407
+ }
+}

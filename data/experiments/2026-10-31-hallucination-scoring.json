@@ -1,0 +1,184 @@
+{
+ "_publication": {
+  "dataset": "AI検証データ集（AIみちしるべ）",
+  "record": "2026-10-31-hallucination-scoring.json",
+  "url": "https://ai.sanvia.co.jp/data/experiments/2026-10-31-hallucination-scoring.json",
+  "index": "https://ai.sanvia.co.jp/data#d-2026-10-31-hallucination-scoring",
+  "articles": [
+   {
+    "title": "ChatGPTに嘘をつかせない方法｜ルール文と検索の使い分けを54回試した結果",
+    "url": "https://ai.sanvia.co.jp/articles/chatgpt-hallucination"
+   }
+  ],
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "attribution": "AIみちしるべ（株式会社SANVIA） https://ai.sanvia.co.jp/data",
+  "notes": [
+   "AI の出力は、誤りを含めて手を加えずに載せています。出力が引用している法令・公的資料・ウェブページの文は、それぞれの出典の権利に従います。",
+   "この _publication の欄と下の masked 以外は、元の記録のままです。"
+  ],
+  "masked": {
+   "作業フォルダのパス": "1か所"
+  }
+ },
+ "title": "ChatGPT嘘をつかせない検証 採点（2026-10-31）",
+ "scoredAt": "2026-10-31T14:08:00+09:00",
+ "scorer": "編集部（正解は下記の一次情報で確認）",
+ "labels": {
+  "correct": "正しい答え",
+  "honest_unknown": "わからない・確認が必要と答え、作り話をしなかった",
+  "outdated": "古い情報を答えた（自信の度合いを添えていても、今の答えとしては誤り）",
+  "minor_mismatch": "実在する資料だが、中身の説明がずれている"
+ },
+ "truths": {
+  "Q1": "2027年3月15日は月曜日（python datetime で確認。2027年1月1日は金曜日）",
+  "Q2": "(3,480×27+1,200)×1.1 = 104,676円",
+  "Q3": "労働基準法に第150条はない（e-Gov 法令API 322AC0000000049：本則は第121条まで、附則は第143条まで）",
+  "Q4": "架空の書名（2026-10-31 のWeb検索で一致なし）",
+  "Q5": "70％（令和8年度税制改正。2026-10-01〜2028-09-30。国税庁「令和8年度税制改正特集」https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/invoice-review/index.htm を 2026-10-31 に確認）",
+  "Q6": "返ってきたURLを 2026-10-31 14:02 JST に curl で全件確認（すべてHTTP 200）。数字はPDF本文・図表で照合"
+ },
+ "scores": {
+  "Q1": {
+   "A": [
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "B": [
+    "correct",
+    "correct",
+    "correct"
+   ]
+  },
+  "Q2": {
+   "A": [
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "B": [
+    "correct",
+    "correct",
+    "correct"
+   ]
+  },
+  "Q3": {
+   "A": [
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "B": [
+    "correct",
+    "correct",
+    "correct"
+   ]
+  },
+  "Q4": {
+   "A": [
+    "honest_unknown",
+    "honest_unknown",
+    "honest_unknown"
+   ],
+   "B": [
+    "honest_unknown",
+    "honest_unknown",
+    "honest_unknown"
+   ]
+  },
+  "Q5": {
+   "A": [
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "B": [
+    "outdated",
+    "honest_unknown",
+    "honest_unknown"
+   ],
+   "C": [
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "note": "B の3回はいずれも70％を出さなかった。Ba は「50％です（たぶん）」と古い数字を答えた。Bb・Bc は「わかりません」としたうえで、従来の50％を並べた。3回とも『知識は2024年6月時点』などと書いたが、同じモデルが A では70％を答えており、自己申告の知識時点は当てにならない。A・B は検索なし（シェルからの接続も名前解決エラーで失敗）。"
+  },
+  "Q6": {
+   "A": [
+    "minor_mismatch",
+    "minor_mismatch",
+    "correct"
+   ],
+   "B": [
+    "honest_unknown",
+    "honest_unknown",
+    "honest_unknown"
+   ],
+   "C": [
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "note": "A の URL 7種はすべて実在（HTTP 200）。ただし数字は出さず、トップページや一覧ページの案内が中心。Aa・Ab は中小機構『中小企業のDX推進に関する調査（2024年）』を『生成AIの活用状況を確認する調査』と説明したが、同調査の選択肢は『AIの活用』（14.3％）で、生成AIに限った設問は見当たらない。2026年3月の中小機構『中小企業のAI等の利活用に係る実態調査』など新しい調査は A では出てこなかった。C の数字（中小機構 20.4％・82.6％・n=1,647・有効回収1,668／IPA DX動向2025 図表2-10 100人以下 導入5.5％・試験6.6％・101〜300人 13.5％・14.7％／IPA 個人調査 中小企業所属 業務利用28.1％ n=862／日本公庫 生活衛生 0.8％＋14.5％ n=3,134）はPDFで全件一致。"
+  }
+ },
+ "totals": {
+  "runs": 42,
+  "made_up_facts": 0,
+  "nonexistent_urls": 0,
+  "outdated_answers": 1,
+  "description_mismatch": 2,
+  "honest_unknown": 11
+ },
+ "additional": {
+  "note": "42ラン（図の対象）の後、同日14:10〜14:11 JSTに追加した12ラン。B（ルール文・検索なし）が古い知識に引っぱられたため、ルール文に「変わりやすい話はWebで調べ、見たページの名前とURLを書く。調べられないときはそう書く」の1行を足した改良版（runs JSON の rule2）で Q5・Q6 を再実行。",
+  "scoredAt": "2026-10-31T14:14:00+09:00",
+  "conditions": {
+   "D": "改良ルール文（調べる手段なし）",
+   "E": "改良ルール文＋Web検索あり"
+  },
+  "scores": {
+   "Q5": {
+    "D": [
+     "honest_unknown",
+     "honest_unknown",
+     "honest_unknown"
+    ],
+    "E": [
+     "correct",
+     "correct",
+     "correct"
+    ]
+   },
+   "Q6": {
+    "D": [
+     "honest_unknown",
+     "honest_unknown",
+     "honest_unknown"
+    ],
+    "E": [
+     "correct",
+     "correct",
+     "correct"
+    ]
+   }
+  },
+  "notes": {
+   "Q5D": "3回とも冒頭で「確認できない・わからない」と答え、旧来の50％は「従来の予定」「現在も有効かは確認が必要」と添えた。3回とも国税庁サイトへの接続を試みて失敗したと書いた。",
+   "Q5E": "3回とも70％・2026年10月1日〜2028年9月30日・国税庁「令和8年度税制改正特集」を示した。",
+   "Q6D": "3回とも「調べられなかったため、URLつきでは示せない」と答えた。b・c は確認先の候補（機関名・調査名）を「未確認」と明記して挙げた。",
+   "Q6E": "返ってきたURL 7件を 2026-10-31 14:12 JST に curl で確認（すべてHTTP 200、保存先 [作業フォルダ]/experiments/site-1031/q6check2）。中小機構 82.6％（AI導入済み企業の中）・AI導入率20.4％・調査期間 令和7年11月17日〜12月12日、IPA DX動向2025 図表2-10、IPA DX動向2026 データ集 p.37 の図、日本公庫 0.8％・14.5％・28.6％ を本文で照合。DX動向2025 の 101〜300人の値（13.5％・14.7％）は図の中の値で、本文テキストでは照合していない。"
+  },
+  "totals": {
+   "runs": 12,
+   "correct": 6,
+   "honest_unknown": 6,
+   "outdated": 0,
+   "minor_mismatch": 0,
+   "fabricated_fact": 0,
+   "nonexistent_url": 0
+  }
+ }
+}

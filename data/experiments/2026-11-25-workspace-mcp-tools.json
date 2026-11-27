@@ -1,0 +1,448 @@
+{
+ "_publication": {
+  "dataset": "AI検証データ集（AIみちしるべ）",
+  "record": "2026-11-25-workspace-mcp-tools.json",
+  "url": "https://ai.sanvia.co.jp/data/experiments/2026-11-25-workspace-mcp-tools.json",
+  "index": "https://ai.sanvia.co.jp/data#d-2026-11-25-workspace-mcp-tools",
+  "articles": [
+   {
+    "title": "Google WorkspaceのAIエージェント新ルール｜Gmail・DriveはMCP必須へ。2027年2月1日の期限と管理者の設定",
+    "url": "https://ai.sanvia.co.jp/articles/google-workspace-ai-agent-mcp-rules"
+   }
+  ],
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "attribution": "AIみちしるべ（株式会社SANVIA） https://ai.sanvia.co.jp/data",
+  "notes": [
+   "AI の出力は、誤りを含めて手を加えずに載せています。出力が引用している法令・公的資料・ウェブページの文は、それぞれの出典の権利に従います。",
+   "この _publication の欄と下の masked 以外は、元の記録のままです。"
+  ],
+  "masked": "なし"
+ },
+ "date": "2026-11-25",
+ "fetched_at_jst": "2026-11-25 09:05ごろ",
+ "method": "認証なしで各サーバーの /mcp/v1 に JSON-RPC の tools/list を POST（curl）。initialize も 200。tools/call（gmail search_threads）は認証なしで HTTP 401",
+ "servers": {
+  "calendarmcp.googleapis.com/mcp/v1": [
+   {
+    "name": "list_events",
+    "title": "Lists calendar events in a given calendar.",
+    "readOnlyHint": true,
+    "destructiveHint": false
+   },
+   {
+    "name": "get_event",
+    "title": "Returns a single event on the specified calendar.",
+    "readOnlyHint": true,
+    "destructiveHint": false
+   },
+   {
+    "name": "list_calendars",
+    "title": "Returns the calendars this user owns or has subscribed to (their calendar list).",
+    "readOnlyHint": true,
+    "destructiveHint": false
+   },
+   {
+    "name": "suggest_time",
+    "title": "Suggests time periods across one or more calendars.",
+    "readOnlyHint": true,
+    "destructiveHint": false
+   },
+   {
+    "name": "create_event",
+    "title": "Creates a calendar event.",
+    "readOnlyHint": false,
+    "destructiveHint": false
+   },
+   {
+    "name": "update_event",
+    "title": "Updates a calendar event.",
+    "readOnlyHint": false,
+    "destructiveHint": false
+   },
+   {
+    "name": "delete_event",
+    "title": "Deletes a calendar event.",
+    "readOnlyHint": false,
+    "destructiveHint": true
+   },
+   {
+    "name": "respond_to_event",
+    "title": "Responds to an event.",
+    "readOnlyHint": false,
+    "destructiveHint": false
+   },
+   {
+    "name": "search_events",
+    "title": "Searches for events on the user's primary calendar.",
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  ],
+  "chatmcp.googleapis.com/mcp/v1": [
+   {
+    "name": "list_messages",
+    "title": null,
+    "readOnlyHint": true,
+    "destructiveHint": false
+   },
+   {
+    "name": "search_messages",
+    "title": null,
+    "readOnlyHint": true,
+    "destructiveHint": false
+   },
+   {
+    "name": "search_conversations",
+    "title": null,
+    "readOnlyHint": true,
+    "destructiveHint": false
+   },
+   {
+    "name": "send_message",
+    "title": "Sends a Google Chat message to a conversation",
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  ],
+  "docsmcp.googleapis.com/mcp/v1": [
+   {
+    "name": "read_doc",
+    "title": "Reads a document.",
+    "readOnlyHint": true,
+    "destructiveHint": false
+   },
+   {
+    "name": "update_doc",
+    "title": "Update document content",
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  ],
+  "drivemcp.googleapis.com/mcp/v1": [
+   {
+    "name": "copy_file",
+    "title": "Copy file",
+    "readOnlyHint": false,
+    "destructiveHint": false
+   },
+   {
+    "name": "create_file",
+    "title": "Create file",
+    "readOnlyHint": false,
+    "destructiveHint": false
+   },
+   {
+    "name": "download_file_content",
+    "title": "Download file content",
+    "readOnlyHint": true,
+    "destructiveHint": false
+   },
+   {
+    "name": "get_file_metadata",
+    "title": "Get file metadata",
+    "readOnlyHint": true,
+    "destructiveHint": false
+   },
+   {
+    "name": "get_file_permissions",
+    "title": "Get file permissions",
+    "readOnlyHint": true,
+    "destructiveHint": false
+   },
+   {
+    "name": "list_recent_files",
+    "title": "List recent files",
+    "readOnlyHint": true,
+    "destructiveHint": false
+   },
+   {
+    "name": "read_file_content",
+    "title": "Read file content",
+    "readOnlyHint": true,
+    "destructiveHint": false
+   },
+   {
+    "name": "search_files",
+    "title": "Search files",
+    "readOnlyHint": true,
+    "destructiveHint": false
+   },
+   {
+    "name": "upload_file_revision",
+    "title": "Upload file revision",
+    "readOnlyHint": false,
+    "destructiveHint": true
+   }
+  ],
+  "gmailmcp.googleapis.com/mcp/v1": [
+   {
+    "name": "create_draft",
+    "title": "Create draft email",
+    "readOnlyHint": false,
+    "destructiveHint": false
+   },
+   {
+    "name": "list_drafts",
+    "title": "List draft emails",
+    "readOnlyHint": true,
+    "destructiveHint": false
+   },
+   {
+    "name": "get_draft",
+    "title": "Get draft email",
+    "readOnlyHint": true,
+    "destructiveHint": false
+   },
+   {
+    "name": "get_thread",
+    "title": "Get email thread",
+    "readOnlyHint": true,
+    "destructiveHint": false
+   },
+   {
+    "name": "get_message",
+    "title": "Get email message",
+    "readOnlyHint": true,
+    "destructiveHint": false
+   },
+   {
+    "name": "search_threads",
+    "title": "Search email threads",
+    "readOnlyHint": true,
+    "destructiveHint": false
+   },
+   {
+    "name": "label_thread",
+    "title": "Add labels to thread",
+    "readOnlyHint": false,
+    "destructiveHint": false
+   },
+   {
+    "name": "unlabel_thread",
+    "title": "Remove labels from thread",
+    "readOnlyHint": false,
+    "destructiveHint": true
+   },
+   {
+    "name": "apply_sensitive_thread_label",
+    "title": "Apply sensitive label (Trash or Spam) to thread",
+    "readOnlyHint": false,
+    "destructiveHint": true
+   },
+   {
+    "name": "trash_thread",
+    "title": "Move thread to Trash",
+    "readOnlyHint": false,
+    "destructiveHint": true
+   },
+   {
+    "name": "untrash_thread",
+    "title": "Remove thread from Trash",
+    "readOnlyHint": false,
+    "destructiveHint": false
+   },
+   {
+    "name": "mark_thread_spam",
+    "title": "Mark thread as Spam",
+    "readOnlyHint": false,
+    "destructiveHint": true
+   },
+   {
+    "name": "unmark_thread_spam",
+    "title": "Unmark thread as Spam",
+    "readOnlyHint": false,
+    "destructiveHint": false
+   },
+   {
+    "name": "list_labels",
+    "title": "List labels",
+    "readOnlyHint": true,
+    "destructiveHint": false
+   },
+   {
+    "name": "label_message",
+    "title": "Add labels to message",
+    "readOnlyHint": false,
+    "destructiveHint": false
+   },
+   {
+    "name": "update_message_labels",
+    "title": "Modify message labels",
+    "readOnlyHint": false,
+    "destructiveHint": false
+   },
+   {
+    "name": "unlabel_message",
+    "title": "Remove labels from message",
+    "readOnlyHint": false,
+    "destructiveHint": true
+   },
+   {
+    "name": "apply_sensitive_message_label",
+    "title": "Apply sensitive label (Trash or Spam) to message",
+    "readOnlyHint": false,
+    "destructiveHint": true
+   },
+   {
+    "name": "trash_message",
+    "title": "Move message to Trash",
+    "readOnlyHint": false,
+    "destructiveHint": true
+   },
+   {
+    "name": "untrash_message",
+    "title": "Remove message from Trash",
+    "readOnlyHint": false,
+    "destructiveHint": false
+   },
+   {
+    "name": "mark_message_spam",
+    "title": "Mark message as Spam",
+    "readOnlyHint": false,
+    "destructiveHint": true
+   },
+   {
+    "name": "unmark_message_spam",
+    "title": "Unmark message as Spam",
+    "readOnlyHint": false,
+    "destructiveHint": false
+   },
+   {
+    "name": "create_label",
+    "title": "Create label",
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  ],
+  "sheetsmcp.googleapis.com/mcp/v1": [
+   {
+    "name": "get_values",
+    "title": "Returns a range of values from a spreadsheet.",
+    "readOnlyHint": true,
+    "destructiveHint": false
+   },
+   {
+    "name": "get_spreadsheet",
+    "title": "Retrieves spreadsheet metadata and structure.",
+    "readOnlyHint": true,
+    "destructiveHint": false
+   },
+   {
+    "name": "update_spreadsheet",
+    "title": "Update spreadsheet content",
+    "readOnlyHint": false,
+    "destructiveHint": false
+   },
+   {
+    "name": "update_values",
+    "title": "Update values in a range.",
+    "readOnlyHint": false,
+    "destructiveHint": false
+   },
+   {
+    "name": "update_formulas",
+    "title": "Update formulas in a range.",
+    "readOnlyHint": false,
+    "destructiveHint": false
+   },
+   {
+    "name": "insert_dimension",
+    "title": "Insert rows or columns.",
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  ],
+  "slidesmcp.googleapis.com/mcp/v1": [
+   {
+    "name": "read_presentation",
+    "title": "Google Slides: Read Presentation",
+    "readOnlyHint": true,
+    "destructiveHint": false
+   },
+   {
+    "name": "read_slide_page",
+    "title": "Google Slides: Read Slide Page",
+    "readOnlyHint": true,
+    "destructiveHint": false
+   },
+   {
+    "name": "read_slide_page_thumbnail",
+    "title": "Google Slides: Read Slide Page Thumbnail",
+    "readOnlyHint": true,
+    "destructiveHint": false
+   },
+   {
+    "name": "update_presentation",
+    "title": "Google Slides: Update Presentation",
+    "readOnlyHint": false,
+    "destructiveHint": true
+   }
+  ],
+  "tasksmcp.googleapis.com/mcp/v1": [
+   {
+    "name": "list_task_lists",
+    "title": "Lists the user's task lists.",
+    "readOnlyHint": true,
+    "destructiveHint": false
+   },
+   {
+    "name": "list_tasks",
+    "title": "Lists tasks in a task list.",
+    "readOnlyHint": true,
+    "destructiveHint": false
+   },
+   {
+    "name": "get_task",
+    "title": "Gets a task.",
+    "readOnlyHint": true,
+    "destructiveHint": false
+   },
+   {
+    "name": "create_task",
+    "title": "Creates a new task.",
+    "readOnlyHint": false,
+    "destructiveHint": false
+   },
+   {
+    "name": "update_task",
+    "title": "Updates an existing task.",
+    "readOnlyHint": false,
+    "destructiveHint": false
+   },
+   {
+    "name": "delete_task",
+    "title": "Deletes an existing task.",
+    "readOnlyHint": false,
+    "destructiveHint": true
+   },
+   {
+    "name": "undelete_task",
+    "title": "Restores a deleted task.",
+    "readOnlyHint": false,
+    "destructiveHint": false
+   },
+   {
+    "name": "complete_task",
+    "title": "Marks a task as complete.",
+    "readOnlyHint": false,
+    "destructiveHint": false
+   },
+   {
+    "name": "uncomplete_task",
+    "title": "Marks a task as uncomplete.",
+    "readOnlyHint": false,
+    "destructiveHint": false
+   }
+  ],
+  "workspacemcp.googleapis.com/mcp/v1": [
+   {
+    "name": "search_corpus",
+    "title": "Search Workspace Corpora",
+    "readOnlyHint": true,
+    "destructiveHint": false
+   }
+  ]
+ },
+ "total_tools": 67
+}

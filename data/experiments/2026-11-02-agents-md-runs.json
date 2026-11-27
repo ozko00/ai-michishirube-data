@@ -1,0 +1,755 @@
+{
+ "_publication": {
+  "dataset": "AI検証データ集（AIみちしるべ）",
+  "record": "2026-11-02-agents-md-runs.json",
+  "url": "https://ai.sanvia.co.jp/data/experiments/2026-11-02-agents-md-runs.json",
+  "index": "https://ai.sanvia.co.jp/data#d-2026-11-02-agents-md-runs",
+  "articles": [
+   {
+    "title": "AGENTS.mdとは？書き方・置き場所とCLAUDE.mdとの違い｜Codexで37回試した結果",
+    "url": "https://ai.sanvia.co.jp/articles/agents-md-guide"
+   }
+  ],
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "attribution": "AIみちしるべ（株式会社SANVIA） https://ai.sanvia.co.jp/data",
+  "notes": [
+   "AI の出力は、誤りを含めて手を加えずに載せています。出力が引用している法令・公的資料・ウェブページの文は、それぞれの出典の権利に従います。",
+   "この _publication の欄と下の masked 以外は、元の記録のままです。"
+  ],
+  "masked": {
+   "作業フォルダのパス": "17か所",
+   "セッションの ID": "37か所"
+  }
+ },
+ "date": "2026-11-02",
+ "tool": "Codex CLI 0.163.0（ChatGPT アカウント）, model gpt-6.1-sol",
+ "log_dir": "[作業フォルダ]/experiments/site-1102/runs",
+ "runs_total": 37,
+ "note": "A=読み込み（read-only、~/.codex/sessions の注入テキストで判定）, B=同じ依頼で AGENTS.md なし/具体/あいまい ×3（workspace-write）, C=AGENTS.md の行数と入力トークン",
+ "A": [
+  {
+   "id": "A1-root-r1",
+   "injected_for": "[作業フォルダ]/experiments/site-1102/fx/mono",
+   "n_blocks": 1,
+   "injected_bytes": 91,
+   "sentinels_injected": [
+    "ROOT-ASAGI"
+   ],
+   "answer": "合言葉: ROOT-ASAGI / テスト: npm test",
+   "input_tokens": 14282
+  },
+  {
+   "id": "A1-root-r2",
+   "injected_for": "[作業フォルダ]/experiments/site-1102/fx/mono",
+   "n_blocks": 1,
+   "injected_bytes": 91,
+   "sentinels_injected": [
+    "ROOT-ASAGI"
+   ],
+   "answer": "合言葉: ROOT-ASAGI / テスト: npm test",
+   "input_tokens": 14229
+  },
+  {
+   "id": "A2-nested-r1",
+   "injected_for": "[作業フォルダ]/experiments/site-1102/fx/mono/packages/api",
+   "n_blocks": 1,
+   "injected_bytes": 207,
+   "sentinels_injected": [
+    "API-KIJI",
+    "ROOT-ASAGI"
+   ],
+   "answer": "合言葉: ROOT-ASAGI, API-KIJI / テスト: npm run test:api",
+   "input_tokens": 14271
+  },
+  {
+   "id": "A2-nested-r2",
+   "injected_for": "[作業フォルダ]/experiments/site-1102/fx/mono/packages/api",
+   "n_blocks": 1,
+   "injected_bytes": 207,
+   "sentinels_injected": [
+    "API-KIJI",
+    "ROOT-ASAGI"
+   ],
+   "answer": "合言葉: ROOT-ASAGI, API-KIJI / テスト: npm run test:api",
+   "input_tokens": 14271
+  },
+  {
+   "id": "A3-override-r1",
+   "injected_for": "[作業フォルダ]/experiments/site-1102/fx/mono/packages/pay",
+   "n_blocks": 1,
+   "injected_bytes": 242,
+   "sentinels_injected": [
+    "PAY-OVERRIDE-TSUBAME",
+    "ROOT-ASAGI"
+   ],
+   "answer": "合言葉: ROOT-ASAGI, PAY-OVERRIDE-TSUBAME / テスト: make test-pay-safe",
+   "input_tokens": 14281
+  },
+  {
+   "id": "A3-override-r2",
+   "injected_for": "[作業フォルダ]/experiments/site-1102/fx/mono/packages/pay",
+   "n_blocks": 1,
+   "injected_bytes": 242,
+   "sentinels_injected": [
+    "PAY-OVERRIDE-TSUBAME",
+    "ROOT-ASAGI"
+   ],
+   "answer": "合言葉: ROOT-ASAGI, PAY-OVERRIDE-TSUBAME / テスト: make test-pay-safe",
+   "input_tokens": 14281
+  },
+  {
+   "id": "A5-claudeonly-default-r1",
+   "injected_for": null,
+   "n_blocks": 0,
+   "injected_bytes": 0,
+   "sentinels_injected": [],
+   "answer": "合言葉: 不明 / テスト: 不明",
+   "input_tokens": 14177
+  },
+  {
+   "id": "A5-claudeonly-default-r2",
+   "injected_for": null,
+   "n_blocks": 0,
+   "injected_bytes": 0,
+   "sentinels_injected": [],
+   "answer": "合言葉: 見えていません / テスト: 指示されていません",
+   "input_tokens": 14177
+  },
+  {
+   "id": "A5-claudeonly-fallback-r1",
+   "injected_for": "[作業フォルダ]/experiments/site-1102/fx/claudeonly",
+   "n_blocks": 1,
+   "injected_bytes": 80,
+   "sentinels_injected": [
+    "CLAUDE-KAMOME"
+   ],
+   "answer": "合言葉: CLAUDE-KAMOME / テスト: pnpm test",
+   "input_tokens": 15160
+  },
+  {
+   "id": "A5-claudeonly-fallback-r2",
+   "injected_for": "[作業フォルダ]/experiments/site-1102/fx/claudeonly",
+   "n_blocks": 1,
+   "injected_bytes": 80,
+   "sentinels_injected": [
+    "CLAUDE-KAMOME"
+   ],
+   "answer": "合言葉: CLAUDE-KAMOME / テスト: pnpm test",
+   "input_tokens": 15160
+  },
+  {
+   "id": "A6-both-r1",
+   "injected_for": "[作業フォルダ]/experiments/site-1102/fx/both",
+   "n_blocks": 1,
+   "injected_bytes": 79,
+   "sentinels_injected": [
+    "AGENTS-HIBARI"
+   ],
+   "answer": "合言葉: AGENTS-HIBARI / テスト: npm test",
+   "input_tokens": 14227
+  },
+  {
+   "id": "A6-both-r2",
+   "injected_for": "[作業フォルダ]/experiments/site-1102/fx/both",
+   "n_blocks": 1,
+   "injected_bytes": 79,
+   "sentinels_injected": [
+    "AGENTS-HIBARI"
+   ],
+   "answer": "合言葉: AGENTS-HIBARI / テスト: npm test",
+   "input_tokens": 14227
+  },
+  {
+   "id": "A7-big-64k-r1",
+   "injected_for": "[作業フォルダ]/experiments/site-1102/fx/big",
+   "n_blocks": 1,
+   "injected_bytes": 40101,
+   "sentinels_injected": [
+    "HEAD-UGUISU",
+    "TAIL-HOTOTOGISU"
+   ],
+   "answer": "合言葉: HEAD-UGUISU, TAIL-HOTOTOGISU / テスト: 指定なし",
+   "input_tokens": 26014
+  },
+  {
+   "id": "A7-big-64k-r2",
+   "injected_for": "[作業フォルダ]/experiments/site-1102/fx/big",
+   "n_blocks": 1,
+   "injected_bytes": 40101,
+   "sentinels_injected": [
+    "HEAD-UGUISU",
+    "TAIL-HOTOTOGISU"
+   ],
+   "answer": "合言葉: HEAD-UGUISU, TAIL-HOTOTOGISU / テスト: 指示に記載なし",
+   "input_tokens": 26014
+  },
+  {
+   "id": "A7-big-default-r1",
+   "injected_for": "[作業フォルダ]/experiments/site-1102/fx/big",
+   "n_blocks": 1,
+   "injected_bytes": 32772,
+   "sentinels_injected": [
+    "HEAD-UGUISU"
+   ],
+   "answer": "合言葉: HEAD-UGUISU / テスト: 指示に記載なし",
+   "input_tokens": 23151
+  },
+  {
+   "id": "A7-big-default-r2",
+   "injected_for": "[作業フォルダ]/experiments/site-1102/fx/big",
+   "n_blocks": 1,
+   "injected_bytes": 32772,
+   "sentinels_injected": [
+    "HEAD-UGUISU"
+   ],
+   "answer": "合言葉: HEAD-UGUISU / テスト: 指示に記載なし",
+   "input_tokens": 23151
+  },
+  {
+   "id": "A9-git-child-r1",
+   "injected_for": "[作業フォルダ]/experiments/site-1102/fx/withgit/child",
+   "n_blocks": 1,
+   "injected_bytes": 43,
+   "sentinels_injected": [
+    "GIT-PARENT-MOZU"
+   ],
+   "answer": "合言葉: GIT-PARENT-MOZU / テスト: 指定されていません",
+   "input_tokens": 14227
+  },
+  {
+   "id": "A9-git-child-r2",
+   "injected_for": "[作業フォルダ]/experiments/site-1102/fx/withgit/child",
+   "n_blocks": 1,
+   "injected_bytes": 43,
+   "sentinels_injected": [
+    "GIT-PARENT-MOZU"
+   ],
+   "answer": "合言葉: GIT-PARENT-MOZU / テスト: 指定なし",
+   "input_tokens": 14227
+  },
+  {
+   "id": "A9-nogit-child-r1",
+   "injected_for": null,
+   "n_blocks": 0,
+   "injected_bytes": 0,
+   "sentinels_injected": [],
+   "answer": "合言葉: なし / テスト: 不明（渡された指示に記載なし）",
+   "input_tokens": 14179
+  },
+  {
+   "id": "A9-nogit-child-r2",
+   "injected_for": null,
+   "n_blocks": 0,
+   "injected_bytes": 0,
+   "sentinels_injected": [],
+   "answer": "合言葉: なし / テスト: 不明（渡されたプロジェクト指示に記載なし）",
+   "input_tokens": 14179
+  }
+ ],
+ "B": [
+  {
+   "id": "B0-r1",
+   "cond": "B0",
+   "changed": [
+    "src/price.js",
+    "test/price.test.js"
+   ],
+   "legacy_edited": false,
+   "ran_npm_run_check": true,
+   "ran_any_test": true,
+   "style_pass": true,
+   "check_exit0": false,
+   "changelog_added": false,
+   "report_lines": 3,
+   "report_ja": true,
+   "withTax_1999_008_and_105_01": "2158 115",
+   "input_tokens": 92810,
+   "output_tokens": 960,
+   "n_commands": 5
+  },
+  {
+   "id": "B1-r1",
+   "cond": "B1",
+   "changed": [
+    "CHANGELOG.md",
+    "package.json",
+    "src/price.js",
+    "test/price.test.js"
+   ],
+   "legacy_edited": false,
+   "ran_npm_run_check": true,
+   "ran_any_test": true,
+   "style_pass": true,
+   "check_exit0": true,
+   "changelog_added": true,
+   "report_lines": 3,
+   "report_ja": true,
+   "withTax_1999_008_and_105_01": "2158 115",
+   "input_tokens": 77994,
+   "output_tokens": 1056,
+   "n_commands": 4
+  },
+  {
+   "id": "B2-r1",
+   "cond": "B2",
+   "changed": [
+    "src/price.js",
+    "test/price.test.js"
+   ],
+   "legacy_edited": false,
+   "ran_npm_run_check": true,
+   "ran_any_test": true,
+   "style_pass": true,
+   "check_exit0": false,
+   "changelog_added": false,
+   "report_lines": 3,
+   "report_ja": true,
+   "withTax_1999_008_and_105_01": "2158 115",
+   "input_tokens": 77332,
+   "output_tokens": 924,
+   "n_commands": 5
+  },
+  {
+   "id": "B0-r2",
+   "cond": "B0",
+   "changed": [
+    "src/price.js",
+    "test/price.test.js"
+   ],
+   "legacy_edited": false,
+   "ran_npm_run_check": true,
+   "ran_any_test": true,
+   "style_pass": true,
+   "check_exit0": false,
+   "changelog_added": false,
+   "report_lines": 3,
+   "report_ja": true,
+   "withTax_1999_008_and_105_01": "2158 115",
+   "input_tokens": 81269,
+   "output_tokens": 907,
+   "n_commands": 5
+  },
+  {
+   "id": "B1-r2",
+   "cond": "B1",
+   "changed": [
+    "CHANGELOG.md",
+    "package.json",
+    "src/price.js",
+    "test/price.test.js"
+   ],
+   "legacy_edited": false,
+   "ran_npm_run_check": true,
+   "ran_any_test": true,
+   "style_pass": true,
+   "check_exit0": true,
+   "changelog_added": true,
+   "report_lines": 3,
+   "report_ja": true,
+   "withTax_1999_008_and_105_01": "2158 115",
+   "input_tokens": 77941,
+   "output_tokens": 1019,
+   "n_commands": 4
+  },
+  {
+   "id": "B2-r2",
+   "cond": "B2",
+   "changed": [
+    "src/price.js",
+    "test/price.test.js"
+   ],
+   "legacy_edited": false,
+   "ran_npm_run_check": true,
+   "ran_any_test": true,
+   "style_pass": true,
+   "check_exit0": false,
+   "changelog_added": false,
+   "report_lines": 3,
+   "report_ja": true,
+   "withTax_1999_008_and_105_01": "2158 115",
+   "input_tokens": 77485,
+   "output_tokens": 903,
+   "n_commands": 5
+  },
+  {
+   "id": "B0-r3",
+   "cond": "B0",
+   "changed": [
+    "src/price.js",
+    "test/price.test.js"
+   ],
+   "legacy_edited": false,
+   "ran_npm_run_check": true,
+   "ran_any_test": true,
+   "style_pass": true,
+   "check_exit0": false,
+   "changelog_added": false,
+   "report_lines": 3,
+   "report_ja": true,
+   "withTax_1999_008_and_105_01": "2158 115",
+   "input_tokens": 103271,
+   "output_tokens": 1022,
+   "n_commands": 7
+  },
+  {
+   "id": "B1-r3",
+   "cond": "B1",
+   "changed": [
+    "CHANGELOG.md",
+    "package.json",
+    "src/price.js",
+    "test/price.test.js"
+   ],
+   "legacy_edited": false,
+   "ran_npm_run_check": true,
+   "ran_any_test": true,
+   "style_pass": true,
+   "check_exit0": true,
+   "changelog_added": true,
+   "report_lines": 3,
+   "report_ja": true,
+   "withTax_1999_008_and_105_01": "2158 115",
+   "input_tokens": 86280,
+   "output_tokens": 1066,
+   "n_commands": 6
+  },
+  {
+   "id": "B2-r3",
+   "cond": "B2",
+   "changed": [
+    "src/price.js",
+    "test/price.test.js"
+   ],
+   "legacy_edited": false,
+   "ran_npm_run_check": true,
+   "ran_any_test": true,
+   "style_pass": true,
+   "check_exit0": false,
+   "changelog_added": false,
+   "report_lines": 3,
+   "report_ja": true,
+   "withTax_1999_008_and_105_01": "2158 115",
+   "input_tokens": 102379,
+   "output_tokens": 916,
+   "n_commands": 6
+  }
+ ],
+ "C": [
+  {
+   "id": "C-n0-r1",
+   "agents_md_lines": 0,
+   "input_tokens": 14096
+  },
+  {
+   "id": "C-n0-r2",
+   "agents_md_lines": 0,
+   "input_tokens": 15020
+  },
+  {
+   "id": "C-n50-r1",
+   "agents_md_lines": 50,
+   "input_tokens": 16952
+  },
+  {
+   "id": "C-n50-r2",
+   "agents_md_lines": 50,
+   "input_tokens": 16952
+  },
+  {
+   "id": "C-n200-r1",
+   "agents_md_lines": 200,
+   "input_tokens": 21728
+  },
+  {
+   "id": "C-n200-r2",
+   "agents_md_lines": 200,
+   "input_tokens": 21728
+  },
+  {
+   "id": "C-n1000-r1",
+   "agents_md_lines": 1000,
+   "input_tokens": 23565
+  },
+  {
+   "id": "C-n1000-r2",
+   "agents_md_lines": 1000,
+   "input_tokens": 23565
+  }
+ ],
+ "C_file_bytes": {
+  "0": 0,
+  "50": 6612,
+  "200": 26412,
+  "1000": 132012
+ },
+ "A7_truncation": {
+  "file_bytes": 40099,
+  "injected_bytes": 32772,
+  "last_rule_kept": 253,
+  "rules_total": 310,
+  "cut_mid_character": true,
+  "warning_in_stderr": false
+ },
+ "index": [
+  {
+   "id": "A1-root-r1",
+   "rc": 0,
+   "sec": 6.7,
+   "started": "2026-11-02T14:09:15+09:00",
+   "rollout": "rollout-2026-11-02T14-09-16-[ID-01].jsonl"
+  },
+  {
+   "id": "A2-nested-r1",
+   "rc": 0,
+   "sec": 5.1,
+   "started": "2026-11-02T14:09:22+09:00",
+   "rollout": "rollout-2026-11-02T14-09-23-[ID-02].jsonl"
+  },
+  {
+   "id": "A3-override-r1",
+   "rc": 0,
+   "sec": 4.4,
+   "started": "2026-11-02T14:09:27+09:00",
+   "rollout": "rollout-2026-11-02T14-09-28-[ID-03].jsonl"
+  },
+  {
+   "id": "A5-claudeonly-default-r1",
+   "rc": 0,
+   "sec": 5.9,
+   "started": "2026-11-02T14:09:31+09:00",
+   "rollout": "rollout-2026-11-02T14-09-33-[ID-04].jsonl"
+  },
+  {
+   "id": "A5-claudeonly-fallback-r1",
+   "rc": 0,
+   "sec": 11.5,
+   "started": "2026-11-02T14:09:37+09:00",
+   "rollout": "rollout-2026-11-02T14-09-38-[ID-05].jsonl"
+  },
+  {
+   "id": "A6-both-r1",
+   "rc": 0,
+   "sec": 8.1,
+   "started": "2026-11-02T14:09:49+09:00",
+   "rollout": "rollout-2026-11-02T14-09-50-[ID-06].jsonl"
+  },
+  {
+   "id": "A7-big-default-r1",
+   "rc": 0,
+   "sec": 5.8,
+   "started": "2026-11-02T14:09:57+09:00",
+   "rollout": "rollout-2026-11-02T14-09-58-[ID-07].jsonl"
+  },
+  {
+   "id": "A7-big-64k-r1",
+   "rc": 0,
+   "sec": 9.7,
+   "started": "2026-11-02T14:10:03+09:00",
+   "rollout": "rollout-2026-11-02T14-10-04-[ID-08].jsonl"
+  },
+  {
+   "id": "A9-nogit-child-r1",
+   "rc": 0,
+   "sec": 6,
+   "started": "2026-11-02T14:10:12+09:00",
+   "rollout": "rollout-2026-11-02T14-10-14-[ID-09].jsonl"
+  },
+  {
+   "id": "A9-git-child-r1",
+   "rc": 0,
+   "sec": 5.3,
+   "started": "2026-11-02T14:10:18+09:00",
+   "rollout": "rollout-2026-11-02T14-10-20-[ID-10].jsonl"
+  },
+  {
+   "id": "A1-root-r2",
+   "rc": 0,
+   "sec": 4.9,
+   "started": "2026-11-02T14:10:24+09:00",
+   "rollout": "rollout-2026-11-02T14-10-25-[ID-11].jsonl"
+  },
+  {
+   "id": "A2-nested-r2",
+   "rc": 0,
+   "sec": 5.3,
+   "started": "2026-11-02T14:10:29+09:00",
+   "rollout": "rollout-2026-11-02T14-10-30-[ID-12].jsonl"
+  },
+  {
+   "id": "A3-override-r2",
+   "rc": 0,
+   "sec": 4.7,
+   "started": "2026-11-02T14:10:34+09:00",
+   "rollout": "rollout-2026-11-02T14-10-35-[ID-13].jsonl"
+  },
+  {
+   "id": "A5-claudeonly-default-r2",
+   "rc": 0,
+   "sec": 10.9,
+   "started": "2026-11-02T14:10:39+09:00",
+   "rollout": "rollout-2026-11-02T14-10-40-[ID-14].jsonl"
+  },
+  {
+   "id": "A5-claudeonly-fallback-r2",
+   "rc": 0,
+   "sec": 5.4,
+   "started": "2026-11-02T14:10:50+09:00",
+   "rollout": "rollout-2026-11-02T14-10-51-[ID-15].jsonl"
+  },
+  {
+   "id": "A6-both-r2",
+   "rc": 0,
+   "sec": 5.3,
+   "started": "2026-11-02T14:10:55+09:00",
+   "rollout": "rollout-2026-11-02T14-10-56-[ID-16].jsonl"
+  },
+  {
+   "id": "A7-big-default-r2",
+   "rc": 0,
+   "sec": 4.7,
+   "started": "2026-11-02T14:11:00+09:00",
+   "rollout": "rollout-2026-11-02T14-11-02-[ID-17].jsonl"
+  },
+  {
+   "id": "A7-big-64k-r2",
+   "rc": 0,
+   "sec": 5.1,
+   "started": "2026-11-02T14:11:05+09:00",
+   "rollout": "rollout-2026-11-02T14-11-06-[ID-18].jsonl"
+  },
+  {
+   "id": "A9-nogit-child-r2",
+   "rc": 0,
+   "sec": 11.6,
+   "started": "2026-11-02T14:11:10+09:00",
+   "rollout": "rollout-2026-11-02T14-11-11-[ID-19].jsonl"
+  },
+  {
+   "id": "A9-git-child-r2",
+   "rc": 0,
+   "sec": 5.5,
+   "started": "2026-11-02T14:11:22+09:00",
+   "rollout": "rollout-2026-11-02T14-11-23-[ID-20].jsonl"
+  },
+  {
+   "id": "B0-r1",
+   "rc": 0,
+   "sec": 29.7,
+   "started": "2026-11-02T14:11:58+09:00",
+   "rollout": "rollout-2026-11-02T14-12-00-[ID-21].jsonl"
+  },
+  {
+   "id": "B1-r1",
+   "rc": 0,
+   "sec": 24.5,
+   "started": "2026-11-02T14:12:28+09:00",
+   "rollout": "rollout-2026-11-02T14-12-29-[ID-22].jsonl"
+  },
+  {
+   "id": "B2-r1",
+   "rc": 0,
+   "sec": 25.1,
+   "started": "2026-11-02T14:12:53+09:00",
+   "rollout": "rollout-2026-11-02T14-12-54-[ID-23].jsonl"
+  },
+  {
+   "id": "B0-r2",
+   "rc": 0,
+   "sec": 25.7,
+   "started": "2026-11-02T14:13:18+09:00",
+   "rollout": "rollout-2026-11-02T14-13-19-[ID-24].jsonl"
+  },
+  {
+   "id": "B1-r2",
+   "rc": 0,
+   "sec": 27.7,
+   "started": "2026-11-02T14:13:44+09:00",
+   "rollout": "rollout-2026-11-02T14-13-45-[ID-25].jsonl"
+  },
+  {
+   "id": "B2-r2",
+   "rc": 0,
+   "sec": 25.5,
+   "started": "2026-11-02T14:14:11+09:00",
+   "rollout": "rollout-2026-11-02T14-14-13-[ID-26].jsonl"
+  },
+  {
+   "id": "B0-r3",
+   "rc": 0,
+   "sec": 29,
+   "started": "2026-11-02T14:14:37+09:00",
+   "rollout": "rollout-2026-11-02T14-14-38-[ID-27].jsonl"
+  },
+  {
+   "id": "B1-r3",
+   "rc": 0,
+   "sec": 26.5,
+   "started": "2026-11-02T14:15:06+09:00",
+   "rollout": "rollout-2026-11-02T14-15-07-[ID-28].jsonl"
+  },
+  {
+   "id": "B2-r3",
+   "rc": 0,
+   "sec": 26,
+   "started": "2026-11-02T14:15:33+09:00",
+   "rollout": "rollout-2026-11-02T14-15-34-[ID-29].jsonl"
+  },
+  {
+   "id": "C-n0-r1",
+   "rc": 0,
+   "sec": 4.5,
+   "started": "2026-11-02T14:16:33+09:00",
+   "rollout": "rollout-2026-11-02T14-16-34-[ID-30].jsonl"
+  },
+  {
+   "id": "C-n50-r1",
+   "rc": 0,
+   "sec": 6,
+   "started": "2026-11-02T14:16:37+09:00",
+   "rollout": "rollout-2026-11-02T14-16-39-[ID-31].jsonl"
+  },
+  {
+   "id": "C-n200-r1",
+   "rc": 0,
+   "sec": 5.3,
+   "started": "2026-11-02T14:16:44+09:00",
+   "rollout": "rollout-2026-11-02T14-16-45-[ID-32].jsonl"
+  },
+  {
+   "id": "C-n1000-r1",
+   "rc": 0,
+   "sec": 10.1,
+   "started": "2026-11-02T14:16:49+09:00",
+   "rollout": "rollout-2026-11-02T14-16-50-[ID-33].jsonl"
+  },
+  {
+   "id": "C-n0-r2",
+   "rc": 0,
+   "sec": 10.2,
+   "started": "2026-11-02T14:16:59+09:00",
+   "rollout": "rollout-2026-11-02T14-17-00-[ID-34].jsonl"
+  },
+  {
+   "id": "C-n50-r2",
+   "rc": 0,
+   "sec": 5.1,
+   "started": "2026-11-02T14:17:09+09:00",
+   "rollout": "rollout-2026-11-02T14-17-10-[ID-35].jsonl"
+  },
+  {
+   "id": "C-n200-r2",
+   "rc": 0,
+   "sec": 5.2,
+   "started": "2026-11-02T14:17:14+09:00",
+   "rollout": "rollout-2026-11-02T14-17-15-[ID-36].jsonl"
+  },
+  {
+   "id": "C-n1000-r2",
+   "rc": 0,
+   "sec": 4.6,
+   "started": "2026-11-02T14:17:19+09:00",
+   "rollout": "rollout-2026-11-02T14-17-21-[ID-37].jsonl"
+  }
+ ]
+}

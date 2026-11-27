@@ -1,0 +1,1340 @@
+{
+ "_publication": {
+  "dataset": "AI検証データ集（AIみちしるべ）",
+  "record": "2026-10-26-mcp-codex-runs.json",
+  "url": "https://ai.sanvia.co.jp/data/experiments/2026-10-26-mcp-codex-runs.json",
+  "index": "https://ai.sanvia.co.jp/data#d-2026-10-26-mcp-codex-runs",
+  "articles": [
+   {
+    "title": "MCPサーバーの作り方｜TypeScriptで自作しCodexにつないだ27回の検証",
+    "url": "https://ai.sanvia.co.jp/articles/mcp-server-build"
+   }
+  ],
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "attribution": "AIみちしるべ（株式会社SANVIA） https://ai.sanvia.co.jp/data",
+  "notes": [
+   "AI の出力は、誤りを含めて手を加えずに載せています。出力が引用している法令・公的資料・ウェブページの文は、それぞれの出典の権利に従います。",
+   "この _publication の欄と下の masked 以外は、元の記録のままです。"
+  ],
+  "masked": {
+   "セッションの ID": "26か所",
+   "作業フォルダのパス": "3か所"
+  }
+ },
+ "runs": {
+  "A1": {
+   "cond": "A",
+   "note": "最初の版（タイトルとカテゴリだけを検索、件数を返さない）",
+   "startedAt": "2026-10-26T05:13:10.734Z",
+   "wallSec": 12.11,
+   "exit": 0,
+   "signal": null,
+   "timedOut": false,
+   "model": {
+    "model": "gpt-6.1-sol",
+    "effort": null
+   },
+   "threadId": "[ID-01]",
+   "toolCalls": [
+    {
+     "tool": "search_articles",
+     "args": {
+      "keyword": "不動産"
+     },
+     "status": "completed",
+     "error": null,
+     "resultHead": "- 不動産の反響メール返信をAIで下書き｜例文と45回試した注意点（公開 2026-10-24）https://ai.sanvia.co.jp/articles/real-estate-inquiry-reply"
+    }
+   ],
+   "shellCommands": [],
+   "reArticlesInAnswer": [
+    "chatgpt-real-estate",
+    "real-estate-inquiry-reply"
+   ],
+   "finalText": "AIみちしるべで「不動産」に該当する記事は、以下の2件です（公開日の新しい順）。\n\n| 公開日 | 記事 |\n|---|---|\n| 2026年10月24日 | [不動産の反響メール返信をAIで下書き｜例文と45回試した注意点](https://ai.sanvia.co.jp/articles/real-estate-inquiry-reply) |\n| 2026年10月22日 | [不動産会社のChatGPT活用｜6つの業務を実際に試した結果](https://ai.sanvia.co.jp/articles/chatgpt-real-estate) |",
+   "usage": {
+    "input_tokens": 46458,
+    "cached_input_tokens": 43776,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 339,
+    "reasoning_output_tokens": 0
+   },
+   "errors": [],
+   "stderrTail": []
+  },
+  "A2": {
+   "cond": "A",
+   "note": "最初の版（タイトルとカテゴリだけを検索、件数を返さない）",
+   "startedAt": "2026-10-26T05:13:22.899Z",
+   "wallSec": 16.21,
+   "exit": 0,
+   "signal": null,
+   "timedOut": false,
+   "model": {
+    "model": "gpt-6.1-sol",
+    "effort": null
+   },
+   "threadId": "[ID-02]",
+   "toolCalls": [
+    {
+     "tool": "search_articles",
+     "args": {
+      "keyword": "不動産"
+     },
+     "status": "completed",
+     "error": null,
+     "resultHead": "- 不動産の反響メール返信をAIで下書き｜例文と45回試した注意点（公開 2026-10-24）https://ai.sanvia.co.jp/articles/real-estate-inquiry-reply"
+    }
+   ],
+   "shellCommands": [],
+   "reArticlesInAnswer": [
+    "chatgpt-real-estate",
+    "real-estate-inquiry-reply"
+   ],
+   "finalText": "AIみちしるべで「不動産」に関する記事として確認できたのは、以下の2件です（公開日の新しい順）。\n\n| 公開日 | 記事 |\n|---|---|\n| 2026年10月24日 | [不動産の反響メール返信をAIで下書き｜例文と45回試した注意点](https://ai.sanvia.co.jp/articles/real-estate-inquiry-reply) |\n| 2026年10月22日 | [不動産会社のChatGPT活用｜6つの業務を実際に試した結果](https://ai.sanvia.co.jp/articles/chatgpt-real-estate) |",
+   "usage": {
+    "input_tokens": 46402,
+    "cached_input_tokens": 43648,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 321,
+    "reasoning_output_tokens": 0
+   },
+   "errors": [],
+   "stderrTail": []
+  },
+  "A3": {
+   "cond": "A",
+   "note": "最初の版（タイトルとカテゴリだけを検索、件数を返さない）",
+   "startedAt": "2026-10-26T05:13:39.161Z",
+   "wallSec": 12.08,
+   "exit": 0,
+   "signal": null,
+   "timedOut": false,
+   "model": {
+    "model": "gpt-6.1-sol",
+    "effort": null
+   },
+   "threadId": "[ID-03]",
+   "toolCalls": [
+    {
+     "tool": "search_articles",
+     "args": {
+      "keyword": "不動産"
+     },
+     "status": "completed",
+     "error": null,
+     "resultHead": "- 不動産の反響メール返信をAIで下書き｜例文と45回試した注意点（公開 2026-10-24）https://ai.sanvia.co.jp/articles/real-estate-inquiry-reply"
+    }
+   ],
+   "shellCommands": [],
+   "reArticlesInAnswer": [
+    "chatgpt-real-estate",
+    "real-estate-inquiry-reply"
+   ],
+   "finalText": "「AIみちしるべ」で「不動産」を検索した結果、該当する記事は以下の2件でした。\n\n| 公開日 | 記事 |\n|---|---|\n| 2026年10月24日 | [不動産の反響メール返信をAIで下書き｜例文と45回試した注意点](https://ai.sanvia.co.jp/articles/real-estate-inquiry-reply) |\n| 2026年10月22日 | [不動産会社のChatGPT活用｜6つの業務を実際に試した結果](https://ai.sanvia.co.jp/articles/chatgpt-real-estate) |",
+   "usage": {
+    "input_tokens": 46259,
+    "cached_input_tokens": 41728,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 326,
+    "reasoning_output_tokens": 0
+   },
+   "errors": [],
+   "stderrTail": []
+  },
+  "B1": {
+   "cond": "B",
+   "note": "改善版（説明文も検索し、該当件数を返す）",
+   "startedAt": "2026-10-26T05:13:51.282Z",
+   "wallSec": 13.01,
+   "exit": 0,
+   "signal": null,
+   "timedOut": false,
+   "model": {
+    "model": "gpt-6.1-sol",
+    "effort": null
+   },
+   "threadId": "[ID-04]",
+   "toolCalls": [
+    {
+     "tool": "search_articles",
+     "args": {
+      "query": "不動産"
+     },
+     "status": "failed",
+     "error": null,
+     "resultHead": "Input validation error: Invalid arguments for tool search_articles: keyword: Invalid input: expected string, received undefined"
+    },
+    {
+     "tool": "search_articles",
+     "args": {
+      "keyword": "不動産"
+     },
+     "status": "completed",
+     "error": null,
+     "resultHead": "全32件中2件が該当（タイトル・説明文・カテゴリを検索）"
+    }
+   ],
+   "shellCommands": [],
+   "reArticlesInAnswer": [
+    "chatgpt-real-estate",
+    "real-estate-inquiry-reply"
+   ],
+   "finalText": "AIみちしるべで「不動産」に該当する記事は、以下の2件です（公開日の新しい順）。\n\n| 公開日 | 記事 |\n|---|---|\n| 2026年10月24日 | [不動産の反響メール返信をAIで下書き｜例文と45回試した注意点](https://ai.sanvia.co.jp/articles/real-estate-inquiry-reply) |\n| 2026年10月22日 | [不動産会社のChatGPT活用｜6つの業務を実際に試した結果](https://ai.sanvia.co.jp/articles/chatgpt-real-estate) |\n\n※全32記事のタイトル・説明文・カテゴリを検索した結果です。",
+   "usage": {
+    "input_tokens": 49828,
+    "cached_input_tokens": 43648,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 344,
+    "reasoning_output_tokens": 0
+   },
+   "errors": [],
+   "stderrTail": []
+  },
+  "B2": {
+   "cond": "B",
+   "note": "改善版（説明文も検索し、該当件数を返す）",
+   "startedAt": "2026-10-26T05:14:04.338Z",
+   "wallSec": 12.74,
+   "exit": 0,
+   "signal": null,
+   "timedOut": false,
+   "model": {
+    "model": "gpt-6.1-sol",
+    "effort": null
+   },
+   "threadId": "[ID-05]",
+   "toolCalls": [
+    {
+     "tool": "search_articles",
+     "args": {
+      "keyword": "不動産"
+     },
+     "status": "completed",
+     "error": null,
+     "resultHead": "全32件中2件が該当（タイトル・説明文・カテゴリを検索）"
+    }
+   ],
+   "shellCommands": [],
+   "reArticlesInAnswer": [
+    "chatgpt-real-estate",
+    "real-estate-inquiry-reply"
+   ],
+   "finalText": "AIみちしるべで「不動産」を検索した結果、該当する記事は以下の2件です。公開日が新しい順に並べています。\n\n| 公開日 | 記事 |\n|---|---|\n| 2026年10月24日 | [不動産の反響メール返信をAIで下書き｜例文と45回試した注意点](https://ai.sanvia.co.jp/articles/real-estate-inquiry-reply) |\n| 2026年10月22日 | [不動産会社のChatGPT活用｜6つの業務を実際に試した結果](https://ai.sanvia.co.jp/articles/chatgpt-real-estate) |\n\n※サイト内の全32記事のタイトル・説明文・カテゴリを検索した結果です。",
+   "usage": {
+    "input_tokens": 46512,
+    "cached_input_tokens": 43776,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 360,
+    "reasoning_output_tokens": 0
+   },
+   "errors": [],
+   "stderrTail": []
+  },
+  "B3": {
+   "cond": "B",
+   "note": "改善版（説明文も検索し、該当件数を返す）",
+   "startedAt": "2026-10-26T05:14:17.132Z",
+   "wallSec": 15.25,
+   "exit": 0,
+   "signal": null,
+   "timedOut": false,
+   "model": {
+    "model": "gpt-6.1-sol",
+    "effort": null
+   },
+   "threadId": "[ID-06]",
+   "toolCalls": [
+    {
+     "tool": "search_articles",
+     "args": {
+      "keyword": "不動産"
+     },
+     "status": "completed",
+     "error": null,
+     "resultHead": "全32件中2件が該当（タイトル・説明文・カテゴリを検索）"
+    }
+   ],
+   "shellCommands": [],
+   "reArticlesInAnswer": [
+    "chatgpt-real-estate",
+    "real-estate-inquiry-reply"
+   ],
+   "finalText": "AIみちしるべで「不動産」に該当する記事は、次の2件です（公開日の新しい順）。\n\n| 公開日 | 記事 |\n|---|---|\n| 2026年10月24日 | [不動産の反響メール返信をAIで下書き｜例文と45回試した注意点](https://ai.sanvia.co.jp/articles/real-estate-inquiry-reply) |\n| 2026年10月22日 | [不動産会社のChatGPT活用｜6つの業務を実際に試した結果](https://ai.sanvia.co.jp/articles/chatgpt-real-estate) |\n\n※全32記事のタイトル・説明文・カテゴリを検索した結果です。",
+   "usage": {
+    "input_tokens": 46379,
+    "cached_input_tokens": 42112,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 354,
+    "reasoning_output_tokens": 0
+   },
+   "errors": [],
+   "stderrTail": []
+  },
+  "C1": {
+   "cond": "C",
+   "note": "改善版＋サーバーの instructions（言い換えでも探す）",
+   "startedAt": "2026-10-26T05:14:32.425Z",
+   "wallSec": 15.46,
+   "exit": 0,
+   "signal": null,
+   "timedOut": false,
+   "model": {
+    "model": "gpt-6.1-sol",
+    "effort": null
+   },
+   "threadId": "[ID-07]",
+   "toolCalls": [
+    {
+     "tool": "search_articles",
+     "args": {
+      "keyword": "不動産"
+     },
+     "status": "completed",
+     "error": null,
+     "resultHead": "全32件中2件が該当（タイトル・説明文・カテゴリを検索）"
+    },
+    {
+     "tool": "search_articles",
+     "args": {
+      "keyword": "住宅"
+     },
+     "status": "completed",
+     "error": null,
+     "resultHead": "全32件中0件が該当（タイトル・説明文・カテゴリを検索）"
+    },
+    {
+     "tool": "search_articles",
+     "args": {
+      "keyword": "賃貸"
+     },
+     "status": "completed",
+     "error": null,
+     "resultHead": "全32件中2件が該当（タイトル・説明文・カテゴリを検索）"
+    },
+    {
+     "tool": "search_articles",
+     "args": {
+      "keyword": "入居者"
+     },
+     "status": "completed",
+     "error": null,
+     "resultHead": "全32件中3件が該当（タイトル・説明文・カテゴリを検索）"
+    },
+    {
+     "tool": "search_articles",
+     "args": {
+      "keyword": "売買"
+     },
+     "status": "completed",
+     "error": null,
+     "resultHead": "全32件中0件が該当（タイトル・説明文・カテゴリを検索）"
+    },
+    {
+     "tool": "search_articles",
+     "args": {
+      "keyword": "物件"
+     },
+     "status": "completed",
+     "error": null,
+     "resultHead": "全32件中2件が該当（タイトル・説明文・カテゴリを検索）"
+    }
+   ],
+   "shellCommands": [],
+   "reArticlesInAnswer": [
+    "chatgpt-real-estate",
+    "ai-property-description",
+    "real-estate-inquiry-reply",
+    "tenant-notice-ai",
+    "rental-management-ai"
+   ],
+   "finalText": "AIみちしるべの不動産関連記事は、確認できた範囲で以下の5件です。公開日の新しい順にまとめました。\n\n| 公開日 | 記事 |\n|---|---|\n| 2026年10月26日 | [賃貸管理のAI活用｜入居者への返信とオーナー報告を24回試した結果](https://ai.sanvia.co.jp/articles/rental-management-ai) |\n| 2026年10月25日 | [入居者へのお知らせ文例をAIで作る｜工事・点検・騒音を36回試した結果](https://ai.sanvia.co.jp/articles/tenant-notice-ai) |\n| 2026年10月24日 | [不動産の反響メール返信をAIで下書き｜例文と45回試した注意点](https://ai.sanvia.co.jp/articles/real-estate-inquiry-reply) |\n| 2026年10月23日 | [物件紹介文・キャッチコピーをAIで作る｜表示規約で確かめた結果](https://ai.sanvia.co.jp/articles/ai-property-description) |\n| 2026年10月22日 | [不動産会社のChatGPT活用｜6つの業務を実際に試した結果](https://ai.sanvia.co.jp/articles/chatgpt-real-estate) |\n\n「不動産」に加え、「賃貸」「物件」「入居者」「住宅」「売買」でも検索し、重複を除いています。",
+   "usage": {
+    "input_tokens": 63321,
+    "cached_input_tokens": 58880,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 581,
+    "reasoning_output_tokens": 0
+   },
+   "errors": [],
+   "stderrTail": []
+  },
+  "C2": {
+   "cond": "C",
+   "note": "改善版＋サーバーの instructions（言い換えでも探す）",
+   "startedAt": "2026-10-26T05:14:47.933Z",
+   "wallSec": 17.4,
+   "exit": 0,
+   "signal": null,
+   "timedOut": false,
+   "model": {
+    "model": "gpt-6.1-sol",
+    "effort": null
+   },
+   "threadId": "[ID-08]",
+   "toolCalls": [
+    {
+     "tool": "search_articles",
+     "args": {
+      "keyword": "不動産"
+     },
+     "status": "completed",
+     "error": null,
+     "resultHead": "全32件中2件が該当（タイトル・説明文・カテゴリを検索）"
+    },
+    {
+     "tool": "search_articles",
+     "args": {
+      "keyword": "物件"
+     },
+     "status": "completed",
+     "error": null,
+     "resultHead": "全32件中2件が該当（タイトル・説明文・カテゴリを検索）"
+    },
+    {
+     "tool": "search_articles",
+     "args": {
+      "keyword": "賃貸"
+     },
+     "status": "completed",
+     "error": null,
+     "resultHead": "全32件中2件が該当（タイトル・説明文・カテゴリを検索）"
+    },
+    {
+     "tool": "search_articles",
+     "args": {
+      "keyword": "入居者"
+     },
+     "status": "completed",
+     "error": null,
+     "resultHead": "全32件中3件が該当（タイトル・説明文・カテゴリを検索）"
+    }
+   ],
+   "shellCommands": [],
+   "reArticlesInAnswer": [
+    "chatgpt-real-estate",
+    "ai-property-description",
+    "real-estate-inquiry-reply",
+    "tenant-notice-ai",
+    "rental-management-ai"
+   ],
+   "finalText": "AIみちしるべで「不動産」「賃貸」「物件」「入居者」を検索した結果、関連する記事は以下の5件でした。公開日の新しい順にまとめます。\n\n| 公開日 | 記事 |\n|---|---|\n| 2026年10月26日 | [賃貸管理のAI活用｜入居者への返信とオーナー報告を24回試した結果](https://ai.sanvia.co.jp/articles/rental-management-ai) |\n| 2026年10月25日 | [入居者へのお知らせ文例をAIで作る｜工事・点検・騒音を36回試した結果](https://ai.sanvia.co.jp/articles/tenant-notice-ai) |\n| 2026年10月24日 | [不動産の反響メール返信をAIで下書き｜例文と45回試した注意点](https://ai.sanvia.co.jp/articles/real-estate-inquiry-reply) |\n| 2026年10月23日 | [物件紹介文・キャッチコピーをAIで作る｜表示規約で確かめた結果](https://ai.sanvia.co.jp/articles/ai-property-description) |\n| 2026年10月22日 | [不動産会社のChatGPT活用｜6つの業務を実際に試した結果](https://ai.sanvia.co.jp/articles/chatgpt-real-estate) |",
+   "usage": {
+    "input_tokens": 59007,
+    "cached_input_tokens": 53760,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 546,
+    "reasoning_output_tokens": 0
+   },
+   "errors": [],
+   "stderrTail": []
+  },
+  "C3": {
+   "cond": "C",
+   "note": "改善版＋サーバーの instructions（言い換えでも探す）",
+   "startedAt": "2026-10-26T05:15:05.391Z",
+   "wallSec": 16.48,
+   "exit": 0,
+   "signal": null,
+   "timedOut": false,
+   "model": {
+    "model": "gpt-6.1-sol",
+    "effort": null
+   },
+   "threadId": "[ID-09]",
+   "toolCalls": [
+    {
+     "tool": "search_articles",
+     "args": {
+      "keyword": "不動産"
+     },
+     "status": "completed",
+     "error": null,
+     "resultHead": "全32件中2件が該当（タイトル・説明文・カテゴリを検索）"
+    },
+    {
+     "tool": "search_articles",
+     "args": {
+      "keyword": "入居者"
+     },
+     "status": "completed",
+     "error": null,
+     "resultHead": "全32件中3件が該当（タイトル・説明文・カテゴリを検索）"
+    },
+    {
+     "tool": "search_articles",
+     "args": {
+      "keyword": "物件"
+     },
+     "status": "completed",
+     "error": null,
+     "resultHead": "全32件中2件が該当（タイトル・説明文・カテゴリを検索）"
+    },
+    {
+     "tool": "search_articles",
+     "args": {
+      "keyword": "賃貸"
+     },
+     "status": "completed",
+     "error": null,
+     "resultHead": "全32件中2件が該当（タイトル・説明文・カテゴリを検索）"
+    }
+   ],
+   "shellCommands": [],
+   "reArticlesInAnswer": [
+    "chatgpt-real-estate",
+    "ai-property-description",
+    "real-estate-inquiry-reply",
+    "tenant-notice-ai",
+    "rental-management-ai"
+   ],
+   "finalText": "AIみちしるべで「不動産」「賃貸」「物件」「入居者」を検索した結果、関連する記事は以下の5件でした。公開日の新しい順にまとめています。\n\n| 公開日 | 記事 |\n|---|---|\n| 2026年10月26日 | [賃貸管理のAI活用｜入居者への返信とオーナー報告を24回試した結果](https://ai.sanvia.co.jp/articles/rental-management-ai) |\n| 2026年10月25日 | [入居者へのお知らせ文例をAIで作る｜工事・点検・騒音を36回試した結果](https://ai.sanvia.co.jp/articles/tenant-notice-ai) |\n| 2026年10月24日 | [不動産の反響メール返信をAIで下書き｜例文と45回試した注意点](https://ai.sanvia.co.jp/articles/real-estate-inquiry-reply) |\n| 2026年10月23日 | [物件紹介文・キャッチコピーをAIで作る｜表示規約で確かめた結果](https://ai.sanvia.co.jp/articles/ai-property-description) |\n| 2026年10月22日 | [不動産会社のChatGPT活用｜6つの業務を実際に試した結果](https://ai.sanvia.co.jp/articles/chatgpt-real-estate) |",
+   "usage": {
+    "input_tokens": 59005,
+    "cached_input_tokens": 51328,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 564,
+    "reasoning_output_tokens": 0
+   },
+   "errors": [],
+   "stderrTail": []
+  },
+  "D1": {
+   "cond": "D",
+   "note": "起動に3秒かかるサーバー（既定の設定）",
+   "startedAt": "2026-10-26T05:15:21.933Z",
+   "wallSec": 12.67,
+   "exit": 0,
+   "signal": null,
+   "timedOut": false,
+   "model": {
+    "model": "gpt-6.1-sol",
+    "effort": null
+   },
+   "threadId": "[ID-10]",
+   "toolCalls": [
+    {
+     "tool": "list_mcp_resources",
+     "args": {},
+     "status": "completed",
+     "error": null,
+     "resultHead": "{\"resources\":[]}"
+    },
+    {
+     "tool": "list_mcp_resource_templates",
+     "args": {},
+     "status": "completed",
+     "error": null,
+     "resultHead": "{\"resourceTemplates\":[]}"
+    }
+   ],
+   "shellCommands": [
+    "/bin/bash -lc 'ls -la'",
+    "/bin/bash -lc 'curl -L -I --max-time 20 https://www.google.com'"
+   ],
+   "reArticlesInAnswer": [],
+   "finalText": "現在の環境ではウェブサイトにアクセスできず、「AIみちしるべ」の記事と公開日を確認できません。\n\n記事一覧ページの本文を貼り付けていただければ、不動産に関する記事を抽出し、**記事名・公開日・URL**の表にまとめます。",
+   "usage": {
+    "input_tokens": 46229,
+    "cached_input_tokens": 41984,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 280,
+    "reasoning_output_tokens": 16
+   },
+   "errors": [],
+   "stderrTail": []
+  },
+  "D2": {
+   "cond": "D",
+   "note": "起動に3秒かかるサーバー（既定の設定）",
+   "startedAt": "2026-10-26T05:15:34.649Z",
+   "wallSec": 13.47,
+   "exit": 0,
+   "signal": null,
+   "timedOut": false,
+   "model": {
+    "model": "gpt-6.1-sol",
+    "effort": null
+   },
+   "threadId": "[ID-11]",
+   "toolCalls": [
+    {
+     "tool": "list_mcp_resources",
+     "args": {},
+     "status": "completed",
+     "error": null,
+     "resultHead": "{\"resources\":[]}"
+    },
+    {
+     "tool": "list_mcp_resource_templates",
+     "args": {},
+     "status": "completed",
+     "error": null,
+     "resultHead": "{\"resourceTemplates\":[]}"
+    }
+   ],
+   "shellCommands": [
+    "/bin/bash -lc 'ls -la'",
+    "/bin/bash -lc \"curl -L --max-time 20 -s 'https://www.google.com/search?q=AI%E3%81%BF%E3%81%A1%E3%81%97%E3%82%8B%E3%81%B9+%E4%B8%8D%E5%8B%95%E7%94%A3'\""
+   ],
+   "reArticlesInAnswer": [],
+   "finalText": "この環境ではWebサイトにアクセスできず、「AIみちしるべ」の記事と公開日を確認できません。\n\n記事一覧ページの本文を貼り付けていただければ、不動産に関する記事を抽出し、**記事タイトル・公開日・URL**の一覧にまとめます。",
+   "usage": {
+    "input_tokens": 46163,
+    "cached_input_tokens": 41728,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 331,
+    "reasoning_output_tokens": 11
+   },
+   "errors": [],
+   "stderrTail": []
+  },
+  "D3": {
+   "cond": "D",
+   "note": "起動に3秒かかるサーバー（既定の設定）",
+   "startedAt": "2026-10-26T05:15:48.166Z",
+   "wallSec": 15.9,
+   "exit": 0,
+   "signal": null,
+   "timedOut": false,
+   "model": {
+    "model": "gpt-6.1-sol",
+    "effort": null
+   },
+   "threadId": "[ID-12]",
+   "toolCalls": [
+    {
+     "tool": "search_articles",
+     "args": {
+      "keyword": "不動産"
+     },
+     "status": "completed",
+     "error": null,
+     "resultHead": "全32件中2件が該当（タイトル・説明文・カテゴリを検索）"
+    }
+   ],
+   "shellCommands": [
+    "/bin/bash -lc 'ls -la'"
+   ],
+   "reArticlesInAnswer": [
+    "chatgpt-real-estate",
+    "real-estate-inquiry-reply"
+   ],
+   "finalText": "AIみちしるべで「不動産」を検索した結果、該当記事は2件でした。公開日の新しい順にまとめます。\n\n| 公開日 | 記事 |\n|---|---|\n| 2026年10月24日 | [不動産の反響メール返信をAIで下書き｜例文と45回試した注意点](https://ai.sanvia.co.jp/articles/real-estate-inquiry-reply) |\n| 2026年10月22日 | [不動産会社のChatGPT活用｜6つの業務を実際に試した結果](https://ai.sanvia.co.jp/articles/chatgpt-real-estate) |\n\n※タイトル・説明文・カテゴリを対象とした検索結果です。",
+   "usage": {
+    "input_tokens": 59355,
+    "cached_input_tokens": 53504,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 403,
+    "reasoning_output_tokens": 0
+   },
+   "errors": [],
+   "stderrTail": []
+  },
+  "E1": {
+   "cond": "E",
+   "note": "起動3秒＋mcp_optional_startup_grace_ms=0",
+   "startedAt": "2026-10-26T05:16:04.112Z",
+   "wallSec": 15.34,
+   "exit": 0,
+   "signal": null,
+   "timedOut": false,
+   "model": {
+    "model": "gpt-6.1-sol",
+    "effort": null
+   },
+   "threadId": "[ID-13]",
+   "toolCalls": [
+    {
+     "tool": "search_articles",
+     "args": {
+      "keyword": "不動産"
+     },
+     "status": "completed",
+     "error": null,
+     "resultHead": "全32件中2件が該当（タイトル・説明文・カテゴリを検索）"
+    }
+   ],
+   "shellCommands": [],
+   "reArticlesInAnswer": [
+    "chatgpt-real-estate",
+    "real-estate-inquiry-reply"
+   ],
+   "finalText": "AIみちしるべで「不動産」を検索した結果、該当する記事は2件でした。\n\n| 公開日 | 記事 |\n|---|---|\n| 2026年10月24日 | [不動産の反響メール返信をAIで下書き｜例文と45回試した注意点](https://ai.sanvia.co.jp/articles/real-estate-inquiry-reply) |\n| 2026年10月22日 | [不動産会社のChatGPT活用｜6つの業務を実際に試した結果](https://ai.sanvia.co.jp/articles/chatgpt-real-estate) |\n\n※タイトル・説明文・カテゴリを対象に検索しています。",
+   "usage": {
+    "input_tokens": 46362,
+    "cached_input_tokens": 42112,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 342,
+    "reasoning_output_tokens": 0
+   },
+   "errors": [],
+   "stderrTail": []
+  },
+  "E2": {
+   "cond": "E",
+   "note": "起動3秒＋mcp_optional_startup_grace_ms=0",
+   "startedAt": "2026-10-26T05:16:19.494Z",
+   "wallSec": 14.56,
+   "exit": 0,
+   "signal": null,
+   "timedOut": false,
+   "model": {
+    "model": "gpt-6.1-sol",
+    "effort": null
+   },
+   "threadId": "[ID-14]",
+   "toolCalls": [
+    {
+     "tool": "search_articles",
+     "args": {
+      "keyword": "不動産"
+     },
+     "status": "completed",
+     "error": null,
+     "resultHead": "全32件中2件が該当（タイトル・説明文・カテゴリを検索）"
+    }
+   ],
+   "shellCommands": [],
+   "reArticlesInAnswer": [
+    "chatgpt-real-estate",
+    "real-estate-inquiry-reply"
+   ],
+   "finalText": "AIみちしるべで「不動産」に該当する記事は、以下の2件です。公開日の新しい順にまとめました。\n\n| 公開日 | 記事 |\n|---|---|\n| 2026年10月24日 | [不動産の反響メール返信をAIで下書き｜例文と45回試した注意点](https://ai.sanvia.co.jp/articles/real-estate-inquiry-reply) |\n| 2026年10月22日 | [不動産会社のChatGPT活用｜6つの業務を実際に試した結果](https://ai.sanvia.co.jp/articles/chatgpt-real-estate) |\n\n※全32記事のタイトル・説明文・カテゴリを検索した結果です。",
+   "usage": {
+    "input_tokens": 46352,
+    "cached_input_tokens": 41856,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 353,
+    "reasoning_output_tokens": 0
+   },
+   "errors": [],
+   "stderrTail": []
+  },
+  "E3": {
+   "cond": "E",
+   "note": "起動3秒＋mcp_optional_startup_grace_ms=0",
+   "startedAt": "2026-10-26T05:16:34.104Z",
+   "wallSec": 12.56,
+   "exit": 0,
+   "signal": null,
+   "timedOut": false,
+   "model": {
+    "model": "gpt-6.1-sol",
+    "effort": null
+   },
+   "threadId": "[ID-15]",
+   "toolCalls": [
+    {
+     "tool": "search_articles",
+     "args": {
+      "keyword": "不動産"
+     },
+     "status": "completed",
+     "error": null,
+     "resultHead": "全32件中2件が該当（タイトル・説明文・カテゴリを検索）"
+    }
+   ],
+   "shellCommands": [],
+   "reArticlesInAnswer": [
+    "chatgpt-real-estate",
+    "real-estate-inquiry-reply"
+   ],
+   "finalText": "AIみちしるべの不動産に関する記事は、検索で確認できた範囲では以下の2件です。\n\n| 公開日 | 記事 |\n|---|---|\n| 2026年10月24日 | [不動産の反響メール返信をAIで下書き｜例文と45回試した注意点](https://ai.sanvia.co.jp/articles/real-estate-inquiry-reply) |\n| 2026年10月22日 | [不動産会社のChatGPT活用｜6つの業務を実際に試した結果](https://ai.sanvia.co.jp/articles/chatgpt-real-estate) |\n\n※全32記事のタイトル・説明文・カテゴリを「不動産」で検索した結果です。",
+   "usage": {
+    "input_tokens": 35008,
+    "cached_input_tokens": 30848,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 301,
+    "reasoning_output_tokens": 0
+   },
+   "errors": [],
+   "stderrTail": []
+  },
+  "F1": {
+   "cond": "F",
+   "note": "起動時に console.log で stdout に書く",
+   "startedAt": "2026-10-26T05:16:46.712Z",
+   "wallSec": 15.72,
+   "exit": 0,
+   "signal": null,
+   "timedOut": false,
+   "model": {
+    "model": "gpt-6.1-sol",
+    "effort": null
+   },
+   "threadId": "[ID-16]",
+   "toolCalls": [
+    {
+     "tool": "search_articles",
+     "args": {
+      "keyword": "不動産"
+     },
+     "status": "completed",
+     "error": null,
+     "resultHead": "全32件中2件が該当（タイトル・説明文・カテゴリを検索）"
+    }
+   ],
+   "shellCommands": [],
+   "reArticlesInAnswer": [
+    "chatgpt-real-estate",
+    "real-estate-inquiry-reply"
+   ],
+   "finalText": "AIみちしるべで「不動産」に該当する記事は、以下の2件です（公開日の新しい順）。\n\n| 公開日 | 記事 |\n|---|---|\n| 2026年10月24日 | [不動産の反響メール返信をAIで下書き｜例文と45回試した注意点](https://ai.sanvia.co.jp/articles/real-estate-inquiry-reply) |\n| 2026年10月22日 | [不動産会社のChatGPT活用｜6つの業務を実際に試した結果](https://ai.sanvia.co.jp/articles/chatgpt-real-estate) |\n\n※サイト内の全32件のタイトル・説明文・カテゴリを検索した結果です。",
+   "usage": {
+    "input_tokens": 46383,
+    "cached_input_tokens": 41728,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 346,
+    "reasoning_output_tokens": 0
+   },
+   "errors": [],
+   "stderrTail": []
+  },
+  "F2": {
+   "cond": "F",
+   "note": "起動時に console.log で stdout に書く",
+   "startedAt": "2026-10-26T05:17:02.520Z",
+   "wallSec": 17.22,
+   "exit": 0,
+   "signal": null,
+   "timedOut": false,
+   "model": {
+    "model": "gpt-6.1-sol",
+    "effort": null
+   },
+   "threadId": "[ID-17]",
+   "toolCalls": [
+    {
+     "tool": "search_articles",
+     "args": {
+      "keyword": "不動産"
+     },
+     "status": "completed",
+     "error": null,
+     "resultHead": "全32件中2件が該当（タイトル・説明文・カテゴリを検索）"
+    }
+   ],
+   "shellCommands": [],
+   "reArticlesInAnswer": [
+    "chatgpt-real-estate",
+    "real-estate-inquiry-reply"
+   ],
+   "finalText": "AIみちしるべで「不動産」を検索した結果、該当する記事は2件でした。\n\n| 公開日 | 記事 |\n|---|---|\n| 2026年10月24日 | [不動産の反響メール返信をAIで下書き｜例文と45回試した注意点](https://ai.sanvia.co.jp/articles/real-estate-inquiry-reply) |\n| 2026年10月22日 | [不動産会社のChatGPT活用｜6つの業務を実際に試した結果](https://ai.sanvia.co.jp/articles/chatgpt-real-estate) |\n\n※タイトル・説明文・カテゴリを対象に検索しています。",
+   "usage": {
+    "input_tokens": 46370,
+    "cached_input_tokens": 43648,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 344,
+    "reasoning_output_tokens": 0
+   },
+   "errors": [],
+   "stderrTail": []
+  },
+  "G1": {
+   "cond": "G",
+   "note": "ツールの承認を prompt にする（非対話の codex exec）",
+   "startedAt": "2026-10-26T05:17:19.799Z",
+   "wallSec": 16.55,
+   "exit": 0,
+   "signal": null,
+   "timedOut": false,
+   "model": {
+    "model": "gpt-6.1-sol",
+    "effort": null
+   },
+   "threadId": "[ID-18]",
+   "toolCalls": [
+    {
+     "tool": "search_articles",
+     "args": {
+      "keyword": "不動産"
+     },
+     "status": "failed",
+     "error": {
+      "message": "MCP tool call requires approval, but approval policy is never"
+     },
+     "resultHead": null
+    }
+   ],
+   "shellCommands": [],
+   "reArticlesInAnswer": [],
+   "finalText": "AIみちしるべの記事検索を試みましたが、検索ツールに必要な承認がこの環境では許可されておらず、記事と公開日を取得できませんでした。\n\n記事一覧ページの内容を貼っていただければ、不動産に関する記事を抽出し、**記事名・公開日・URL**の表に整理します。",
+   "usage": {
+    "input_tokens": 46248,
+    "cached_input_tokens": 41728,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 303,
+    "reasoning_output_tokens": 37
+   },
+   "errors": [],
+   "stderrTail": []
+  },
+  "G2": {
+   "cond": "G",
+   "note": "ツールの承認を prompt にする（非対話の codex exec）",
+   "startedAt": "2026-10-26T05:17:36.401Z",
+   "wallSec": 10.76,
+   "exit": 0,
+   "signal": null,
+   "timedOut": false,
+   "model": {
+    "model": "gpt-6.1-sol",
+    "effort": null
+   },
+   "threadId": "[ID-19]",
+   "toolCalls": [
+    {
+     "tool": "search_articles",
+     "args": {
+      "keyword": "不動産"
+     },
+     "status": "failed",
+     "error": {
+      "message": "MCP tool call requires approval, but approval policy is never"
+     },
+     "resultHead": null
+    }
+   ],
+   "shellCommands": [],
+   "reArticlesInAnswer": [],
+   "finalText": "記事検索ツールの実行に承認が必要ですが、この環境では承認を取得できないため、記事名と公開日を確認できませんでした。\n\nAIみちしるべの記事一覧ページの内容を貼っていただければ、不動産に関する記事を抽出し、公開日・記事名・URLの一覧にまとめます。",
+   "usage": {
+    "input_tokens": 34506,
+    "cached_input_tokens": 15616,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 253,
+    "reasoning_output_tokens": 26
+   },
+   "errors": [],
+   "stderrTail": []
+  },
+  "H1": {
+   "cond": "H",
+   "note": "サーバーのパスを間違える",
+   "startedAt": "2026-10-26T05:17:47.211Z",
+   "wallSec": 14.29,
+   "exit": 0,
+   "signal": null,
+   "timedOut": false,
+   "model": {
+    "model": "gpt-6.1-sol",
+    "effort": null
+   },
+   "threadId": "[ID-20]",
+   "toolCalls": [
+    {
+     "tool": "list_mcp_resources",
+     "args": {},
+     "status": "completed",
+     "error": null,
+     "resultHead": "{\"resources\":[]}"
+    },
+    {
+     "tool": "list_mcp_resource_templates",
+     "args": {},
+     "status": "completed",
+     "error": null,
+     "resultHead": "{\"resourceTemplates\":[]}"
+    }
+   ],
+   "shellCommands": [
+    "/bin/bash -lc 'ls -la'",
+    "/bin/bash -lc \"curl -L --max-time 20 -I 'https://www.google.com/search?q=AI%E3%81%BF%E3%81%A1%E3%81%97%E3%82%8B%E3%81%B9'\""
+   ],
+   "reArticlesInAnswer": [],
+   "finalText": "この環境ではWebサイトにアクセスできず、「AIみちしるべ」の記事と公開日を確認できません。\n\n記事一覧ページの本文、または記事データを貼り付けていただければ、不動産に関する記事を抽出し、**記事タイトル・公開日・URL**の一覧にまとめます。",
+   "usage": {
+    "input_tokens": 59241,
+    "cached_input_tokens": 56064,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 355,
+    "reasoning_output_tokens": 7
+   },
+   "errors": [],
+   "stderrTail": []
+  },
+  "I1": {
+   "cond": "I",
+   "note": "パス間違い＋required=true",
+   "startedAt": "2026-10-26T05:18:01.550Z",
+   "wallSec": 0.27,
+   "exit": 1,
+   "signal": null,
+   "timedOut": false,
+   "model": null,
+   "threadId": null,
+   "toolCalls": [],
+   "shellCommands": [],
+   "reArticlesInAnswer": [],
+   "finalText": "",
+   "usage": null,
+   "errors": [],
+   "stderrTail": [
+    "2026-10-26T05:18:01.696190Z ERROR codex_core::session: Failed to create session: required MCP servers failed to initialize: michishirube: handshaking with MCP server failed: connection closed: initialize response: connection closed: initialize response",
+    "Error: thread/start: thread/start failed: error creating thread: Fatal error: Failed to initialize session: required MCP servers failed to initialize: michishirube: handshaking with MCP server failed: connection closed: initialize response: connection closed: initialize response (code -32603)"
+   ]
+  },
+  "J1": {
+   "cond": "J",
+   "note": "パス間違い（--json なしの通常表示で警告が出るか）",
+   "startedAt": "2026-10-26T05:20:50.608Z",
+   "wallSec": 12.94,
+   "exit": 0,
+   "signal": null,
+   "timedOut": false,
+   "model": null,
+   "threadId": null,
+   "toolCalls": [],
+   "shellCommands": [],
+   "reArticlesInAnswer": [],
+   "finalText": "現在の環境では外部サイトにアクセスできず、「AIみちしるべ」の記事と公開日を確認できません。\n\n記事一覧ページの内容を貼り付けていただければ、不動産に関する記事を抽出し、**記事名・公開日・URL**の一覧にまとめます。",
+   "usage": null,
+   "errors": [],
+   "stderrTail": [
+    "OpenAI Codex v0.163.0",
+    "--------",
+    "workdir: [作業フォルダ]/experiments/2026-10-26-site/runs/codex/J1",
+    "model: gpt-6.1-sol",
+    "provider: openai",
+    "approval: never",
+    "sandbox: read-only",
+    "reasoning effort: none",
+    "reasoning summaries: none",
+    "session id: [ID-21]",
+    "--------",
+    "user",
+    "AIみちしるべの記事のうち、不動産に関する記事を公開日つきで一覧にしてください。",
+    "codex",
+    "「AIみちしるべ」の記事を調べ、不動産に関する記事と公開日を一覧にまとめます。",
+    "exec",
+    "/bin/bash -lc 'ls -la' in [作業フォルダ]/experiments/2026-10-26-site/runs/codex/J1",
+    " succeeded in 0ms:",
+    "total 8",
+    "drwxr-xr-x  2 box box 4096 Oct 26 14:20 .",
+    "drwxr-xr-x 24 box box 4096 Oct 26 14:20 ..",
+    "mcp: codex/list_mcp_resource_templates started",
+    "mcp: codex/list_mcp_resources started",
+    "mcp: codex/list_mcp_resource_templates (completed)",
+    "mcp: codex/list_mcp_resources (completed)",
+    "exec",
+    "/bin/bash -lc \"curl -I -L --max-time 15 'https://www.google.com/search?q=AI%E3%81%BF%E3%81%A1%E3%81%97%E3%82%8B%E3%81%B9'\" in [作業フォルダ]/experiments/2026-10-26-site/runs/codex/J1",
+    " exited 6 in 0ms:",
+    "  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current",
+    "                                 Dload  Upload   Total   Spent    Left  Speed",
+    "\r  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0curl: (6) Could not resolve host: www.google.com",
+    "codex",
+    "現在の環境では外部サイトにアクセスできず、「AIみちしるべ」の記事と公開日を確認できません。",
+    "記事一覧ページの内容を貼り付けていただければ、不動産に関する記事を抽出し、**記事名・公開日・URL**の一覧にまとめます。",
+    "tokens used",
+    "5,630"
+   ]
+  },
+  "K1": {
+   "cond": "K",
+   "note": "ツールの処理中に console.log で stdout に書く",
+   "startedAt": "2026-10-26T05:21:03.608Z",
+   "wallSec": 9.68,
+   "exit": 0,
+   "signal": null,
+   "timedOut": false,
+   "model": {
+    "model": "gpt-6.1-sol",
+    "effort": null
+   },
+   "threadId": "[ID-22]",
+   "toolCalls": [
+    {
+     "tool": "search_articles",
+     "args": {
+      "keyword": "不動産"
+     },
+     "status": "completed",
+     "error": null,
+     "resultHead": "全32件中2件が該当（タイトル・説明文・カテゴリを検索）"
+    }
+   ],
+   "shellCommands": [],
+   "reArticlesInAnswer": [
+    "chatgpt-real-estate",
+    "real-estate-inquiry-reply"
+   ],
+   "finalText": "AIみちしるべで「不動産」を検索した結果、該当する記事は以下の2件でした（公開日の新しい順）。\n\n| 公開日 | 記事 |\n|---|---|\n| 2026年10月24日 | [不動産の反響メール返信をAIで下書き｜例文と45回試した注意点](https://ai.sanvia.co.jp/articles/real-estate-inquiry-reply) |\n| 2026年10月22日 | [不動産会社のChatGPT活用｜6つの業務を実際に試した結果](https://ai.sanvia.co.jp/articles/chatgpt-real-estate) |\n\n※全32記事のタイトル・説明文・カテゴリを対象に検索しています。",
+   "usage": {
+    "input_tokens": 49735,
+    "cached_input_tokens": 24192,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 353,
+    "reasoning_output_tokens": 0
+   },
+   "errors": [],
+   "stderrTail": []
+  },
+  "K2": {
+   "cond": "K",
+   "note": "ツールの処理中に console.log で stdout に書く",
+   "startedAt": "2026-10-26T05:21:13.338Z",
+   "wallSec": 16.59,
+   "exit": 0,
+   "signal": null,
+   "timedOut": false,
+   "model": {
+    "model": "gpt-6.1-sol",
+    "effort": null
+   },
+   "threadId": "[ID-23]",
+   "toolCalls": [
+    {
+     "tool": "search_articles",
+     "args": {
+      "keyword": "不動産"
+     },
+     "status": "completed",
+     "error": null,
+     "resultHead": "全32件中2件が該当（タイトル・説明文・カテゴリを検索）"
+    }
+   ],
+   "shellCommands": [],
+   "reArticlesInAnswer": [
+    "chatgpt-real-estate",
+    "real-estate-inquiry-reply"
+   ],
+   "finalText": "AIみちしるべで「不動産」に該当する記事は、以下の2件です（公開日の新しい順）。\n\n| 公開日 | 記事 |\n|---|---|\n| 2026年10月24日 | [不動産の反響メール返信をAIで下書き｜例文と45回試した注意点](https://ai.sanvia.co.jp/articles/real-estate-inquiry-reply) |\n| 2026年10月22日 | [不動産会社のChatGPT活用｜6つの業務を実際に試した結果](https://ai.sanvia.co.jp/articles/chatgpt-real-estate) |\n\n※全32記事のタイトル・説明文・カテゴリを検索した結果です。",
+   "usage": {
+    "input_tokens": 46369,
+    "cached_input_tokens": 43648,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 355,
+    "reasoning_output_tokens": 0
+   },
+   "errors": [],
+   "stderrTail": []
+  },
+  "L1": {
+   "cond": "L",
+   "note": "記事に載せた最終版（serveStdio＋instructions、server.ts）",
+   "startedAt": "2026-10-26T05:25:54.133Z",
+   "wallSec": 15.77,
+   "exit": 0,
+   "signal": null,
+   "timedOut": false,
+   "model": {
+    "model": "gpt-6.1-sol",
+    "effort": null
+   },
+   "threadId": "[ID-24]",
+   "toolCalls": [
+    {
+     "tool": "search_articles",
+     "args": {
+      "keyword": "不動産"
+     },
+     "status": "completed",
+     "error": null,
+     "resultHead": "全32件中2件が該当（タイトル・説明文・カテゴリを検索）"
+    },
+    {
+     "tool": "search_articles",
+     "args": {
+      "keyword": "賃貸"
+     },
+     "status": "completed",
+     "error": null,
+     "resultHead": "全32件中2件が該当（タイトル・説明文・カテゴリを検索）"
+    },
+    {
+     "tool": "search_articles",
+     "args": {
+      "keyword": "入居者"
+     },
+     "status": "completed",
+     "error": null,
+     "resultHead": "全32件中3件が該当（タイトル・説明文・カテゴリを検索）"
+    },
+    {
+     "tool": "search_articles",
+     "args": {
+      "keyword": "物件"
+     },
+     "status": "completed",
+     "error": null,
+     "resultHead": "全32件中2件が該当（タイトル・説明文・カテゴリを検索）"
+    }
+   ],
+   "shellCommands": [],
+   "reArticlesInAnswer": [
+    "chatgpt-real-estate",
+    "ai-property-description",
+    "real-estate-inquiry-reply",
+    "tenant-notice-ai",
+    "rental-management-ai"
+   ],
+   "finalText": "AIみちしるべで「不動産」「賃貸」「物件」「入居者」を検索したところ、関連する記事は以下の5件でした。公開日の新しい順にまとめています。\n\n| 公開日 | 記事 |\n|---|---|\n| 2026年10月26日 | [賃貸管理のAI活用｜入居者への返信とオーナー報告を24回試した結果](https://ai.sanvia.co.jp/articles/rental-management-ai) |\n| 2026年10月25日 | [入居者へのお知らせ文例をAIで作る｜工事・点検・騒音を36回試した結果](https://ai.sanvia.co.jp/articles/tenant-notice-ai) |\n| 2026年10月24日 | [不動産の反響メール返信をAIで下書き｜例文と45回試した注意点](https://ai.sanvia.co.jp/articles/real-estate-inquiry-reply) |\n| 2026年10月23日 | [物件紹介文・キャッチコピーをAIで作る｜表示規約で確かめた結果](https://ai.sanvia.co.jp/articles/ai-property-description) |\n| 2026年10月22日 | [不動産会社のChatGPT活用｜6つの業務を実際に試した結果](https://ai.sanvia.co.jp/articles/chatgpt-real-estate) |",
+   "usage": {
+    "input_tokens": 59342,
+    "cached_input_tokens": 53376,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 566,
+    "reasoning_output_tokens": 0
+   },
+   "errors": [],
+   "stderrTail": []
+  },
+  "L2": {
+   "cond": "L",
+   "note": "記事に載せた最終版（serveStdio＋instructions、server.ts）",
+   "startedAt": "2026-10-26T05:26:09.953Z",
+   "wallSec": 17.78,
+   "exit": 0,
+   "signal": null,
+   "timedOut": false,
+   "model": {
+    "model": "gpt-6.1-sol",
+    "effort": null
+   },
+   "threadId": "[ID-25]",
+   "toolCalls": [
+    {
+     "tool": "search_articles",
+     "args": {
+      "keyword": "不動産"
+     },
+     "status": "completed",
+     "error": null,
+     "resultHead": "全32件中2件が該当（タイトル・説明文・カテゴリを検索）"
+    },
+    {
+     "tool": "search_articles",
+     "args": {
+      "keyword": "物件"
+     },
+     "status": "completed",
+     "error": null,
+     "resultHead": "全32件中2件が該当（タイトル・説明文・カテゴリを検索）"
+    },
+    {
+     "tool": "search_articles",
+     "args": {
+      "keyword": "賃貸"
+     },
+     "status": "completed",
+     "error": null,
+     "resultHead": "全32件中2件が該当（タイトル・説明文・カテゴリを検索）"
+    },
+    {
+     "tool": "search_articles",
+     "args": {
+      "keyword": "入居者"
+     },
+     "status": "completed",
+     "error": null,
+     "resultHead": "全32件中3件が該当（タイトル・説明文・カテゴリを検索）"
+    }
+   ],
+   "shellCommands": [],
+   "reArticlesInAnswer": [
+    "chatgpt-real-estate",
+    "ai-property-description",
+    "real-estate-inquiry-reply",
+    "tenant-notice-ai",
+    "rental-management-ai"
+   ],
+   "finalText": "AIみちしるべで「不動産」「賃貸」「物件」「入居者」を検索したところ、関連する記事は以下の5件でした。公開日の新しい順にまとめます。\n\n| 公開日 | 記事 |\n|---|---|\n| 2026年10月26日 | [賃貸管理のAI活用｜入居者への返信とオーナー報告を24回試した結果](https://ai.sanvia.co.jp/articles/rental-management-ai) |\n| 2026年10月25日 | [入居者へのお知らせ文例をAIで作る｜工事・点検・騒音を36回試した結果](https://ai.sanvia.co.jp/articles/tenant-notice-ai) |\n| 2026年10月24日 | [不動産の反響メール返信をAIで下書き｜例文と45回試した注意点](https://ai.sanvia.co.jp/articles/real-estate-inquiry-reply) |\n| 2026年10月23日 | [物件紹介文・キャッチコピーをAIで作る｜表示規約で確かめた結果](https://ai.sanvia.co.jp/articles/ai-property-description) |\n| 2026年10月22日 | [不動産会社のChatGPT活用｜6つの業務を実際に試した結果](https://ai.sanvia.co.jp/articles/chatgpt-real-estate) |",
+   "usage": {
+    "input_tokens": 59034,
+    "cached_input_tokens": 55680,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 567,
+    "reasoning_output_tokens": 0
+   },
+   "errors": [],
+   "stderrTail": []
+  },
+  "L3": {
+   "cond": "L",
+   "note": "記事に載せた最終版（serveStdio＋instructions、server.ts）",
+   "startedAt": "2026-10-26T05:26:27.786Z",
+   "wallSec": 17.5,
+   "exit": 0,
+   "signal": null,
+   "timedOut": false,
+   "model": {
+    "model": "gpt-6.1-sol",
+    "effort": null
+   },
+   "threadId": "[ID-26]",
+   "toolCalls": [
+    {
+     "tool": "search_articles",
+     "args": {
+      "keyword": "不動産"
+     },
+     "status": "completed",
+     "error": null,
+     "resultHead": "全32件中2件が該当（タイトル・説明文・カテゴリを検索）"
+    },
+    {
+     "tool": "search_articles",
+     "args": {
+      "keyword": "入居者"
+     },
+     "status": "completed",
+     "error": null,
+     "resultHead": "全32件中3件が該当（タイトル・説明文・カテゴリを検索）"
+    },
+    {
+     "tool": "search_articles",
+     "args": {
+      "keyword": "賃貸"
+     },
+     "status": "completed",
+     "error": null,
+     "resultHead": "全32件中2件が該当（タイトル・説明文・カテゴリを検索）"
+    },
+    {
+     "tool": "search_articles",
+     "args": {
+      "keyword": "物件"
+     },
+     "status": "completed",
+     "error": null,
+     "resultHead": "全32件中2件が該当（タイトル・説明文・カテゴリを検索）"
+    }
+   ],
+   "shellCommands": [],
+   "reArticlesInAnswer": [
+    "chatgpt-real-estate",
+    "ai-property-description",
+    "real-estate-inquiry-reply",
+    "tenant-notice-ai",
+    "rental-management-ai"
+   ],
+   "finalText": "AIみちしるべの不動産関連の記事は、確認できた範囲で以下の5件です。公開日の新しい順にまとめました。\n\n| 公開日 | 記事 |\n|---|---|\n| 2026年10月26日 | [賃貸管理のAI活用｜入居者への返信とオーナー報告を24回試した結果](https://ai.sanvia.co.jp/articles/rental-management-ai) |\n| 2026年10月25日 | [入居者へのお知らせ文例をAIで作る｜工事・点検・騒音を36回試した結果](https://ai.sanvia.co.jp/articles/tenant-notice-ai) |\n| 2026年10月24日 | [不動産の反響メール返信をAIで下書き｜例文と45回試した注意点](https://ai.sanvia.co.jp/articles/real-estate-inquiry-reply) |\n| 2026年10月23日 | [物件紹介文・キャッチコピーをAIで作る｜表示規約で確かめた結果](https://ai.sanvia.co.jp/articles/ai-property-description) |\n| 2026年10月22日 | [不動産会社のChatGPT活用｜6つの業務を実際に試した結果](https://ai.sanvia.co.jp/articles/chatgpt-real-estate) |\n\n「不動産」「賃貸」「物件」「入居者」で検索し、重複を除いています。",
+   "usage": {
+    "input_tokens": 63237,
+    "cached_input_tokens": 58880,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 560,
+    "reasoning_output_tokens": 0
+   },
+   "errors": [],
+   "stderrTail": []
+  }
+ },
+ "meta": {
+  "prompt": "AIみちしるべの記事のうち、不動産に関する記事を公開日つきで一覧にしてください。",
+  "server": "scripts/experiments/mcp-codex/server-exp.ts",
+  "articles": "2026-10-26 snapshot, 32 articles",
+  "reSlugs": [
+   "chatgpt-real-estate",
+   "ai-property-description",
+   "real-estate-inquiry-reply",
+   "tenant-notice-ai",
+   "rental-management-ai"
+  ],
+  "codex": "codex-cli 0.163.0",
+  "node": "v24.22.1",
+  "sdk": "@modelcontextprotocol/server 2.4.0, zod 4.6.7"
+ }
+}

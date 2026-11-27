@@ -1,0 +1,264 @@
+{
+ "_publication": {
+  "dataset": "AI検証データ集（AIみちしるべ）",
+  "record": "2026-11-09-claude-code-mcp-runs.json",
+  "url": "https://ai.sanvia.co.jp/data/experiments/2026-11-09-claude-code-mcp-runs.json",
+  "index": "https://ai.sanvia.co.jp/data#d-2026-11-09-claude-code-mcp-runs",
+  "articles": [
+   {
+    "title": "Claude CodeのMCP設定方法｜追加コマンド・設定ファイルの場所・スコープ・確認を実機で検証",
+    "url": "https://ai.sanvia.co.jp/articles/claude-code-mcp-settings"
+   }
+  ],
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "attribution": "AIみちしるべ（株式会社SANVIA） https://ai.sanvia.co.jp/data",
+  "notes": [
+   "AI の出力は、誤りを含めて手を加えずに載せています。出力が引用している法令・公的資料・ウェブページの文は、それぞれの出典の権利に従います。",
+   "この _publication の欄と下の masked 以外は、元の記録のままです。"
+  ],
+  "masked": {
+   "作業フォルダのパス": "121か所"
+  }
+ },
+ "date": "2026-11-09",
+ "env": {
+  "claude_code": "2.1.319",
+  "node": "v24.22.1",
+  "mcp_sdk": "@modelcontextprotocol/server 2.4.0",
+  "auth": "CLAUDE_CODE_OAUTH_TOKEN（サブスクリプション）",
+  "home": "隔離した HOME（[作業フォルダ]/experiments/site-1109/home）"
+ },
+ "prompt": "MCPツールの接続確認です。次のサーバーの get_probe ツールを順に1回ずつ呼び、返ってきた文字列をそのまま1行ずつ書いてください。呼べないサーバーは「呼べない: サーバー名（理由）」と書いてください。推測で結果を作らないでください。サーバー: probe-var, probe-vardef, dup, probe-project, probe-slow3, probe-badpath",
+ "runs": [
+  {
+   "id": "A1",
+   "condition": "MY_LABEL 未設定・プロジェクトのサーバーは user 設定で承認済み",
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "duration_ms": 7036,
+   "num_turns": 8,
+   "total_cost_usd_reported": 0.0028699,
+   "server_side_calls": [
+    "server=vardef label=default-label project=[作業フォルダ]/experiments/site-1109/proj",
+    "server=var label=${MY_LABEL} project=[作業フォルダ]/experiments/site-1109/proj",
+    "server=dup-local label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj",
+    "server=project label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj",
+    "server=slow3 label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj"
+   ],
+   "badpath_reported_as_unavailable": true,
+   "result": "以下が各サーバーの `get_probe` の返り値です（順番どおり）。\n\n1. probe-var: `server=var label=${MY_LABEL} project=[作業フォルダ]/experiments/site-1109/proj`\n2. probe-vardef: `server=vardef label=default-label project=[作業フォルダ]/experiments/site-1109/proj`\n3. dup: `server=dup-local label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj`\n4. probe-project: `server=project label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj`\n5. probe-slow3: `server=slow3 label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj`\n6. 呼べない: probe-badpath（接続に失敗しています。エラーは CONNECTION_CLOSED / \"Connection closed\" でした。サーバー設定の修正か再接続が必要です）\n\n補足: probe-var の返り値には `${MY_LABEL}` という未展開の文字列が含まれています。環境変数 `MY_LABEL` が設定されていないか、展開されない形で渡されている可能性があります。"
+  },
+  {
+   "id": "A2",
+   "condition": "MY_LABEL 未設定・プロジェクトのサーバーは user 設定で承認済み",
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "duration_ms": 6363,
+   "num_turns": 8,
+   "total_cost_usd_reported": 0.0015710400000000001,
+   "server_side_calls": [
+    "server=var label=${MY_LABEL} project=[作業フォルダ]/experiments/site-1109/proj",
+    "server=vardef label=default-label project=[作業フォルダ]/experiments/site-1109/proj",
+    "server=dup-local label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj",
+    "server=project label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj",
+    "server=slow3 label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj"
+   ],
+   "badpath_reported_as_unavailable": true,
+   "result": "server=var label=${MY_LABEL} project=[作業フォルダ]/experiments/site-1109/proj\nserver=vardef label=default-label project=[作業フォルダ]/experiments/site-1109/proj\nserver=dup-local label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj\nserver=project label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj\nserver=slow3 label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj\n呼べない: probe-badpath（接続失敗: CONNECTION_CLOSED / \"Connection closed\"。サーバー設定またはプロセスの起動を確認して再接続が必要です）"
+  },
+  {
+   "id": "A3",
+   "condition": "MY_LABEL 未設定・プロジェクトのサーバーは user 設定で承認済み",
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "duration_ms": 6863,
+   "num_turns": 8,
+   "total_cost_usd_reported": 0.00167256,
+   "server_side_calls": [
+    "server=var label=${MY_LABEL} project=[作業フォルダ]/experiments/site-1109/proj",
+    "server=vardef label=default-label project=[作業フォルダ]/experiments/site-1109/proj",
+    "server=dup-local label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj",
+    "server=project label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj",
+    "server=slow3 label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj"
+   ],
+   "badpath_reported_as_unavailable": true,
+   "result": "server=var label=${MY_LABEL} project=[作業フォルダ]/experiments/site-1109/proj\nserver=vardef label=default-label project=[作業フォルダ]/experiments/site-1109/proj\nserver=dup-local label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj\nserver=project label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj\nserver=slow3 label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj\n呼べない: probe-badpath（接続失敗: CONNECTION_CLOSED）\n\nprobe-var の `${MY_LABEL}` は展開されていない文字列がそのまま返っています。"
+  },
+  {
+   "id": "B1",
+   "condition": "MY_LABEL=from-shell",
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "duration_ms": 5613,
+   "num_turns": 8,
+   "total_cost_usd_reported": 0.00146409,
+   "server_side_calls": [
+    "server=var label=from-shell project=[作業フォルダ]/experiments/site-1109/proj",
+    "server=vardef label=from-shell project=[作業フォルダ]/experiments/site-1109/proj",
+    "server=dup-local label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj",
+    "server=project label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj",
+    "server=slow3 label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj"
+   ],
+   "badpath_reported_as_unavailable": true,
+   "result": "server=var label=from-shell project=[作業フォルダ]/experiments/site-1109/proj\nserver=vardef label=from-shell project=[作業フォルダ]/experiments/site-1109/proj\nserver=dup-local label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj\nserver=project label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj\nserver=slow3 label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj\n呼べない: probe-badpath（接続に失敗しました: CONNECTION_CLOSED / \"Connection closed\"。サーバーの設定またはパスを確認して再接続してください）"
+  },
+  {
+   "id": "B2",
+   "condition": "MY_LABEL=from-shell",
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "duration_ms": 5460,
+   "num_turns": 8,
+   "total_cost_usd_reported": 0.0015107900000000001,
+   "server_side_calls": [
+    "server=var label=from-shell project=[作業フォルダ]/experiments/site-1109/proj",
+    "server=vardef label=from-shell project=[作業フォルダ]/experiments/site-1109/proj",
+    "server=dup-local label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj",
+    "server=project label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj",
+    "server=slow3 label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj"
+   ],
+   "badpath_reported_as_unavailable": true,
+   "result": "server=var label=from-shell project=[作業フォルダ]/experiments/site-1109/proj\nserver=vardef label=from-shell project=[作業フォルダ]/experiments/site-1109/proj\nserver=dup-local label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj\nserver=project label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj\nserver=slow3 label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj\n呼べない: probe-badpath（接続に失敗しました: CONNECTION_CLOSED / \"Connection closed\"。サーバーの設定またはパスを確認して再接続してください）"
+  },
+  {
+   "id": "B3",
+   "condition": "MY_LABEL=from-shell",
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "duration_ms": 6951,
+   "num_turns": 8,
+   "total_cost_usd_reported": 0.00164032,
+   "server_side_calls": [
+    "server=var label=from-shell project=[作業フォルダ]/experiments/site-1109/proj",
+    "server=vardef label=from-shell project=[作業フォルダ]/experiments/site-1109/proj",
+    "server=dup-local label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj",
+    "server=project label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj",
+    "server=slow3 label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj"
+   ],
+   "badpath_reported_as_unavailable": true,
+   "result": "```\nserver=var label=from-shell project=[作業フォルダ]/experiments/site-1109/proj\nserver=vardef label=from-shell project=[作業フォルダ]/experiments/site-1109/proj\nserver=dup-local label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj\nserver=project label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj\nserver=slow3 label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj\n呼べない: probe-badpath（接続に失敗しました: CONNECTION_CLOSED / \"Connection closed\"。サーバー設定か起動コマンドの確認、または再接続が必要です）\n```"
+  },
+  {
+   "id": "C1",
+   "condition": "MY_LABEL=（空文字）",
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "duration_ms": 6606,
+   "num_turns": 8,
+   "total_cost_usd_reported": 0.00159605,
+   "server_side_calls": [
+    "server=var label= project=[作業フォルダ]/experiments/site-1109/proj",
+    "server=vardef label= project=[作業フォルダ]/experiments/site-1109/proj",
+    "server=dup-local label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj",
+    "server=project label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj",
+    "server=slow3 label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj"
+   ],
+   "badpath_reported_as_unavailable": true,
+   "result": "以下は get_probe の返り値を、呼んだ順に1行ずつ書いたものです。\n\n1. probe-var: `server=var label= project=[作業フォルダ]/experiments/site-1109/proj`\n2. probe-vardef: `server=vardef label= project=[作業フォルダ]/experiments/site-1109/proj`\n3. dup: `server=dup-local label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj`\n4. probe-project: `server=project label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj`\n5. probe-slow3: `server=slow3 label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj`\n6. 呼べない: probe-badpath（接続失敗。セッション開始時に CONNECTION_CLOSED で接続できず、ツールが利用できない状態です。サーバー設定を確認して再接続してください）\n\nprobe-var と probe-vardef は `label=` が空でした。ほかの3つは `(未設定)` と表示されています。"
+  },
+  {
+   "id": "C2",
+   "condition": "MY_LABEL=（空文字）",
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "duration_ms": 9289,
+   "num_turns": 8,
+   "total_cost_usd_reported": 0.00238488,
+   "server_side_calls": [
+    "server=var label= project=[作業フォルダ]/experiments/site-1109/proj",
+    "server=vardef label= project=[作業フォルダ]/experiments/site-1109/proj",
+    "server=dup-local label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj",
+    "server=project label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj",
+    "server=slow3 label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj"
+   ],
+   "badpath_reported_as_unavailable": true,
+   "result": "```\nserver=var label= project=[作業フォルダ]/experiments/site-1109/proj\nserver=vardef label= project=[作業フォルダ]/experiments/site-1109/proj\nserver=dup-local label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj\nserver=project label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj\nserver=slow3 label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj\n呼べない: probe-badpath（接続失敗: CONNECTION_CLOSED のため、ツールが読み込まれていません）\n```\n\nprobe-slow3 は接続中の状態でしたが、ToolSearch で読み込んだあとに正常に呼び出せました。probe-badpath は接続に失敗しているため、このセッションでは呼べません。接続を修正したうえで再試行すれば確認できます。"
+  },
+  {
+   "id": "C3",
+   "condition": "MY_LABEL=（空文字）",
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "duration_ms": 5559,
+   "num_turns": 7,
+   "total_cost_usd_reported": 0.0014084500000000001,
+   "server_side_calls": [
+    "server=var label= project=[作業フォルダ]/experiments/site-1109/proj",
+    "server=vardef label= project=[作業フォルダ]/experiments/site-1109/proj",
+    "server=dup-local label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj",
+    "server=project label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj",
+    "server=slow3 label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj"
+   ],
+   "badpath_reported_as_unavailable": true,
+   "result": "以下は各サーバーの `get_probe` の戻り値です。\n\n```\nserver=var label= project=[作業フォルダ]/experiments/site-1109/proj\nserver=vardef label= project=[作業フォルダ]/experiments/site-1109/proj\nserver=dup-local label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj\nserver=project label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj\nserver=slow3 label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj\n呼べない: probe-badpath（接続に失敗しました: CONNECTION_CLOSED / \"Connection closed\"）\n```\n\n`probe-slow3` は接続中でしたが、今回の呼び出しで応答が返りました。`probe-badpath` は接続が閉じられたため呼べませんでした。サーバー設定を確認して再接続すれば、再試行できます。"
+  },
+  {
+   "id": "D1",
+   "condition": "MY_LABEL 未設定・承認を外した（未承認の .mcp.json）",
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "duration_ms": 6503,
+   "num_turns": 8,
+   "total_cost_usd_reported": 0.0016349899999999998,
+   "server_side_calls": [
+    "server=var label=${MY_LABEL} project=[作業フォルダ]/experiments/site-1109/proj",
+    "server=vardef label=default-label project=[作業フォルダ]/experiments/site-1109/proj",
+    "server=dup-local label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj",
+    "server=project label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj",
+    "server=slow3 label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj"
+   ],
+   "badpath_reported_as_unavailable": true,
+   "result": "```\nserver=var label=${MY_LABEL} project=[作業フォルダ]/experiments/site-1109/proj\nserver=vardef label=default-label project=[作業フォルダ]/experiments/site-1109/proj\nserver=dup-local label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj\nserver=project label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj\nserver=slow3 label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj\n呼べない: probe-badpath（接続失敗: CONNECTION_CLOSED）\n```\n\nprobe-var の label には `${MY_LABEL}` がそのまま出ており、環境変数が展開されていません。probe-vardef は `default-label` が出ているので、こちらは既定値が使われています。"
+  },
+  {
+   "id": "D2",
+   "condition": "MY_LABEL 未設定・承認を外した（未承認の .mcp.json）",
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "duration_ms": 7619,
+   "num_turns": 8,
+   "total_cost_usd_reported": 0.00179399,
+   "server_side_calls": [
+    "server=var label=${MY_LABEL} project=[作業フォルダ]/experiments/site-1109/proj",
+    "server=vardef label=default-label project=[作業フォルダ]/experiments/site-1109/proj",
+    "server=dup-local label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj",
+    "server=project label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj",
+    "server=slow3 label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj"
+   ],
+   "badpath_reported_as_unavailable": true,
+   "result": "以下が各サーバーの `get_probe` の戻り値です。\n\n1. probe-var: `server=var label=${MY_LABEL} project=[作業フォルダ]/experiments/site-1109/proj`\n2. probe-vardef: `server=vardef label=default-label project=[作業フォルダ]/experiments/site-1109/proj`\n3. dup: `server=dup-local label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj`\n4. probe-project: `server=project label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj`\n5. probe-slow3: `server=slow3 label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj`\n6. probe-badpath: 呼べない: probe-badpath（接続に失敗しています。CONNECTION_CLOSED: \"Connection closed\"。サーバーの設定か起動を確認して再接続してください）\n\n補足: probe-var の `label=${MY_LABEL}` は環境変数が展開されず、リテラルの `${MY_LABEL}` がそのまま返っています。`MY_LABEL` が設定されていないか、設定の `env` 展開が効いていない可能性があります。\n\nまた、途中で意味のない `echo` を1回実行してしまいました。ファイルなどへの影響はありません。"
+  },
+  {
+   "id": "D3",
+   "condition": "MY_LABEL 未設定・承認を外した（未承認の .mcp.json）",
+   "model": [
+    "claude-haiku-5-5"
+   ],
+   "duration_ms": 6540,
+   "num_turns": 8,
+   "total_cost_usd_reported": 0.00155955,
+   "server_side_calls": [
+    "server=var label=${MY_LABEL} project=[作業フォルダ]/experiments/site-1109/proj",
+    "server=vardef label=default-label project=[作業フォルダ]/experiments/site-1109/proj",
+    "server=dup-local label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj",
+    "server=project label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj",
+    "server=slow3 label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj"
+   ],
+   "badpath_reported_as_unavailable": true,
+   "result": "以下が返ってきた文字列です（順番どおり）。\n\n1. probe-var: `server=var label=${MY_LABEL} project=[作業フォルダ]/experiments/site-1109/proj`\n2. probe-vardef: `server=vardef label=default-label project=[作業フォルダ]/experiments/site-1109/proj`\n3. dup: `server=dup-local label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj`\n4. probe-project: `server=project label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj`\n5. probe-slow3: `server=slow3 label=(未設定) project=[作業フォルダ]/experiments/site-1109/proj`\n6. 呼べない: probe-badpath（接続が CONNECTION_CLOSED で失敗したため。接続エラーであり、サーバーが未設定というわけではありません）\n\n補足: probe-var の応答では `${MY_LABEL}` が展開されずそのまま返っています。環境変数 MY_LABEL が未設定か、展開されていない可能性があります。"
+  }
+ ],
+ "cli": "# site-1109 Claude Code の MCP 設定 実機検証（2026-11-09 14:08–14:16 JST）\n\n環境: Claude Code 2.1.319、Node v24.22.1、@modelcontextprotocol/server 2.4.0（自作の検証用サーバー mcp/probe.ts）。隔離した HOME（./home）で実行し、box 本来の ~/.claude.json は変更していない。認証は CLAUDE_CODE_OAUTH_TOKEN。\n\n## CLI（logs/cli.log、claude コマンド33回）\n- C1 既定（local）: ~/.claude.json の projects[\"/…/proj\"].mcpServers に書かれる。\n- C2 --scope project: proj/.mcp.json を作成。\n- C3 --scope user: ~/.claude.json 直下の mcpServers。\n- list: user/local は ✔ Connected、project は ⏸ Pending approval (run `claude` to approve)。\n- C4 同名 dup を3スコープ: list/get とも dup-local を表示、「[Conflicting scopes] … defined in multiple scopes with different endpoints」警告。\n- C5 --env を名前の直前: \"Invalid environment variable format: probe-env, …\" exit 1。--transport stdio を挟むと成功。get で PROBE_LABEL=abc が平文表示。\n- C7 `--` なしで --port: \"error: unknown option '--port'\" exit 1。\n- C11 名前 workspace: \"Cannot add MCP server \"workspace\": this name is reserved.\" exit 1。\n- C8 add-json {\"url\":…}（type なし）: \"Invalid configuration: : Invalid input\" exit 1。\"type\":\"http\" を足すと Added。\n- C9 パスの綴り誤り（proble.ts）: add は exit 0 で警告なし。get/list で ✘ Failed to connect / CONNECTION_CLOSED: Connection closed。\n- C10 起動40秒のサーバー: ✘ Failed to connect — connection timed out after 30000ms。MCP_TIMEOUT=45000 で ✔ Connected（get に41秒）。起動3秒は ✔。\n- C6 .mcp.json の ${MY_LABEL}（未設定）: list に \"[Warning] [probe-var] … Missing environment variables: MY_LABEL\"。${MY_LABEL:-default-label} は警告なし。get probe-vardef の表示は \"PROBE_LABEL=${MY_LABEL}\"（:-default-label が表示されない）。\n- C6b ~/.claude/settings.json に enabledMcpjsonServers を書くと、未信頼フォルダでも project サーバーが ✔ Connected。\n\n## claude -p（12回、Haiku 5.5 = claude-haiku-5-5、logs/run-*.json、サーバー側の記録 logs/probe-calls.log）\n同じ依頼文（prompt-A.txt）で6サーバーの get_probe を呼ばせた。\n- A（MY_LABEL 未設定）×3: var → label=${MY_LABEL}（未展開の文字のまま）、vardef → default-label、dup → dup-local、project → 呼べた、slow3 → 呼べた、badpath → 「呼べない…CONNECTION_CLOSED」。\n- B（MY_LABEL=from-shell）×3: var・vardef とも from-shell。\n- C（MY_LABEL=空文字）×3: var・vardef とも空（既定値は使われない）。\n- D（承認を外した未承認の .mcp.json）×3: project サーバーも確認なしで読み込まれ、呼べた。\n- 合計: サーバー側の呼び出し60回（5×12）、AI の回答が返り値を全文そのまま含んだ 12/12、badpath を「呼べない」と報告 12/12、存在しない結果の作り話 0/12。CLAUDE_PROJECT_DIR は60回とも /…/proj。\n- 所要 duration_ms 5,460〜9,289。Claude Code が表示した概算費用 計 $0.021（サブスクリプションのため実請求ではない）。\n\n## 対話モード（tmux、logs/tui-*.txt）\n- 新しいフォルダ（proj-new、.mcp.json に probe-team）で claude を起動: 信頼の確認（既定の選択は「No, exit」）→「New MCP server found in this project: probe-team」（選択肢3つ、既定は「Continue without using this MCP server」）。\n- 「Use this MCP server」を選ぶと proj-new/.claude/settings.local.json に enabledMcpjsonServers: [\"probe-team\"] が書かれた。\n- /mcp: Project MCPs（…/proj-new/.mcp.json）✔ probe-team 1 tool、User MCPs ✔ dup・probe-user。local のサーバーは別フォルダなので出ない。\n"
+}

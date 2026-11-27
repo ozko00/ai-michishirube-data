@@ -1,0 +1,248 @@
+{
+ "_publication": {
+  "dataset": "AI検証データ集（AIみちしるべ）",
+  "record": "2026-10-19-cc-run-costs.json",
+  "url": "https://ai.sanvia.co.jp/data/experiments/2026-10-19-cc-run-costs.json",
+  "index": "https://ai.sanvia.co.jp/data#d-2026-10-19-cc-run-costs",
+  "articles": [
+   {
+    "title": "Claude Code（クロードコード）の料金｜Pro・Max・Ultra・Team・APIの違いと実測コスト",
+    "url": "https://ai.sanvia.co.jp/articles/claude-code-pricing"
+   }
+  ],
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "attribution": "AIみちしるべ（株式会社SANVIA） https://ai.sanvia.co.jp/data",
+  "notes": [
+   "AI の出力は、誤りを含めて手を加えずに載せています。出力が引用している法令・公的資料・ウェブページの文は、それぞれの出典の権利に従います。",
+   "この _publication の欄と下の masked 以外は、元の記録のままです。"
+  ],
+  "masked": {
+   "作業フォルダのパス": "6か所"
+  }
+ },
+ "dataset": "claude-code-headless-run-costs",
+ "description": "当サイトの自動運用で実際に走らせた headless Claude Code 実行の、結果行（type:\"result\"）の数値だけを集計したもの。total_cost_usd は Claude Code が API のリスト価格から算出する推定額で、サブスクの請求額ではない。",
+ "captured_date": "2026-10-19",
+ "source_logs_dir": "[作業フォルダ]",
+ "note_total_cost_usd": "Claude Code はトークン数にリスト価格を掛けてローカルで概算する（公式ドキュメント「Manage costs effectively」）。Pro/Max サブスクでは使用枠（5時間・週次）に対して消費され、ドル請求されない。ここでの金額は API 換算の推定額。",
+ "pricing_rates_reference": "docs/keyword-research/2026-10-19.md に、platform.claude.com の公式表示価格（2026-10-19 取得）を記載。",
+ "skipped_logs": [
+  {
+   "file": "cc_article_1019.jsonl",
+   "reason": "result 行なし（実行中など）"
+  }
+ ],
+ "aggregate": {
+  "runs": 5,
+  "cost_usd": {
+   "min": 6.4017620000000015,
+   "max": 9.232574,
+   "mean": 7.9332896,
+   "median": 8.117595
+  },
+  "cache_read_share_of_input": {
+   "min": 0.9705265679263506,
+   "max": 0.9862518894505876,
+   "mean": 0.9779405523537233
+  },
+  "total_tokens_main": {
+   "min": 6286994,
+   "max": 13384431,
+   "mean": 10220580.6,
+   "median": 10623906
+  },
+  "output_tokens_main": {
+   "min": 49157,
+   "max": 89944
+  }
+ },
+ "runs": [
+  {
+   "run_type": "速報記事",
+   "log_file": "[作業フォルダ]/cc_breaking_deepseek_1018.jsonl",
+   "primary_model": "claude-opus-5",
+   "duration_ms": 2158568,
+   "duration_api_ms": 1194918,
+   "num_turns": 125,
+   "total_cost_usd": 6.9652015,
+   "is_error": false,
+   "usage_main": {
+    "input_fresh": 4092,
+    "cache_write": 288775,
+    "cache_read": 13013558,
+    "output": 78006,
+    "input_side_total": 13306425,
+    "cache_read_share_of_input": 0.9779905571932356,
+    "total_tokens": 13384431
+   },
+   "model_usage": [
+    {
+     "model": "claude-opus-5",
+     "input": 4094,
+     "cache_write": 288775,
+     "cache_read": 13182535,
+     "output": 83054,
+     "cost_usd": 6.945502500000001,
+     "web_search_requests": 0
+    },
+    {
+     "model": "claude-haiku-4-5-20251001",
+     "input": 16104,
+     "cache_write": 0,
+     "cache_read": 0,
+     "output": 719,
+     "cost_usd": 0.019699,
+     "web_search_requests": 0
+    }
+   ]
+  },
+  {
+   "run_type": "日次改善",
+   "log_file": "[作業フォルダ]/cc_daily_1018.jsonl",
+   "primary_model": "claude-opus-4-8",
+   "duration_ms": 1752481,
+   "duration_api_ms": 894126,
+   "num_turns": 107,
+   "total_cost_usd": 8.117595,
+   "is_error": false,
+   "usage_main": {
+    "input_fresh": 5864,
+    "cache_write": 139379,
+    "cache_read": 10419336,
+    "output": 59327,
+    "input_side_total": 10564579,
+    "cache_read_share_of_input": 0.9862518894505876,
+    "total_tokens": 10623906
+   },
+   "model_usage": [
+    {
+     "model": "claude-opus-4-8",
+     "input": 5864,
+     "cache_write": 139379,
+     "cache_read": 10419336,
+     "output": 59327,
+     "cost_usd": 8.115953,
+     "web_search_requests": 0
+    },
+    {
+     "model": "claude-haiku-4-5-20251001",
+     "input": 1527,
+     "cache_write": 0,
+     "cache_read": 0,
+     "output": 23,
+     "cost_usd": 0.001642,
+     "web_search_requests": 0
+    }
+   ]
+  },
+  {
+   "run_type": "日次改善",
+   "log_file": "[作業フォルダ]/cc_daily_1019.jsonl",
+   "primary_model": "claude-opus-4-8",
+   "duration_ms": 1803185,
+   "duration_api_ms": 912809,
+   "num_turns": 82,
+   "total_cost_usd": 6.4017620000000015,
+   "is_error": false,
+   "usage_main": {
+    "input_fresh": 4150,
+    "cache_write": 179436,
+    "cache_read": 6045278,
+    "output": 58130,
+    "input_side_total": 6228864,
+    "cache_read_share_of_input": 0.9705265679263506,
+    "total_tokens": 6286994
+   },
+   "model_usage": [
+    {
+     "model": "claude-opus-4-8",
+     "input": 4150,
+     "cache_write": 179436,
+     "cache_read": 6045278,
+     "output": 58130,
+     "cost_usd": 6.290999000000001,
+     "web_search_requests": 0
+    },
+    {
+     "model": "claude-haiku-4-5-20251001",
+     "input": 58503,
+     "cache_write": 0,
+     "cache_read": 0,
+     "output": 2452,
+     "cost_usd": 0.110763,
+     "web_search_requests": 4
+    }
+   ]
+  },
+  {
+   "run_type": "note記事",
+   "log_file": "[作業フォルダ]/cc_note_1019.jsonl",
+   "primary_model": "claude-opus-4-8",
+   "duration_ms": 2029193,
+   "duration_api_ms": 1261824,
+   "num_turns": 93,
+   "total_cost_usd": 9.232574,
+   "is_error": false,
+   "usage_main": {
+    "input_fresh": 5312,
+    "cache_write": 212409,
+    "cache_read": 9654422,
+    "output": 89944,
+    "input_side_total": 9872143,
+    "cache_read_share_of_input": 0.9779459231901321,
+    "total_tokens": 9962087
+   },
+   "model_usage": [
+    {
+     "model": "claude-opus-4-8",
+     "input": 5312,
+     "cache_write": 212409,
+     "cache_read": 9654422,
+     "output": 89944,
+     "cost_usd": 9.226461,
+     "web_search_requests": 0
+    },
+    {
+     "model": "claude-haiku-4-5-20251001",
+     "input": 5988,
+     "cache_write": 0,
+     "cache_read": 0,
+     "output": 25,
+     "cost_usd": 0.006113,
+     "web_search_requests": 0
+    }
+   ]
+  },
+  {
+   "run_type": "note記事（修正）",
+   "log_file": "[作業フォルダ]/cc_note_1019_fix1.jsonl",
+   "primary_model": "claude-opus-4-8",
+   "duration_ms": 687485,
+   "duration_api_ms": 647187,
+   "num_turns": 49,
+   "total_cost_usd": 8.949315499999999,
+   "is_error": false,
+   "usage_main": {
+    "input_fresh": 7604,
+    "cache_write": 240843,
+    "cache_read": 10547881,
+    "output": 49157,
+    "input_side_total": 10796328,
+    "cache_read_share_of_input": 0.976987824008311,
+    "total_tokens": 10845485
+   },
+   "model_usage": [
+    {
+     "model": "claude-opus-4-8",
+     "input": 7604,
+     "cache_write": 240843,
+     "cache_read": 10547881,
+     "output": 49157,
+     "cost_usd": 8.949315499999999,
+     "web_search_requests": 0
+    }
+   ]
+  }
+ ]
+}
