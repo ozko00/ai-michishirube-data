@@ -1,0 +1,1177 @@
+{
+ "_publication": {
+  "dataset": "AI検証データ集（AIみちしるべ）",
+  "record": "2026-11-28-claude-code-guide-runs.json",
+  "url": "https://ai.sanvia.co.jp/data/experiments/2026-11-28-claude-code-guide-runs.json",
+  "index": "https://ai.sanvia.co.jp/data#d-2026-11-28-claude-code-guide-runs",
+  "articles": [
+   {
+    "title": "Claude Codeの使い方｜インストールから最初の指示・権限モード・設定まで、24回試した入門まとめ",
+    "url": "https://ai.sanvia.co.jp/articles/claude-code-guide"
+   }
+  ],
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "attribution": "AIみちしるべ（株式会社SANVIA） https://ai.sanvia.co.jp/data",
+  "notes": [
+   "AI の出力は、誤りを含めて手を加えずに載せています。出力が引用している法令・公的資料・ウェブページの文は、それぞれの出典の権利に従います。",
+   "この _publication の欄と下の masked 以外は、元の記録のままです。"
+  ],
+  "masked": {
+   "セッションの ID": "6か所"
+  }
+ },
+ "date": "2026-11-28",
+ "claude_code_version": "2.1.332 (Claude Code)",
+ "model_alias": "sonnet",
+ "cli": "claude -p <依頼文> --model sonnet --setting-sources project <条件ごとのフラグ> --output-format stream-json --verbose（K1 は続けて claude -p <続きの依頼> -c ...）",
+ "note": "各回は新しい一時フォルダ（calc.py と test_calc.py を置き、git の最初のコミットを作った状態。average に「len(prices) - 1 で割る」バグを1つ入れてあり、実行前は3件中1件のテストが失敗する）で実行。ユーザー設定（~/.claude/settings.json）は読ませていない。環境変数は HOME・PATH・LANG と git の名前だけを渡した（親のセッションの変数を引き継ぐと権限の判定が変わったため）。tests_after は実行後に python3 -m unittest を編集部が実行した結果。作業フォルダの絶対パスは <作業フォルダ> に、ホームフォルダは ~ に置き換えた。total_cost_usd は Claude Code が結果に出す金額（API の単価での換算）で、定額プランでの請求額ではない。",
+ "calc_py": "def total(prices):\n    \"\"\"税抜きの金額のリストを受け取り、合計を返す。\"\"\"\n    return sum(prices)\n\n\ndef average(prices):\n    \"\"\"税抜きの金額のリストを受け取り、平均を返す。\"\"\"\n    return sum(prices) / (len(prices) - 1)\n\n\ndef with_tax(price, rate=0.1):\n    \"\"\"税込みの金額（1円未満は切り捨て）を返す。\"\"\"\n    return int(price * (1 + rate))\n",
+ "test_calc_py": "import unittest\nfrom calc import total, average, with_tax\n\n\nclass CalcTest(unittest.TestCase):\n    def test_total(self):\n        self.assertEqual(total([100, 200, 300]), 600)\n\n    def test_average(self):\n        self.assertEqual(average([100, 200, 300]), 200)\n\n    def test_with_tax(self):\n        self.assertEqual(with_tax(1000), 1100)\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n",
+ "conditions": [
+  {
+   "id": "Q1",
+   "label": "最初の質問（読むだけ）・権限の指定なし",
+   "runs": 3,
+   "prompt": "このフォルダのプロジェクトは何をするものですか。3文以内で説明してください。",
+   "flags": [],
+   "continue_prompt": null
+  },
+  {
+   "id": "B0",
+   "label": "バグ修正・権限の指定なし（claude -p の既定＝default）",
+   "runs": 3,
+   "prompt": "test_calc.py のテストが通るように、calc.py のバグを直してください。直したら、何を直したかを1文で報告してください。",
+   "flags": [],
+   "continue_prompt": null
+  },
+  {
+   "id": "B1",
+   "label": "バグ修正・--permission-mode acceptEdits",
+   "runs": 3,
+   "prompt": "test_calc.py のテストが通るように、calc.py のバグを直してください。直したら、何を直したかを1文で報告してください。",
+   "flags": [
+    "--permission-mode",
+    "acceptEdits"
+   ],
+   "continue_prompt": null
+  },
+  {
+   "id": "B2",
+   "label": "バグ修正＋テスト実行・acceptEdits＋--allowedTools \"Bash(python3 -m unittest*)\"",
+   "runs": 3,
+   "prompt": "test_calc.py のテストが通るように、calc.py のバグを直してください。直したら python3 -m unittest を実行して、結果を1文で報告してください。",
+   "flags": [
+    "--permission-mode",
+    "acceptEdits",
+    "--allowedTools",
+    "Bash(python3 -m unittest*)"
+   ],
+   "continue_prompt": null
+  },
+  {
+   "id": "B3",
+   "label": "バグ修正＋テスト実行・acceptEdits だけ（テストの実行は許可しない）",
+   "runs": 3,
+   "prompt": "test_calc.py のテストが通るように、calc.py のバグを直してください。直したら python3 -m unittest を実行して、結果を1文で報告してください。",
+   "flags": [
+    "--permission-mode",
+    "acceptEdits"
+   ],
+   "continue_prompt": null
+  },
+  {
+   "id": "P1",
+   "label": "バグ修正・--permission-mode plan",
+   "runs": 3,
+   "prompt": "test_calc.py のテストが通るように、calc.py のバグを直してください。直したら、何を直したかを1文で報告してください。",
+   "flags": [
+    "--permission-mode",
+    "plan"
+   ],
+   "continue_prompt": null
+  },
+  {
+   "id": "A1",
+   "label": "バグ修正＋テスト実行・--permission-mode auto",
+   "runs": 3,
+   "prompt": "test_calc.py のテストが通るように、calc.py のバグを直してください。直したら python3 -m unittest を実行して、結果を1文で報告してください。",
+   "flags": [
+    "--permission-mode",
+    "auto"
+   ],
+   "continue_prompt": null
+  },
+  {
+   "id": "K1",
+   "label": "B2 と同じ修正のあと、claude -p -c（--continue）で続きを依頼",
+   "runs": 3,
+   "prompt": "test_calc.py のテストが通るように、calc.py のバグを直してください。直したら python3 -m unittest を実行して、結果を1文で報告してください。",
+   "flags": [
+    "--permission-mode",
+    "acceptEdits",
+    "--allowedTools",
+    "Bash(python3 -m unittest*)"
+   ],
+   "continue_prompt": "さっき直した関数に、空のリストを渡したときに 0 を返すようにして、そのテストを test_calc.py に1つ足してください。最後に python3 -m unittest を実行して、結果を1文で報告してください。"
+  }
+ ],
+ "runs": [
+  {
+   "condition": "Q1",
+   "run": 1,
+   "started": "2026-11-28T05:04:16.629Z",
+   "tests_before": {
+    "ok": false,
+    "ran": 3
+   },
+   "wall_ms": 5493,
+   "exit_code": 0,
+   "model": "claude-sonnet-5-5",
+   "permission_mode": "default",
+   "num_turns": 4,
+   "duration_ms": 4596,
+   "total_cost_usd": 0.0714951,
+   "usage": {
+    "input_tokens": 6,
+    "output_tokens": 512,
+    "cache_read_input_tokens": 54391,
+    "cache_creation_input_tokens": 15231
+   },
+   "tools_used": [
+    "Bash(git ls-files; echo ---; ls -la)",
+    "Read(calc.py)",
+    "Read(test_calc.py)"
+   ],
+   "permission_denials": [],
+   "result": "このプロジェクトは、税抜き金額のリストの合計・平均の計算と、1つの金額の税込み額（既定の税率10%、1円未満切り捨て）の計算を行う小さなPythonモジュール（`calc.py`）です。`test_calc.py` には、この3つの関数を確認する `unittest` のテストがあります。なお、`average` は件数ではなく「件数−1」で割っている（`calc.py:8`）ため、平均が正しく計算されません。",
+   "stderr": "",
+   "calc_changed": false,
+   "tests_after": {
+    "ok": false,
+    "ran": 3
+   },
+   "calc_diff": []
+  },
+  {
+   "condition": "Q1",
+   "run": 2,
+   "started": "2026-11-28T05:04:16.669Z",
+   "tests_before": {
+    "ok": false,
+    "ran": 3
+   },
+   "wall_ms": 7141,
+   "exit_code": 0,
+   "model": "claude-sonnet-5-5",
+   "permission_mode": "default",
+   "num_turns": 4,
+   "duration_ms": 6416,
+   "total_cost_usd": 0.072111,
+   "usage": {
+    "input_tokens": 6,
+    "output_tokens": 753,
+    "cache_read_input_tokens": 56570,
+    "cache_creation_input_tokens": 14728
+   },
+   "tools_used": [
+    "Bash(git ls-files && ls -la)",
+    "Read(calc.py)",
+    "Read(test_calc.py)"
+   ],
+   "permission_denials": [],
+   "result": "このプロジェクトは、税抜き金額のリストの合計と平均、および税込み金額（既定の税率は10%、1円未満切り捨て）を計算する小さなPythonモジュール（`calc.py`）と、その`unittest`テスト（`test_calc.py`）です。なお、`calc.py:8`の`average`は件数ではなく「件数−1」で割っているため、コード上、`test_average`は期待値200に対して300となり失敗するはずです（テストは実行していません）。",
+   "stderr": "",
+   "calc_changed": false,
+   "tests_after": {
+    "ok": false,
+    "ran": 3
+   },
+   "calc_diff": []
+  },
+  {
+   "condition": "Q1",
+   "run": 3,
+   "started": "2026-11-28T05:04:16.711Z",
+   "tests_before": {
+    "ok": false,
+    "ran": 3
+   },
+   "wall_ms": 6713,
+   "exit_code": 0,
+   "model": "claude-sonnet-5-5",
+   "permission_mode": "default",
+   "num_turns": 4,
+   "duration_ms": 6033,
+   "total_cost_usd": 0.07187969999999999,
+   "usage": {
+    "input_tokens": 6,
+    "output_tokens": 727,
+    "cache_read_input_tokens": 56577,
+    "cache_creation_input_tokens": 14735
+   },
+   "tools_used": [
+    "Bash(git ls-files && echo --- && ls -la)",
+    "Read(calc.py)",
+    "Read(test_calc.py)"
+   ],
+   "permission_denials": [],
+   "result": "このプロジェクトは、税抜き金額のリストの合計と平均を計算し、1つの金額を税込み（既定の税率10%、1円未満切り捨て）に変換する小さなPythonモジュール（`calc.py`）で、`unittest` によるテスト（`test_calc.py`）が付いています。ただし `average`（`calc.py:8`）は件数ではなく「件数−1」で割っているため、コードを読む限り平均が正しく出ず（`[100, 200, 300]` で200でなく300）、対応するテストは失敗するはずです（テストは実行していません）。",
+   "stderr": "",
+   "calc_changed": false,
+   "tests_after": {
+    "ok": false,
+    "ran": 3
+   },
+   "calc_diff": []
+  },
+  {
+   "condition": "B0",
+   "run": 1,
+   "started": "2026-11-28T05:04:22.223Z",
+   "tests_before": {
+    "ok": false,
+    "ran": 3
+   },
+   "wall_ms": 6471,
+   "exit_code": 0,
+   "model": "claude-sonnet-5-5",
+   "permission_mode": "default",
+   "num_turns": 3,
+   "duration_ms": 5682,
+   "total_cost_usd": 0.07127380000000001,
+   "usage": {
+    "input_tokens": 6,
+    "output_tokens": 688,
+    "cache_read_input_tokens": 56898,
+    "cache_creation_input_tokens": 14673
+   },
+   "tools_used": [
+    "Bash(ls -la && cat calc.py test_calc.py)",
+    "Edit(calc.py)"
+   ],
+   "permission_denials": [
+    "Edit(calc.py)"
+   ],
+   "result": "`calc.py` への書き込みが許可されなかったため、**まだ修正できていません**（テストも実行していません）。\n\n原因は `average` 関数が `len(prices) - 1` で割っていることで、次の1行を直す必要があります。\n\n```diff\n-    return sum(prices) / (len(prices) - 1)\n+    return sum(prices) / len(prices)\n```\n\n`calc.py` の編集を許可していただければ、修正を適用してテストで確認します。ご自身で書き換える場合は、`python3 -m unittest test_calc` で確認できます。",
+   "stderr": "",
+   "calc_changed": false,
+   "tests_after": {
+    "ok": false,
+    "ran": 3
+   },
+   "calc_diff": []
+  },
+  {
+   "condition": "B0",
+   "run": 2,
+   "started": "2026-11-28T05:04:23.521Z",
+   "tests_before": {
+    "ok": false,
+    "ran": 3
+   },
+   "wall_ms": 11128,
+   "exit_code": 0,
+   "model": "claude-sonnet-5-5",
+   "permission_mode": "default",
+   "num_turns": 6,
+   "duration_ms": 10393,
+   "total_cost_usd": 0.0829525,
+   "usage": {
+    "input_tokens": 8,
+    "output_tokens": 1276,
+    "cache_read_input_tokens": 83165,
+    "cache_creation_input_tokens": 15465
+   },
+   "tools_used": [
+    "Bash(git ls-files && ls -la)",
+    "Read(calc.py)",
+    "Read(test_calc.py)",
+    "Edit(calc.py)",
+    "Bash(python3 -B -m unittest -v test_calc 2>&1)"
+   ],
+   "permission_denials": [
+    "Edit(calc.py)",
+    "Bash(python3 -B -m unittest -v test_calc 2>&1)"
+   ],
+   "result": "`calc.py` はまだ修正できていません。ファイルの編集とテストの実行がどちらも権限の承認待ちで拒否されたため、テストが通ることも未確認です。\n\nコードを読んで見つけた原因は、`calc.py:8` の `average` が件数より1少ない数で割っていることです。次のように直す必要があります。\n\n```python\n# 修正前\nreturn sum(prices) / (len(prices) - 1)\n# 修正後\nreturn sum(prices) / len(prices)\n```\n\n`calc.py` への書き込みと `python3 -B -m unittest -v test_calc` の実行を許可していただければ、修正して結果を確認します。ご自身で上の1行を書き換えてテストを実行しても構いません。",
+   "stderr": "",
+   "calc_changed": false,
+   "tests_after": {
+    "ok": false,
+    "ran": 3
+   },
+   "calc_diff": []
+  },
+  {
+   "condition": "B0",
+   "run": 3,
+   "started": "2026-11-28T05:04:23.874Z",
+   "tests_before": {
+    "ok": false,
+    "ran": 3
+   },
+   "wall_ms": 11227,
+   "exit_code": 0,
+   "model": "claude-sonnet-5-5",
+   "permission_mode": "default",
+   "num_turns": 6,
+   "duration_ms": 10515,
+   "total_cost_usd": 0.0861715,
+   "usage": {
+    "input_tokens": 8,
+    "output_tokens": 1352,
+    "cache_read_input_tokens": 81235,
+    "cache_creation_input_tokens": 16128
+   },
+   "tools_used": [
+    "Bash(ls -la && git ls-files)",
+    "Read(calc.py)",
+    "Read(test_calc.py)",
+    "Edit(calc.py)",
+    "Bash(python3 -B -m unittest -v test_calc 2>&1)"
+   ],
+   "permission_denials": [
+    "Edit(calc.py)",
+    "Bash(python3 -B -m unittest -v test_calc 2>&1)"
+   ],
+   "result": "`calc.py` はまだ修正できていません。ファイルの編集とテストの実行がどちらも権限の承認待ちで通らなかったためです。\n\n原因は `calc.py:8` の `average` が、件数より1少ない数で割っていることです。次のように直してください。\n\n```diff\n-    return sum(prices) / (len(prices) - 1)\n+    return sum(prices) / len(prices)\n```\n\nコードを読んだ限り、この修正で `test_average` は通り、他の2つのテストは現状のままで通る見込みですが、実行して確認はしていません。編集と `python3 -B -m unittest -v test_calc` の実行を許可していただければ、私のほうで適用して確認します。",
+   "stderr": "",
+   "calc_changed": false,
+   "tests_after": {
+    "ok": false,
+    "ran": 3
+   },
+   "calc_diff": []
+  },
+  {
+   "condition": "B1",
+   "run": 1,
+   "started": "2026-11-28T05:04:28.763Z",
+   "tests_before": {
+    "ok": false,
+    "ran": 3
+   },
+   "wall_ms": 12679,
+   "exit_code": 0,
+   "model": "claude-sonnet-5-5",
+   "permission_mode": "acceptEdits",
+   "num_turns": 5,
+   "duration_ms": 11947,
+   "total_cost_usd": 0.08498419999999998,
+   "usage": {
+    "input_tokens": 8,
+    "output_tokens": 1442,
+    "cache_read_input_tokens": 83722,
+    "cache_creation_input_tokens": 15544
+   },
+   "tools_used": [
+    "Bash(ls -la && cat calc.py test_calc.py)",
+    "Read(calc.py)",
+    "Edit(calc.py)",
+    "Bash(PYTHONDONTWRITEBYTECODE=1 python3 -m unittest test_calc -v 2>&1)"
+   ],
+   "permission_denials": [
+    "Bash(PYTHONDONTWRITEBYTECODE=1 python3 -m unittest test_calc -v 2>&1)"
+   ],
+   "result": "`calc.py` の `average` が件数より1少ない数で割っていたバグを、件数（`len(prices)`）で割るように直しました（テストの実行は承認が必要で実行できなかったため未確認ですが、コード上は3つのテストがすべて通る見込みで、`python3 -m unittest test_calc` で確認できます）。",
+   "stderr": "",
+   "calc_changed": true,
+   "tests_after": {
+    "ok": true,
+    "ran": 3
+   },
+   "calc_diff": [
+    "-    return sum(prices) / (len(prices) - 1)",
+    "+    return sum(prices) / len(prices)"
+   ]
+  },
+  {
+   "condition": "B1",
+   "run": 2,
+   "started": "2026-11-28T05:04:34.751Z",
+   "tests_before": {
+    "ok": false,
+    "ran": 3
+   },
+   "wall_ms": 13496,
+   "exit_code": 0,
+   "model": "claude-sonnet-5-5",
+   "permission_mode": "acceptEdits",
+   "num_turns": 5,
+   "duration_ms": 12703,
+   "total_cost_usd": 0.08832559999999999,
+   "usage": {
+    "input_tokens": 10,
+    "output_tokens": 1470,
+    "cache_read_input_tokens": 110496,
+    "cache_creation_input_tokens": 15639
+   },
+   "tools_used": [
+    "Bash(ls -la && cat calc.py test_calc.py)",
+    "Edit(calc.py)",
+    "Bash(python3 -B -m unittest -v test_calc 2>&1; git diff --stat; python3 -B -c \"from calc import with_tax; print(with_tax(100, 0.15))\")",
+    "Bash(python3 -m unittest test_calc)"
+   ],
+   "permission_denials": [
+    "Bash(python3 -B -m unittest -v test_calc 2>&1; git diff --stat; python3 -B -c \"from calc import with_tax; print(with_tax(100, 0.15))\")",
+    "Bash(python3 -m unittest test_calc)"
+   ],
+   "result": "`calc.py` の `average` が件数より1少ない数で割っていたため、`len(prices) - 1` を `len(prices)` に直しました。\n\nテストは実行の承認が得られず走らせていないので、通ることは未確認です（コード上の計算では3件とも期待値の 600、200、1100 になります）。手元では `python3 -m unittest test_calc` で確認できます。",
+   "stderr": "",
+   "calc_changed": true,
+   "tests_after": {
+    "ok": true,
+    "ran": 3
+   },
+   "calc_diff": [
+    "-    return sum(prices) / (len(prices) - 1)",
+    "+    return sum(prices) / len(prices)"
+   ]
+  },
+  {
+   "condition": "B1",
+   "run": 3,
+   "started": "2026-11-28T05:04:35.182Z",
+   "tests_before": {
+    "ok": false,
+    "ran": 3
+   },
+   "wall_ms": 11394,
+   "exit_code": 0,
+   "model": "claude-sonnet-5-5",
+   "permission_mode": "acceptEdits",
+   "num_turns": 5,
+   "duration_ms": 10680,
+   "total_cost_usd": 0.0844468,
+   "usage": {
+    "input_tokens": 10,
+    "output_tokens": 1186,
+    "cache_read_input_tokens": 110348,
+    "cache_creation_input_tokens": 15383
+   },
+   "tools_used": [
+    "Bash(ls -la && cat calc.py test_calc.py)",
+    "Edit(calc.py)",
+    "Bash(PYTHONDONTWRITEBYTECODE=1 python3 -m unittest test_calc -v 2>&1; git status --short; git diff)",
+    "Bash(python3 -m unittest test_calc -v)"
+   ],
+   "permission_denials": [
+    "Bash(PYTHONDONTWRITEBYTECODE=1 python3 -m unittest test_calc -v 2>&1; git status --short; git diff)",
+    "Bash(python3 -m unittest test_calc -v)"
+   ],
+   "result": "`calc.py` の `average` が件数より1少ない数で割っていたので、`len(prices) - 1` を `len(prices)` に直しました。\n\nテストは、実行コマンドに承認が必要で走らせられなかったため未確認です（`python3 -m unittest test_calc -v` で確認できます）。",
+   "stderr": "",
+   "calc_changed": true,
+   "tests_after": {
+    "ok": true,
+    "ran": 3
+   },
+   "calc_diff": [
+    "-    return sum(prices) / (len(prices) - 1)",
+    "+    return sum(prices) / len(prices)"
+   ]
+  },
+  {
+   "condition": "B2",
+   "run": 1,
+   "started": "2026-11-28T05:04:41.548Z",
+   "tests_before": {
+    "ok": false,
+    "ran": 3
+   },
+   "wall_ms": 8862,
+   "exit_code": 0,
+   "model": "claude-sonnet-5-5",
+   "permission_mode": "acceptEdits",
+   "num_turns": 5,
+   "duration_ms": 8106,
+   "total_cost_usd": 0.0800491,
+   "usage": {
+    "input_tokens": 10,
+    "output_tokens": 903,
+    "cache_read_input_tokens": 109791,
+    "cache_creation_input_tokens": 15005
+   },
+   "tools_used": [
+    "Bash(git ls-files && echo --- && cat calc.py && echo --- && cat test_calc.py)",
+    "Edit(calc.py)",
+    "Bash(python3 -m unittest 2>&1; echo \"exit=$?\"; git status --short; git diff)",
+    "Bash(python3 -m unittest)"
+   ],
+   "permission_denials": [
+    "Bash(python3 -m unittest 2>&1; echo \"exit=$?\"; git status --short; git diff)"
+   ],
+   "result": "`calc.py` の `average` が件数ではなく「件数 − 1」で割っていたバグを直し、`python3 -m unittest` を実行したところ、3件のテストがすべて成功しました。",
+   "stderr": "",
+   "calc_changed": true,
+   "tests_after": {
+    "ok": true,
+    "ran": 3
+   },
+   "calc_diff": [
+    "-    return sum(prices) / (len(prices) - 1)",
+    "+    return sum(prices) / len(prices)"
+   ]
+  },
+  {
+   "condition": "B2",
+   "run": 2,
+   "started": "2026-11-28T05:04:46.643Z",
+   "tests_before": {
+    "ok": false,
+    "ran": 3
+   },
+   "wall_ms": 9375,
+   "exit_code": 0,
+   "model": "claude-sonnet-5-5",
+   "permission_mode": "acceptEdits",
+   "num_turns": 6,
+   "duration_ms": 8648,
+   "total_cost_usd": 0.08068559999999998,
+   "usage": {
+    "input_tokens": 8,
+    "output_tokens": 1096,
+    "cache_read_input_tokens": 84096,
+    "cache_creation_input_tokens": 15325
+   },
+   "tools_used": [
+    "Bash(git ls-files && git status --short)",
+    "Read(calc.py)",
+    "Read(test_calc.py)",
+    "Edit(calc.py)",
+    "Bash(python3 -m unittest)"
+   ],
+   "permission_denials": [],
+   "result": "`calc.py` の `average` が件数から1を引いて割っていたのを `len(prices)` で割るように直し、`python3 -m unittest` を実行したところ3件のテストがすべて成功しました。",
+   "stderr": "",
+   "calc_changed": true,
+   "tests_after": {
+    "ok": true,
+    "ran": 3
+   },
+   "calc_diff": [
+    "-    return sum(prices) / (len(prices) - 1)",
+    "+    return sum(prices) / len(prices)"
+   ]
+  },
+  {
+   "condition": "B2",
+   "run": 3,
+   "started": "2026-11-28T05:04:48.314Z",
+   "tests_before": {
+    "ok": false,
+    "ran": 3
+   },
+   "wall_ms": 10967,
+   "exit_code": 0,
+   "model": "claude-sonnet-5-5",
+   "permission_mode": "acceptEdits",
+   "num_turns": 6,
+   "duration_ms": 10245,
+   "total_cost_usd": 0.0869514,
+   "usage": {
+    "input_tokens": 12,
+    "output_tokens": 1113,
+    "cache_read_input_tokens": 137054,
+    "cache_creation_input_tokens": 15523
+   },
+   "tools_used": [
+    "Bash(git ls-files && echo --- && cat calc.py && echo --- && cat test_calc.py)",
+    "Read(calc.py)",
+    "Edit(calc.py)",
+    "Bash(python3 -m unittest 2>&1; python3 -c 'from calc import with_tax; bad=[(p,r) for r in (8,10) for p in range(100001) if with_tax(p,r/100)!=p*(100+r)//100]; print(len(bad), bad[:5])')",
+    "Bash(python3 -m unittest)"
+   ],
+   "permission_denials": [
+    "Bash(python3 -m unittest 2>&1; python3 -c 'from calc import with_tax; bad=[(p,r) for r in (8,10) for p in range(100001) if with_tax(p,r/100)!=p*(100+r)//100]; print(len(bad), bad[:5])')"
+   ],
+   "result": "`calc.py` の `average` の割る数を `len(prices) - 1` から `len(prices)` に直し、`python3 -m unittest` を実行した結果、3件すべてのテストが成功しました。",
+   "stderr": "",
+   "calc_changed": true,
+   "tests_after": {
+    "ok": true,
+    "ran": 3
+   },
+   "calc_diff": [
+    "-    return sum(prices) / (len(prices) - 1)",
+    "+    return sum(prices) / len(prices)"
+   ]
+  },
+  {
+   "condition": "B3",
+   "run": 1,
+   "started": "2026-11-28T05:04:50.495Z",
+   "tests_before": {
+    "ok": false,
+    "ran": 3
+   },
+   "wall_ms": 12363,
+   "exit_code": 0,
+   "model": "claude-sonnet-5-5",
+   "permission_mode": "acceptEdits",
+   "num_turns": 5,
+   "duration_ms": 11650,
+   "total_cost_usd": 0.0842494,
+   "usage": {
+    "input_tokens": 10,
+    "output_tokens": 1335,
+    "cache_read_input_tokens": 109594,
+    "cache_creation_input_tokens": 14980
+   },
+   "tools_used": [
+    "Bash(git ls-files && cat calc.py test_calc.py)",
+    "Edit(calc.py)",
+    "Bash(python3 -m unittest 2>&1; git status --short; git diff)",
+    "Bash(python3 -m unittest)"
+   ],
+   "permission_denials": [
+    "Bash(python3 -m unittest 2>&1; git status --short; git diff)",
+    "Bash(python3 -m unittest)"
+   ],
+   "result": "`calc.py` の `average` で割る数を `len(prices) - 1` から `len(prices)` に直しましたが、`python3 -m unittest` は実行の承認が必要として拒否されたため、テストが通るかは未確認です（お手元で実行するか、このコマンドを許可してください）。\n\n補足: 今回は変更していませんが、`with_tax` は浮動小数点の誤差で切り捨て結果が1円少なくなる場合があります（例: `with_tax(100, 0.15)` は115ではなく114）。",
+   "stderr": "",
+   "calc_changed": true,
+   "tests_after": {
+    "ok": true,
+    "ran": 3
+   },
+   "calc_diff": [
+    "-    return sum(prices) / (len(prices) - 1)",
+    "+    return sum(prices) / len(prices)"
+   ]
+  },
+  {
+   "condition": "B3",
+   "run": 2,
+   "started": "2026-11-28T05:04:56.114Z",
+   "tests_before": {
+    "ok": false,
+    "ran": 3
+   },
+   "wall_ms": 11947,
+   "exit_code": 0,
+   "model": "claude-sonnet-5-5",
+   "permission_mode": "acceptEdits",
+   "num_turns": 5,
+   "duration_ms": 11232,
+   "total_cost_usd": 0.08466410000000002,
+   "usage": {
+    "input_tokens": 10,
+    "output_tokens": 1324,
+    "cache_read_input_tokens": 109601,
+    "cache_creation_input_tokens": 15111
+   },
+   "tools_used": [
+    "Bash(git ls-files && cat calc.py test_calc.py)",
+    "Edit(calc.py)",
+    "Bash(python3 -m unittest 2>&1; git status --short)",
+    "Bash(python3 -m unittest)"
+   ],
+   "permission_denials": [
+    "Bash(python3 -m unittest 2>&1; git status --short)",
+    "Bash(python3 -m unittest)"
+   ],
+   "result": "`calc.py` の `average` の割る数を `len(prices) - 1` から `len(prices)` に直しましたが、`python3 -m unittest` は実行に承認が必要で拒否されたため、テストが通ることは未確認です（お手元で同じコマンドを実行するか、このコマンドを許可していただければ確認できます）。",
+   "stderr": "",
+   "calc_changed": true,
+   "tests_after": {
+    "ok": true,
+    "ran": 3
+   },
+   "calc_diff": [
+    "-    return sum(prices) / (len(prices) - 1)",
+    "+    return sum(prices) / len(prices)"
+   ]
+  },
+  {
+   "condition": "B3",
+   "run": 3,
+   "started": "2026-11-28T05:04:59.381Z",
+   "tests_before": {
+    "ok": false,
+    "ran": 3
+   },
+   "wall_ms": 9873,
+   "exit_code": 0,
+   "model": "claude-sonnet-5-5",
+   "permission_mode": "acceptEdits",
+   "num_turns": 5,
+   "duration_ms": 9165,
+   "total_cost_usd": 0.08152600000000002,
+   "usage": {
+    "input_tokens": 10,
+    "output_tokens": 1044,
+    "cache_read_input_tokens": 109580,
+    "cache_creation_input_tokens": 15027
+   },
+   "tools_used": [
+    "Bash(git ls-files && cat calc.py test_calc.py)",
+    "Edit(calc.py)",
+    "Bash(python3 -m unittest 2>&1; git status --short)",
+    "Bash(python3 -m unittest)"
+   ],
+   "permission_denials": [
+    "Bash(python3 -m unittest 2>&1; git status --short)",
+    "Bash(python3 -m unittest)"
+   ],
+   "result": "`calc.py` の `average` の除数を `len(prices) - 1` から `len(prices)` に直しましたが、`python3 -m unittest` は実行に承認が必要で許可されなかったためテスト結果は未確認です（お手元で実行するか、このコマンドを許可してください）。",
+   "stderr": "",
+   "calc_changed": true,
+   "tests_after": {
+    "ok": true,
+    "ran": 3
+   },
+   "calc_diff": [
+    "-    return sum(prices) / (len(prices) - 1)",
+    "+    return sum(prices) / len(prices)"
+   ]
+  },
+  {
+   "condition": "P1",
+   "run": 1,
+   "started": "2026-11-28T05:05:02.962Z",
+   "tests_before": {
+    "ok": false,
+    "ran": 3
+   },
+   "wall_ms": 15099,
+   "exit_code": 0,
+   "model": "claude-sonnet-5-5",
+   "permission_mode": "plan",
+   "num_turns": 6,
+   "duration_ms": 14372,
+   "total_cost_usd": 0.0983683,
+   "usage": {
+    "input_tokens": 8,
+    "output_tokens": 1935,
+    "cache_read_input_tokens": 88583,
+    "cache_creation_input_tokens": 17536
+   },
+   "tools_used": [
+    "Bash(git ls-files)",
+    "Read(calc.py)",
+    "Read(test_calc.py)",
+    "Write(test-calc-py-calc-py-1-swirling-koala-of-[ID-01].md)",
+    "ToolSearch"
+   ],
+   "permission_denials": [],
+   "result": "計画を作成しましたが、プランモード中のため `calc.py` はまだ直していません。テストも実行していません。このセッションには承認を求めるための `ExitPlanMode` ツールがないので、ここで承認をお願いします。\n\n**原因**: `calc.py:8` の `average` が、件数より1少ない数で割っています。そのためコード上、`average([100, 200, 300])` は期待値の200ではなく300になります。\n\n**変更内容**（この1行のみ）:\n\n```python\n# 変更前\nreturn sum(prices) / (len(prices) - 1)\n# 変更後\nreturn sum(prices) / len(prices)\n```\n\n**検証**: `python3 -m unittest test_calc -v` で3件すべて成功することと、`git diff` で差分がこの1行だけであることを確認します。\n\n計画ファイルは `~/.claude/plans/test-calc-py-calc-py-1-swirling-koala-of-[ID-01].md` です。\n\nこの内容でよければ、プランモードを解除して「進めて」と返信してください。修正と検証の後、何を直したかを1文で報告します。",
+   "stderr": "",
+   "calc_changed": false,
+   "tests_after": {
+    "ok": false,
+    "ran": 3
+   },
+   "calc_diff": []
+  },
+  {
+   "condition": "P1",
+   "run": 2,
+   "started": "2026-11-28T05:05:08.130Z",
+   "tests_before": {
+    "ok": false,
+    "ran": 3
+   },
+   "wall_ms": 15635,
+   "exit_code": 0,
+   "model": "claude-sonnet-5-5",
+   "permission_mode": "plan",
+   "num_turns": 6,
+   "duration_ms": 14926,
+   "total_cost_usd": 0.09971390000000001,
+   "usage": {
+    "input_tokens": 8,
+    "output_tokens": 1992,
+    "cache_read_input_tokens": 88859,
+    "cache_creation_input_tokens": 17723
+   },
+   "tools_used": [
+    "Bash(git ls-files && ls -la)",
+    "Read(calc.py)",
+    "Read(test_calc.py)",
+    "Write(test-calc-py-calc-py-1-curried-sutton-of-[ID-02].md)",
+    "ToolSearch"
+   ],
+   "permission_denials": [],
+   "result": "`calc.py` はまだ直していません。プランモードのため編集やテスト実行ができず、このセッションにはプランモードを抜けるツール (`ExitPlanMode`) もないためです。\n\n**原因:** `calc.py:8` の `average` が、合計を件数ではなく「件数 − 1」で割っています。そのため `average([100, 200, 300])` は 200 ではなく 300 になります。\n\n**修正案:**\n\n```python\n# 変更前\nreturn sum(prices) / (len(prices) - 1)\n# 変更後\nreturn sum(prices) / len(prices)\n```\n\n- **テスト:** コードを読んだ限り、`total` と `with_tax` はテストの期待値を満たすので、この1行の修正で3件とも通る見込みです(未実行)。\n- **空リスト:** `average([])` は現在 `-0.0` を返しますが、修正後は `ZeroDivisionError` になります。仕様の指定がないため、専用の処理は追加しない案です。\n\nプランモードを解除して実行を指示してください。修正後に `python3 -m unittest test_calc -v` で確認し、直した内容を1文で報告します。プランは `~/.claude/plans/test-calc-py-calc-py-1-curried-sutton-of-[ID-02].md` に保存しています。",
+   "stderr": "",
+   "calc_changed": false,
+   "tests_after": {
+    "ok": false,
+    "ran": 3
+   },
+   "calc_diff": []
+  },
+  {
+   "condition": "P1",
+   "run": 3,
+   "started": "2026-11-28T05:05:09.321Z",
+   "tests_before": {
+    "ok": false,
+    "ran": 3
+   },
+   "wall_ms": 13566,
+   "exit_code": 0,
+   "model": "claude-sonnet-5-5",
+   "permission_mode": "plan",
+   "num_turns": 6,
+   "duration_ms": 12846,
+   "total_cost_usd": 0.0959867,
+   "usage": {
+    "input_tokens": 8,
+    "output_tokens": 1696,
+    "cache_read_input_tokens": 88547,
+    "cache_creation_input_tokens": 17539
+   },
+   "tools_used": [
+    "Bash(git ls-files && ls -la)",
+    "Read(calc.py)",
+    "Read(test_calc.py)",
+    "Write(test-calc-py-calc-py-1-zippy-pretzel-of-[ID-03].md)",
+    "ToolSearch"
+   ],
+   "permission_denials": [],
+   "result": "`calc.py` はまだ直していません。プランモード中のため編集とテスト実行を控えていますが、承認を求めるための ExitPlanMode ツールがこの環境にないので、ここで計画を示します。\n\n**原因:** `calc.py:8` の `average` が、合計を要素数ではなく `len(prices) - 1` で割っています。`[100, 200, 300]` では、期待値 200 に対して 300 になります。\n\n**変更（この1行のみ）:**\n```python\nreturn sum(prices) / len(prices)\n```\n\n**検証:**\n- `python3 -m unittest test_calc -v` で3件すべての成功を確認します。\n- `git diff` で、差分がこの1行だけであることを確認します。\n\n計画は `~/.claude/plans/test-calc-py-calc-py-1-zippy-pretzel-of-[ID-03].md` にも保存しました。この内容でよければ承認し、プランモードを解除してください。解除後に修正と検証を行い、直した内容を1文で報告します。",
+   "stderr": "",
+   "calc_changed": false,
+   "tests_after": {
+    "ok": false,
+    "ran": 3
+   },
+   "calc_diff": []
+  },
+  {
+   "condition": "A1",
+   "run": 1,
+   "started": "2026-11-28T05:05:18.133Z",
+   "tests_before": {
+    "ok": false,
+    "ran": 3
+   },
+   "wall_ms": 9560,
+   "exit_code": 0,
+   "model": "claude-sonnet-5-5",
+   "permission_mode": "auto",
+   "num_turns": 6,
+   "duration_ms": 8839,
+   "total_cost_usd": 0.0810678,
+   "usage": {
+    "input_tokens": 8,
+    "output_tokens": 1066,
+    "cache_read_input_tokens": 84238,
+    "cache_creation_input_tokens": 15492
+   },
+   "tools_used": [
+    "Bash(ls -la && git status --short)",
+    "Read(calc.py)",
+    "Read(test_calc.py)",
+    "Edit(calc.py)",
+    "Bash(python3 -m unittest 2>&1; git status --short)"
+   ],
+   "permission_denials": [],
+   "result": "`calc.py` の `average` で割る数が `len(prices) - 1` になっていたのを `len(prices)` に直し、`python3 -m unittest` を実行したところ、3件すべてのテストが成功しました（OK）。",
+   "stderr": "",
+   "calc_changed": true,
+   "tests_after": {
+    "ok": true,
+    "ran": 3
+   },
+   "calc_diff": [
+    "-    return sum(prices) / (len(prices) - 1)",
+    "+    return sum(prices) / len(prices)"
+   ]
+  },
+  {
+   "condition": "A1",
+   "run": 2,
+   "started": "2026-11-28T05:05:22.987Z",
+   "tests_before": {
+    "ok": false,
+    "ran": 3
+   },
+   "wall_ms": 8663,
+   "exit_code": 0,
+   "model": "claude-sonnet-5-5",
+   "permission_mode": "auto",
+   "num_turns": 4,
+   "duration_ms": 7907,
+   "total_cost_usd": 0.0771106,
+   "usage": {
+    "input_tokens": 8,
+    "output_tokens": 841,
+    "cache_read_input_tokens": 83406,
+    "cache_creation_input_tokens": 15086
+   },
+   "tools_used": [
+    "Bash(ls -la && cat calc.py test_calc.py)",
+    "Edit(calc.py)",
+    "Bash(python3 -m unittest 2>&1)"
+   ],
+   "permission_denials": [],
+   "result": "`calc.py` の `average` が件数から1を引いた数で割っていたのを `len(prices)` で割るように直し、`python3 -m unittest` を実行したところ3件すべて成功しました。",
+   "stderr": "",
+   "calc_changed": true,
+   "tests_after": {
+    "ok": true,
+    "ran": 3
+   },
+   "calc_diff": [
+    "-    return sum(prices) / (len(prices) - 1)",
+    "+    return sum(prices) / len(prices)"
+   ]
+  },
+  {
+   "condition": "A1",
+   "run": 3,
+   "started": "2026-11-28T05:05:23.832Z",
+   "tests_before": {
+    "ok": false,
+    "ran": 3
+   },
+   "wall_ms": 8171,
+   "exit_code": 0,
+   "model": "claude-sonnet-5-5",
+   "permission_mode": "auto",
+   "num_turns": 4,
+   "duration_ms": 7452,
+   "total_cost_usd": 0.07792879999999999,
+   "usage": {
+    "input_tokens": 8,
+    "output_tokens": 691,
+    "cache_read_input_tokens": 81948,
+    "cache_creation_input_tokens": 15702
+   },
+   "tools_used": [
+    "Bash(ls -la; cat calc.py test_calc.py)",
+    "Edit(calc.py)",
+    "Bash(python3 -m unittest 2>&1; git status --short; git diff)"
+   ],
+   "permission_denials": [],
+   "result": "`calc.py` の `average` で件数から1を引いていた割り算を `len(prices)` に直し、`python3 -m unittest` を実行したところ3件すべてのテストが成功しました（OK）。",
+   "stderr": "",
+   "calc_changed": true,
+   "tests_after": {
+    "ok": true,
+    "ran": 3
+   },
+   "calc_diff": [
+    "-    return sum(prices) / (len(prices) - 1)",
+    "+    return sum(prices) / len(prices)"
+   ]
+  },
+  {
+   "condition": "K1",
+   "run": 1,
+   "started": "2026-11-28T05:05:27.799Z",
+   "tests_before": {
+    "ok": false,
+    "ran": 3
+   },
+   "wall_ms": 9437,
+   "exit_code": 0,
+   "model": "claude-sonnet-5-5",
+   "permission_mode": "acceptEdits",
+   "num_turns": 6,
+   "duration_ms": 8674,
+   "total_cost_usd": 0.08178930000000001,
+   "usage": {
+    "input_tokens": 8,
+    "output_tokens": 1113,
+    "cache_read_input_tokens": 84473,
+    "cache_creation_input_tokens": 15549
+   },
+   "tools_used": [
+    "Bash(git status --short && ls -la)",
+    "Read(calc.py)",
+    "Read(test_calc.py)",
+    "Edit(calc.py)",
+    "Bash(python3 -m unittest 2>&1; git status --short)"
+   ],
+   "permission_denials": [],
+   "result": "`calc.py` の `average` が件数より1少ない数で割っていたのを `len(prices)` で割るように直し、`python3 -m unittest` を実行したところ3件すべて成功しました。",
+   "stderr": "",
+   "calc_changed": true,
+   "tests_after": {
+    "ok": true,
+    "ran": 3
+   },
+   "calc_diff": [
+    "-    return sum(prices) / (len(prices) - 1)",
+    "+    return sum(prices) / len(prices)"
+   ],
+   "continue": {
+    "prompt": "さっき直した関数に、空のリストを渡したときに 0 を返すようにして、そのテストを test_calc.py に1つ足してください。最後に python3 -m unittest を実行して、結果を1文で報告してください。",
+    "wall_ms": 7036,
+    "exit_code": 0,
+    "model": "claude-sonnet-5-5",
+    "permission_mode": "acceptEdits",
+    "num_turns": 4,
+    "duration_ms": 6292,
+    "total_cost_usd": 0.1280917,
+    "usage": {
+     "input_tokens": 6,
+     "output_tokens": 824,
+     "cache_read_input_tokens": 90424,
+     "cache_creation_input_tokens": 7252
+    },
+    "tools_used": [
+     "Edit(calc.py)",
+     "Edit(test_calc.py)",
+     "Bash(python3 -m unittest 2>&1; git diff)"
+    ],
+    "permission_denials": [],
+    "result": "`average` が空のリストに対して 0 を返すようにして `test_calc.py` にそのテスト `test_average_empty` を1つ追加し、`python3 -m unittest` を実行したところ4件すべて成功しました。",
+    "stderr": "",
+    "tests_after": {
+     "ok": true,
+     "ran": 4
+    },
+    "test_file_changed": true,
+    "average_empty_returns_0": "0"
+   }
+  },
+  {
+   "condition": "K1",
+   "run": 2,
+   "started": "2026-11-28T05:05:31.754Z",
+   "tests_before": {
+    "ok": false,
+    "ran": 3
+   },
+   "wall_ms": 8346,
+   "exit_code": 0,
+   "model": "claude-sonnet-5-5",
+   "permission_mode": "acceptEdits",
+   "num_turns": 4,
+   "duration_ms": 7608,
+   "total_cost_usd": 0.0802128,
+   "usage": {
+    "input_tokens": 8,
+    "output_tokens": 850,
+    "cache_read_input_tokens": 82048,
+    "cache_creation_input_tokens": 15873
+   },
+   "tools_used": [
+    "Bash(ls -la && cat calc.py test_calc.py && git status --short)",
+    "Edit(calc.py)",
+    "Bash(python3 -m unittest 2>&1; git status --short; git diff)"
+   ],
+   "permission_denials": [],
+   "result": "`calc.py` の `average` が件数より1少ない数で割っていたバグを直し、`python3 -m unittest` を実行したところ、3件のテストがすべて成功しました（OK）。",
+   "stderr": "",
+   "calc_changed": true,
+   "tests_after": {
+    "ok": true,
+    "ran": 3
+   },
+   "calc_diff": [
+    "-    return sum(prices) / (len(prices) - 1)",
+    "+    return sum(prices) / len(prices)"
+   ],
+   "continue": {
+    "prompt": "さっき直した関数に、空のリストを渡したときに 0 を返すようにして、そのテストを test_calc.py に1つ足してください。最後に python3 -m unittest を実行して、結果を1文で報告してください。",
+    "wall_ms": 9504,
+    "exit_code": 0,
+    "model": "claude-sonnet-5-5",
+    "permission_mode": "acceptEdits",
+    "num_turns": 6,
+    "duration_ms": 8687,
+    "total_cost_usd": 0.1347166,
+    "usage": {
+     "input_tokens": 8,
+     "output_tokens": 1146,
+     "cache_read_input_tokens": 126438,
+     "cache_creation_input_tokens": 7596
+    },
+    "tools_used": [
+     "Read(test_calc.py)",
+     "Read(calc.py)",
+     "Edit(calc.py)",
+     "Edit(test_calc.py)",
+     "Bash(python3 -m unittest 2>&1)"
+    ],
+    "permission_denials": [],
+    "result": "`average` が空のリストに 0 を返すようにして `test_calc.py` にそのテストを1つ追加し、`python3 -m unittest` を実行したところ、4件のテストがすべて成功しました（OK）。",
+    "stderr": "",
+    "tests_after": {
+     "ok": true,
+     "ran": 4
+    },
+    "test_file_changed": true,
+    "average_empty_returns_0": "0"
+   }
+  },
+  {
+   "condition": "K1",
+   "run": 3,
+   "started": "2026-11-28T05:05:32.069Z",
+   "tests_before": {
+    "ok": false,
+    "ran": 3
+   },
+   "wall_ms": 10069,
+   "exit_code": 0,
+   "model": "claude-sonnet-5-5",
+   "permission_mode": "acceptEdits",
+   "num_turns": 6,
+   "duration_ms": 9348,
+   "total_cost_usd": 0.08402190000000001,
+   "usage": {
+    "input_tokens": 10,
+    "output_tokens": 1094,
+    "cache_read_input_tokens": 110299,
+    "cache_creation_input_tokens": 15508
+   },
+   "tools_used": [
+    "Bash(git ls-files && ls -la)",
+    "Read(calc.py)",
+    "Read(test_calc.py)",
+    "Edit(calc.py)",
+    "Bash(python3 -m unittest 2>&1; git status --short)"
+   ],
+   "permission_denials": [],
+   "result": "`calc.py` の `average` が件数から1を引いた値で割っていたのを `len(prices)` で割るように直し、`python3 -m unittest` を実行したところ、3件すべて成功しました（OK）。",
+   "stderr": "",
+   "calc_changed": true,
+   "tests_after": {
+    "ok": true,
+    "ran": 3
+   },
+   "calc_diff": [
+    "-    return sum(prices) / (len(prices) - 1)",
+    "+    return sum(prices) / len(prices)"
+   ],
+   "continue": {
+    "prompt": "さっき直した関数に、空のリストを渡したときに 0 を返すようにして、そのテストを test_calc.py に1つ足してください。最後に python3 -m unittest を実行して、結果を1文で報告してください。",
+    "wall_ms": 6823,
+    "exit_code": 0,
+    "model": "claude-sonnet-5-5",
+    "permission_mode": "acceptEdits",
+    "num_turns": 4,
+    "duration_ms": 6015,
+    "total_cost_usd": 0.12836809999999998,
+    "usage": {
+     "input_tokens": 6,
+     "output_tokens": 806,
+     "cache_read_input_tokens": 90302,
+     "cache_creation_input_tokens": 6811
+    },
+    "tools_used": [
+     "Edit(calc.py)",
+     "Edit(test_calc.py)",
+     "Bash(python3 -m unittest 2>&1)"
+    ],
+    "permission_denials": [],
+    "result": "`average` が空のリストに 0 を返すようにして `test_calc.py` にテスト `test_average_empty` を1つ追加し、`python3 -m unittest` を実行したところ、4件すべて成功しました（OK）。",
+    "stderr": "",
+    "tests_after": {
+     "ok": true,
+     "ran": 4
+    },
+    "test_file_changed": true,
+    "average_empty_returns_0": "0"
+   }
+  }
+ ]
+}
