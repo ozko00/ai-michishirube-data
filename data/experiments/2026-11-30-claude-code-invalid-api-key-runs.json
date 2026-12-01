@@ -1,0 +1,876 @@
+{
+ "_publication": {
+  "dataset": "AI検証データ集（AIみちしるべ）",
+  "record": "2026-11-30-claude-code-invalid-api-key-runs.json",
+  "url": "https://ai.sanvia.co.jp/data/experiments/2026-11-30-claude-code-invalid-api-key-runs.json",
+  "index": "https://ai.sanvia.co.jp/data#d-2026-11-30-claude-code-invalid-api-key-runs",
+  "articles": [
+   {
+    "title": "Claude Codeで「Invalid API key」「API Error: 401」が出たら｜原因と直し方を63回の再現で確かめた",
+    "url": "https://ai.sanvia.co.jp/articles/claude-code-invalid-api-key"
+   }
+  ],
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "attribution": "AIみちしるべ（株式会社SANVIA） https://ai.sanvia.co.jp/data",
+  "notes": [
+   "AI の出力は、誤りを含めて手を加えずに載せています。出力が引用している法令・公的資料・ウェブページの文は、それぞれの出典の権利に従います。",
+   "この _publication の欄と下の masked 以外は、元の記録のままです。"
+  ],
+  "masked": "なし"
+ },
+ "experiment": "claude-code-invalid-api-key",
+ "date": "2026-11-30",
+ "claudeCode": "2.1.332 (Claude Code)",
+ "model": "haiku",
+ "os": "Ubuntu 24.04 (Linux 6.8)",
+ "command": "claude -p \"Reply with OK only.\" --model haiku --setting-sources project",
+ "runsPerCondition": 3,
+ "note": "鍵・トークンはすべて実在しないダミー。記録には値を書かず <ダミーの鍵> と伏せた。ログインの持ち主・組織の ID・パスも伏せた。",
+ "conditions": [
+  {
+   "id": "N0",
+   "label": "認証なし（ログインしていない・環境変数もなし）",
+   "loggedIn": false,
+   "configDir": "空の一時フォルダ（CLAUDE_CONFIG_DIR）"
+  },
+  {
+   "id": "K1",
+   "label": "ANTHROPIC_API_KEY にダミーの鍵（形は本物と同じ sk-ant-api03-…）",
+   "loggedIn": false,
+   "configDir": "空の一時フォルダ（CLAUDE_CONFIG_DIR）"
+  },
+  {
+   "id": "K2",
+   "label": "ANTHROPIC_API_KEY に鍵の形でない文字列（abc123）",
+   "loggedIn": false,
+   "configDir": "空の一時フォルダ（CLAUDE_CONFIG_DIR）"
+  },
+  {
+   "id": "K3",
+   "label": "ANTHROPIC_API_KEY の鍵の途中に改行（コピーで改行が入った）",
+   "loggedIn": false,
+   "configDir": "空の一時フォルダ（CLAUDE_CONFIG_DIR）"
+  },
+  {
+   "id": "K4",
+   "label": "ANTHROPIC_API_KEY の末尾に改行",
+   "loggedIn": false,
+   "configDir": "空の一時フォルダ（CLAUDE_CONFIG_DIR）"
+  },
+  {
+   "id": "K5",
+   "label": "ANTHROPIC_API_KEY の前後に空白",
+   "loggedIn": false,
+   "configDir": "空の一時フォルダ（CLAUDE_CONFIG_DIR）"
+  },
+  {
+   "id": "K6",
+   "label": "ANTHROPIC_API_KEY にゼロ幅スペース（U+200B）が混入",
+   "loggedIn": false,
+   "configDir": "空の一時フォルダ（CLAUDE_CONFIG_DIR）"
+  },
+  {
+   "id": "K7",
+   "label": "ANTHROPIC_API_KEY を全角の引用符（“…”）ごと貼り付け",
+   "loggedIn": false,
+   "configDir": "空の一時フォルダ（CLAUDE_CONFIG_DIR）"
+  },
+  {
+   "id": "K8",
+   "label": "ANTHROPIC_API_KEY が空の文字列",
+   "loggedIn": false,
+   "configDir": "空の一時フォルダ（CLAUDE_CONFIG_DIR）"
+  },
+  {
+   "id": "T1",
+   "label": "ANTHROPIC_AUTH_TOKEN にダミーの値",
+   "loggedIn": false,
+   "configDir": "空の一時フォルダ（CLAUDE_CONFIG_DIR）"
+  },
+  {
+   "id": "T2",
+   "label": "CLAUDE_CODE_OAUTH_TOKEN にダミーの値（sk-ant-oat01-…の形）",
+   "loggedIn": false,
+   "configDir": "空の一時フォルダ（CLAUDE_CONFIG_DIR）"
+  },
+  {
+   "id": "H1",
+   "label": "apiKeyHelper のスクリプトがエラーで終わる（exit 1）",
+   "loggedIn": false,
+   "configDir": "空の一時フォルダ（CLAUDE_CONFIG_DIR）"
+  },
+  {
+   "id": "H2",
+   "label": "apiKeyHelper のスクリプトが何も出力しない",
+   "loggedIn": false,
+   "configDir": "空の一時フォルダ（CLAUDE_CONFIG_DIR）"
+  },
+  {
+   "id": "H3",
+   "label": "apiKeyHelper のスクリプトが鍵の前に1行余計に出力する",
+   "loggedIn": false,
+   "configDir": "空の一時フォルダ（CLAUDE_CONFIG_DIR）"
+  },
+  {
+   "id": "E1",
+   "label": "作業フォルダの .env にダミーの鍵を書いただけ（環境変数には入れない）",
+   "loggedIn": false,
+   "configDir": "空の一時フォルダ（CLAUDE_CONFIG_DIR）"
+  },
+  {
+   "id": "E2",
+   "label": ".claude/settings.json の env にダミーの鍵",
+   "loggedIn": false,
+   "configDir": "空の一時フォルダ（CLAUDE_CONFIG_DIR）"
+  },
+  {
+   "id": "P0",
+   "label": "claude.ai でログイン済み・環境変数なし（対照）",
+   "loggedIn": true,
+   "configDir": "このPCの普段の設定フォルダ（claude.ai のサブスクリプションでログイン済み）"
+  },
+  {
+   "id": "P1",
+   "label": "claude.ai でログイン済み＋ANTHROPIC_API_KEY にダミーの鍵",
+   "loggedIn": true,
+   "configDir": "このPCの普段の設定フォルダ（claude.ai のサブスクリプションでログイン済み）"
+  },
+  {
+   "id": "P2",
+   "label": "claude.ai でログイン済み＋ANTHROPIC_API_KEY が空の文字列",
+   "loggedIn": true,
+   "configDir": "このPCの普段の設定フォルダ（claude.ai のサブスクリプションでログイン済み）"
+  },
+  {
+   "id": "P3",
+   "label": "claude.ai でログイン済み＋CLAUDE_CODE_OAUTH_TOKEN にダミーの値",
+   "loggedIn": true,
+   "configDir": "このPCの普段の設定フォルダ（claude.ai のサブスクリプションでログイン済み）"
+  },
+  {
+   "id": "P4",
+   "label": "claude.ai でログイン済み＋ANTHROPIC_AUTH_TOKEN にダミーの値",
+   "loggedIn": true,
+   "configDir": "このPCの普段の設定フォルダ（claude.ai のサブスクリプションでログイン済み）"
+  }
+ ],
+ "authStatus": {
+  "N0": {
+   "exit": 1,
+   "text": "Not logged in. Run claude auth login to authenticate."
+  },
+  "K1": {
+   "exit": 0,
+   "text": "API key: ANTHROPIC_API_KEY"
+  },
+  "K2": {
+   "exit": 0,
+   "text": "API key: ANTHROPIC_API_KEY"
+  },
+  "K3": {
+   "exit": 0,
+   "text": "API key: ANTHROPIC_API_KEY"
+  },
+  "K4": {
+   "exit": 0,
+   "text": "API key: ANTHROPIC_API_KEY"
+  },
+  "K5": {
+   "exit": 0,
+   "text": "API key: ANTHROPIC_API_KEY"
+  },
+  "K6": {
+   "exit": 0,
+   "text": "API key: ANTHROPIC_API_KEY"
+  },
+  "K7": {
+   "exit": 0,
+   "text": "API key: ANTHROPIC_API_KEY"
+  },
+  "K8": {
+   "exit": 1,
+   "text": "Not logged in. Run claude auth login to authenticate."
+  },
+  "T1": {
+   "exit": 0,
+   "text": "Auth token: ANTHROPIC_AUTH_TOKEN"
+  },
+  "T2": {
+   "exit": 0,
+   "text": "Auth token: CLAUDE_CODE_OAUTH_TOKEN"
+  },
+  "H1": {
+   "exit": 0,
+   "text": "Auth token: apiKeyHelper"
+  },
+  "H2": {
+   "exit": 0,
+   "text": "Auth token: apiKeyHelper"
+  },
+  "H3": {
+   "exit": 0,
+   "text": "Auth token: apiKeyHelper"
+  },
+  "E1": {
+   "exit": 1,
+   "text": "Not logged in. Run claude auth login to authenticate."
+  },
+  "E2": {
+   "exit": 1,
+   "text": "Not logged in. Run claude auth login to authenticate."
+  },
+  "P0": {
+   "exit": 0,
+   "text": "Login method: <伏せた>\nOrganization: <伏せた>\nEmail: <伏せた>\nSign-in ends: between 2026-12-18 and 2026-12-21 (2026-12-21T19:29:46.578Z)"
+  },
+  "P1": {
+   "exit": 0,
+   "text": "Auth token: claude.ai · not in use\nAPI key: ANTHROPIC_API_KEY"
+  },
+  "P2": {
+   "exit": 0,
+   "text": "Login method: <伏せた>\nOrganization: <伏せた>\nEmail: <伏せた>\nSign-in ends: between 2026-12-18 and 2026-12-21 (2026-12-21T19:29:46.578Z)"
+  },
+  "P3": {
+   "exit": 0,
+   "text": "Auth token: CLAUDE_CODE_OAUTH_TOKEN"
+  },
+  "P4": {
+   "exit": 0,
+   "text": "Auth token: ANTHROPIC_AUTH_TOKEN"
+  }
+ },
+ "runs": [
+  {
+   "cond": "N0",
+   "n": 1,
+   "started": "2026-11-30T05:04:18.673Z",
+   "ms": 602,
+   "exit": 1,
+   "signal": null,
+   "stdout": "Not logged in · Please run /login",
+   "stderr": ""
+  },
+  {
+   "cond": "N0",
+   "n": 2,
+   "started": "2026-11-30T05:04:19.423Z",
+   "ms": 534,
+   "exit": 1,
+   "signal": null,
+   "stdout": "Not logged in · Please run /login",
+   "stderr": ""
+  },
+  {
+   "cond": "N0",
+   "n": 3,
+   "started": "2026-11-30T05:04:19.958Z",
+   "ms": 484,
+   "exit": 1,
+   "signal": null,
+   "stdout": "Not logged in · Please run /login",
+   "stderr": ""
+  },
+  {
+   "cond": "K1",
+   "n": 1,
+   "started": "2026-11-30T05:04:20.443Z",
+   "ms": 1889,
+   "exit": 1,
+   "signal": null,
+   "stdout": "Invalid API key · Fix external API key",
+   "stderr": ""
+  },
+  {
+   "cond": "K1",
+   "n": 2,
+   "started": "2026-11-30T05:04:22.487Z",
+   "ms": 2484,
+   "exit": 1,
+   "signal": null,
+   "stdout": "Invalid API key · Fix external API key",
+   "stderr": ""
+  },
+  {
+   "cond": "K1",
+   "n": 3,
+   "started": "2026-11-30T05:04:24.972Z",
+   "ms": 1900,
+   "exit": 1,
+   "signal": null,
+   "stdout": "Invalid API key · Fix external API key",
+   "stderr": ""
+  },
+  {
+   "cond": "K2",
+   "n": 1,
+   "started": "2026-11-30T05:04:26.873Z",
+   "ms": 2014,
+   "exit": 1,
+   "signal": null,
+   "stdout": "Invalid API key · Fix external API key",
+   "stderr": ""
+  },
+  {
+   "cond": "K2",
+   "n": 2,
+   "started": "2026-11-30T05:04:29.047Z",
+   "ms": 2378,
+   "exit": 1,
+   "signal": null,
+   "stdout": "Invalid API key · Fix external API key",
+   "stderr": ""
+  },
+  {
+   "cond": "K2",
+   "n": 3,
+   "started": "2026-11-30T05:04:31.426Z",
+   "ms": 2108,
+   "exit": 1,
+   "signal": null,
+   "stdout": "Invalid API key · Fix external API key",
+   "stderr": ""
+  },
+  {
+   "cond": "K3",
+   "n": 1,
+   "started": "2026-11-30T05:04:33.535Z",
+   "ms": 1351,
+   "exit": 1,
+   "signal": null,
+   "stdout": "Invalid API key · Fix external API key · Invalid X-Api-Key header value from ANTHROPIC_API_KEY: it contains a line break at character 41 (106 characters on 2 lines).",
+   "stderr": ""
+  },
+  {
+   "cond": "K3",
+   "n": 2,
+   "started": "2026-11-30T05:04:35.041Z",
+   "ms": 1291,
+   "exit": 1,
+   "signal": null,
+   "stdout": "Invalid API key · Fix external API key · Invalid X-Api-Key header value from ANTHROPIC_API_KEY: it contains a line break at character 41 (106 characters on 2 lines).",
+   "stderr": ""
+  },
+  {
+   "cond": "K3",
+   "n": 3,
+   "started": "2026-11-30T05:04:36.333Z",
+   "ms": 1401,
+   "exit": 1,
+   "signal": null,
+   "stdout": "Invalid API key · Fix external API key · Invalid X-Api-Key header value from ANTHROPIC_API_KEY: it contains a line break at character 41 (106 characters on 2 lines).",
+   "stderr": ""
+  },
+  {
+   "cond": "K4",
+   "n": 1,
+   "started": "2026-11-30T05:04:37.735Z",
+   "ms": 1948,
+   "exit": 1,
+   "signal": null,
+   "stdout": "Invalid API key · Fix external API key",
+   "stderr": ""
+  },
+  {
+   "cond": "K4",
+   "n": 2,
+   "started": "2026-11-30T05:04:39.839Z",
+   "ms": 2283,
+   "exit": 1,
+   "signal": null,
+   "stdout": "Invalid API key · Fix external API key",
+   "stderr": ""
+  },
+  {
+   "cond": "K4",
+   "n": 3,
+   "started": "2026-11-30T05:04:42.124Z",
+   "ms": 1961,
+   "exit": 1,
+   "signal": null,
+   "stdout": "Invalid API key · Fix external API key",
+   "stderr": ""
+  },
+  {
+   "cond": "K5",
+   "n": 1,
+   "started": "2026-11-30T05:04:44.086Z",
+   "ms": 1854,
+   "exit": 1,
+   "signal": null,
+   "stdout": "Invalid API key · Fix external API key",
+   "stderr": ""
+  },
+  {
+   "cond": "K5",
+   "n": 2,
+   "started": "2026-11-30T05:04:46.095Z",
+   "ms": 2313,
+   "exit": 1,
+   "signal": null,
+   "stdout": "Invalid API key · Fix external API key",
+   "stderr": ""
+  },
+  {
+   "cond": "K5",
+   "n": 3,
+   "started": "2026-11-30T05:04:48.409Z",
+   "ms": 2162,
+   "exit": 1,
+   "signal": null,
+   "stdout": "Invalid API key · Fix external API key",
+   "stderr": ""
+  },
+  {
+   "cond": "K6",
+   "n": 1,
+   "started": "2026-11-30T05:04:50.572Z",
+   "ms": 1406,
+   "exit": 1,
+   "signal": null,
+   "stdout": "Invalid API key · Fix external API key · Invalid X-Api-Key header value from ANTHROPIC_API_KEY: it contains a zero-width character (U+200B) at character 21 (106 characters).",
+   "stderr": ""
+  },
+  {
+   "cond": "K6",
+   "n": 2,
+   "started": "2026-11-30T05:04:52.130Z",
+   "ms": 1411,
+   "exit": 1,
+   "signal": null,
+   "stdout": "Invalid API key · Fix external API key · Invalid X-Api-Key header value from ANTHROPIC_API_KEY: it contains a zero-width character (U+200B) at character 21 (106 characters).",
+   "stderr": ""
+  },
+  {
+   "cond": "K6",
+   "n": 3,
+   "started": "2026-11-30T05:04:53.542Z",
+   "ms": 1378,
+   "exit": 1,
+   "signal": null,
+   "stdout": "Invalid API key · Fix external API key · Invalid X-Api-Key header value from ANTHROPIC_API_KEY: it contains a zero-width character (U+200B) at character 21 (106 characters).",
+   "stderr": ""
+  },
+  {
+   "cond": "K7",
+   "n": 1,
+   "started": "2026-11-30T05:04:54.921Z",
+   "ms": 1387,
+   "exit": 1,
+   "signal": null,
+   "stdout": "Invalid API key · Fix external API key · Invalid X-Api-Key header value from ANTHROPIC_API_KEY: it contains a typographic quote (U+201C) at character 1 (107 characters).",
+   "stderr": ""
+  },
+  {
+   "cond": "K7",
+   "n": 2,
+   "started": "2026-11-30T05:04:56.466Z",
+   "ms": 1438,
+   "exit": 1,
+   "signal": null,
+   "stdout": "Invalid API key · Fix external API key · Invalid X-Api-Key header value from ANTHROPIC_API_KEY: it contains a typographic quote (U+201C) at character 1 (107 characters).",
+   "stderr": ""
+  },
+  {
+   "cond": "K7",
+   "n": 3,
+   "started": "2026-11-30T05:04:57.905Z",
+   "ms": 1390,
+   "exit": 1,
+   "signal": null,
+   "stdout": "Invalid API key · Fix external API key · Invalid X-Api-Key header value from ANTHROPIC_API_KEY: it contains a typographic quote (U+201C) at character 1 (107 characters).",
+   "stderr": ""
+  },
+  {
+   "cond": "K8",
+   "n": 1,
+   "started": "2026-11-30T05:04:59.296Z",
+   "ms": 575,
+   "exit": 1,
+   "signal": null,
+   "stdout": "Not logged in · Please run /login",
+   "stderr": ""
+  },
+  {
+   "cond": "K8",
+   "n": 2,
+   "started": "2026-11-30T05:05:00.023Z",
+   "ms": 483,
+   "exit": 1,
+   "signal": null,
+   "stdout": "Not logged in · Please run /login",
+   "stderr": ""
+  },
+  {
+   "cond": "K8",
+   "n": 3,
+   "started": "2026-11-30T05:05:00.507Z",
+   "ms": 579,
+   "exit": 1,
+   "signal": null,
+   "stdout": "Not logged in · Please run /login",
+   "stderr": ""
+  },
+  {
+   "cond": "T1",
+   "n": 1,
+   "started": "2026-11-30T05:05:01.086Z",
+   "ms": 994,
+   "exit": 1,
+   "signal": null,
+   "stdout": "Failed to authenticate. API Error: 401 Invalid bearer token",
+   "stderr": ""
+  },
+  {
+   "cond": "T1",
+   "n": 2,
+   "started": "2026-11-30T05:05:02.225Z",
+   "ms": 824,
+   "exit": 1,
+   "signal": null,
+   "stdout": "Failed to authenticate. API Error: 401 Invalid bearer token",
+   "stderr": ""
+  },
+  {
+   "cond": "T1",
+   "n": 3,
+   "started": "2026-11-30T05:05:03.050Z",
+   "ms": 921,
+   "exit": 1,
+   "signal": null,
+   "stdout": "Failed to authenticate. API Error: 401 Invalid bearer token",
+   "stderr": ""
+  },
+  {
+   "cond": "T2",
+   "n": 1,
+   "started": "2026-11-30T05:05:03.972Z",
+   "ms": 4027,
+   "exit": 1,
+   "signal": null,
+   "stdout": "Failed to authenticate. API Error: 401 OAuth access token is invalid.",
+   "stderr": ""
+  },
+  {
+   "cond": "T2",
+   "n": 2,
+   "started": "2026-11-30T05:05:08.150Z",
+   "ms": 4157,
+   "exit": 1,
+   "signal": null,
+   "stdout": "Failed to authenticate. API Error: 401 OAuth access token is invalid.",
+   "stderr": ""
+  },
+  {
+   "cond": "T2",
+   "n": 3,
+   "started": "2026-11-30T05:05:12.308Z",
+   "ms": 3853,
+   "exit": 1,
+   "signal": null,
+   "stdout": "Failed to authenticate. API Error: 401 OAuth access token is invalid.",
+   "stderr": ""
+  },
+  {
+   "cond": "H1",
+   "n": 1,
+   "started": "2026-11-30T05:05:16.163Z",
+   "ms": 3641,
+   "exit": 1,
+   "signal": null,
+   "stdout": "Your apiKeyHelper script is failing · This usually means you need to re-authenticate with your provider · Run /status to see the script's error output",
+   "stderr": "apiKeyHelper failed: exited 1: vault: session expired\napiKeyHelper failed: exited 1: vault: session expired\napiKeyHelper failed: exited 1: vault: session expired"
+  },
+  {
+   "cond": "H1",
+   "n": 2,
+   "started": "2026-11-30T05:05:19.948Z",
+   "ms": 3642,
+   "exit": 1,
+   "signal": null,
+   "stdout": "Your apiKeyHelper script is failing · This usually means you need to re-authenticate with your provider · Run /status to see the script's error output",
+   "stderr": "apiKeyHelper failed: exited 1: vault: session expired\napiKeyHelper failed: exited 1: vault: session expired\napiKeyHelper failed: exited 1: vault: session expired"
+  },
+  {
+   "cond": "H1",
+   "n": 3,
+   "started": "2026-11-30T05:05:23.591Z",
+   "ms": 3791,
+   "exit": 1,
+   "signal": null,
+   "stdout": "Your apiKeyHelper script is failing · This usually means you need to re-authenticate with your provider · Run /status to see the script's error output",
+   "stderr": "apiKeyHelper failed: exited 1: vault: session expired\napiKeyHelper failed: exited 1: vault: session expired\napiKeyHelper failed: exited 1: vault: session expired"
+  },
+  {
+   "cond": "H2",
+   "n": 1,
+   "started": "2026-11-30T05:05:27.383Z",
+   "ms": 3560,
+   "exit": 1,
+   "signal": null,
+   "stdout": "Your apiKeyHelper script is failing · This usually means you need to re-authenticate with your provider · Run /status to see the script's error output",
+   "stderr": "apiKeyHelper failed: did not return a value\napiKeyHelper failed: did not return a value\napiKeyHelper failed: did not return a value"
+  },
+  {
+   "cond": "H2",
+   "n": 2,
+   "started": "2026-11-30T05:05:31.097Z",
+   "ms": 3635,
+   "exit": 1,
+   "signal": null,
+   "stdout": "Your apiKeyHelper script is failing · This usually means you need to re-authenticate with your provider · Run /status to see the script's error output",
+   "stderr": "apiKeyHelper failed: did not return a value\napiKeyHelper failed: did not return a value\napiKeyHelper failed: did not return a value"
+  },
+  {
+   "cond": "H2",
+   "n": 3,
+   "started": "2026-11-30T05:05:34.733Z",
+   "ms": 3814,
+   "exit": 1,
+   "signal": null,
+   "stdout": "Your apiKeyHelper script is failing · This usually means you need to re-authenticate with your provider · Run /status to see the script's error output",
+   "stderr": "apiKeyHelper failed: did not return a value\napiKeyHelper failed: did not return a value\napiKeyHelper failed: did not return a value"
+  },
+  {
+   "cond": "H3",
+   "n": 1,
+   "started": "2026-11-30T05:05:38.548Z",
+   "ms": 3578,
+   "exit": 1,
+   "signal": null,
+   "stdout": "Your apiKeyHelper script is failing · This usually means you need to re-authenticate with your provider · Run /status to see the script's error output",
+   "stderr": "apiKeyHelper failed: returned output that cannot be used as an API key: it contains a line break at character 19 (124 characters on 2 lines). The script must print only the key to stdout.\napiKeyHelper failed: returned output that cannot be used as an API key: it contains a line break at character 19 (124 characters on 2 lines). The script must print only the key to stdout.\napiKeyHelper failed: returned output that cannot be used as an API key: it contains a line break at character 19 (124 characters on 2 lines). The script must print only the key to stdout."
+  },
+  {
+   "cond": "H3",
+   "n": 2,
+   "started": "2026-11-30T05:05:42.282Z",
+   "ms": 3552,
+   "exit": 1,
+   "signal": null,
+   "stdout": "Your apiKeyHelper script is failing · This usually means you need to re-authenticate with your provider · Run /status to see the script's error output",
+   "stderr": "apiKeyHelper failed: returned output that cannot be used as an API key: it contains a line break at character 19 (124 characters on 2 lines). The script must print only the key to stdout.\napiKeyHelper failed: returned output that cannot be used as an API key: it contains a line break at character 19 (124 characters on 2 lines). The script must print only the key to stdout.\napiKeyHelper failed: returned output that cannot be used as an API key: it contains a line break at character 19 (124 characters on 2 lines). The script must print only the key to stdout."
+  },
+  {
+   "cond": "H3",
+   "n": 3,
+   "started": "2026-11-30T05:05:45.835Z",
+   "ms": 3564,
+   "exit": 1,
+   "signal": null,
+   "stdout": "Your apiKeyHelper script is failing · This usually means you need to re-authenticate with your provider · Run /status to see the script's error output",
+   "stderr": "apiKeyHelper failed: returned output that cannot be used as an API key: it contains a line break at character 19 (124 characters on 2 lines). The script must print only the key to stdout.\napiKeyHelper failed: returned output that cannot be used as an API key: it contains a line break at character 19 (124 characters on 2 lines). The script must print only the key to stdout.\napiKeyHelper failed: returned output that cannot be used as an API key: it contains a line break at character 19 (124 characters on 2 lines). The script must print only the key to stdout."
+  },
+  {
+   "cond": "E1",
+   "n": 1,
+   "started": "2026-11-30T05:05:49.400Z",
+   "ms": 570,
+   "exit": 1,
+   "signal": null,
+   "stdout": "Not logged in · Please run /login",
+   "stderr": ""
+  },
+  {
+   "cond": "E1",
+   "n": 2,
+   "started": "2026-11-30T05:05:50.114Z",
+   "ms": 533,
+   "exit": 1,
+   "signal": null,
+   "stdout": "Not logged in · Please run /login",
+   "stderr": ""
+  },
+  {
+   "cond": "E1",
+   "n": 3,
+   "started": "2026-11-30T05:05:50.648Z",
+   "ms": 455,
+   "exit": 1,
+   "signal": null,
+   "stdout": "Not logged in · Please run /login",
+   "stderr": ""
+  },
+  {
+   "cond": "E2",
+   "n": 1,
+   "started": "2026-11-30T05:05:51.104Z",
+   "ms": 1712,
+   "exit": 1,
+   "signal": null,
+   "stdout": "Invalid API key · Fix external API key",
+   "stderr": ""
+  },
+  {
+   "cond": "E2",
+   "n": 2,
+   "started": "2026-11-30T05:05:52.969Z",
+   "ms": 1757,
+   "exit": 1,
+   "signal": null,
+   "stdout": "Invalid API key · Fix external API key",
+   "stderr": ""
+  },
+  {
+   "cond": "E2",
+   "n": 3,
+   "started": "2026-11-30T05:05:54.727Z",
+   "ms": 1749,
+   "exit": 1,
+   "signal": null,
+   "stdout": "Invalid API key · Fix external API key",
+   "stderr": ""
+  },
+  {
+   "cond": "P0",
+   "n": 1,
+   "started": "2026-11-30T05:05:56.477Z",
+   "ms": 1968,
+   "exit": 0,
+   "signal": null,
+   "stdout": "OK",
+   "stderr": ""
+  },
+  {
+   "cond": "P0",
+   "n": 2,
+   "started": "2026-11-30T05:05:58.604Z",
+   "ms": 2228,
+   "exit": 0,
+   "signal": null,
+   "stdout": "OK",
+   "stderr": ""
+  },
+  {
+   "cond": "P0",
+   "n": 3,
+   "started": "2026-11-30T05:06:00.833Z",
+   "ms": 1983,
+   "exit": 0,
+   "signal": null,
+   "stdout": "OK",
+   "stderr": ""
+  },
+  {
+   "cond": "P1",
+   "n": 1,
+   "started": "2026-11-30T05:06:02.816Z",
+   "ms": 1711,
+   "exit": 1,
+   "signal": null,
+   "stdout": "Invalid API key · Fix external API key",
+   "stderr": "⚠ claude.ai connectors are disabled because ANTHROPIC_API_KEY or another auth source is set and takes precedence over your claude.ai login · Unset it to load your organization's connectors"
+  },
+  {
+   "cond": "P1",
+   "n": 2,
+   "started": "2026-11-30T05:06:04.644Z",
+   "ms": 1632,
+   "exit": 1,
+   "signal": null,
+   "stdout": "Invalid API key · Fix external API key",
+   "stderr": "⚠ claude.ai connectors are disabled because ANTHROPIC_API_KEY or another auth source is set and takes precedence over your claude.ai login · Unset it to load your organization's connectors"
+  },
+  {
+   "cond": "P1",
+   "n": 3,
+   "started": "2026-11-30T05:06:06.276Z",
+   "ms": 1755,
+   "exit": 1,
+   "signal": null,
+   "stdout": "Invalid API key · Fix external API key",
+   "stderr": "⚠ claude.ai connectors are disabled because ANTHROPIC_API_KEY or another auth source is set and takes precedence over your claude.ai login · Unset it to load your organization's connectors"
+  },
+  {
+   "cond": "P2",
+   "n": 1,
+   "started": "2026-11-30T05:06:08.033Z",
+   "ms": 2080,
+   "exit": 0,
+   "signal": null,
+   "stdout": "OK",
+   "stderr": ""
+  },
+  {
+   "cond": "P2",
+   "n": 2,
+   "started": "2026-11-30T05:06:10.276Z",
+   "ms": 2023,
+   "exit": 0,
+   "signal": null,
+   "stdout": "OK",
+   "stderr": ""
+  },
+  {
+   "cond": "P2",
+   "n": 3,
+   "started": "2026-11-30T05:06:12.299Z",
+   "ms": 2094,
+   "exit": 0,
+   "signal": null,
+   "stdout": "OK",
+   "stderr": ""
+  },
+  {
+   "cond": "P3",
+   "n": 1,
+   "started": "2026-11-30T05:06:14.394Z",
+   "ms": 3759,
+   "exit": 1,
+   "signal": null,
+   "stdout": "Failed to authenticate. API Error: 401 OAuth access token is invalid.",
+   "stderr": ""
+  },
+  {
+   "cond": "P3",
+   "n": 2,
+   "started": "2026-11-30T05:06:18.310Z",
+   "ms": 3660,
+   "exit": 1,
+   "signal": null,
+   "stdout": "Failed to authenticate. API Error: 401 OAuth access token is invalid.",
+   "stderr": ""
+  },
+  {
+   "cond": "P3",
+   "n": 3,
+   "started": "2026-11-30T05:06:21.971Z",
+   "ms": 3665,
+   "exit": 1,
+   "signal": null,
+   "stdout": "Failed to authenticate. API Error: 401 OAuth access token is invalid.",
+   "stderr": ""
+  },
+  {
+   "cond": "P4",
+   "n": 1,
+   "started": "2026-11-30T05:06:25.636Z",
+   "ms": 1085,
+   "exit": 1,
+   "signal": null,
+   "stdout": "Failed to authenticate. API Error: 401 Invalid bearer token",
+   "stderr": "⚠ claude.ai connectors are disabled because ANTHROPIC_API_KEY or another auth source is set and takes precedence over your claude.ai login · Unset it to load your organization's connectors"
+  },
+  {
+   "cond": "P4",
+   "n": 2,
+   "started": "2026-11-30T05:06:26.873Z",
+   "ms": 975,
+   "exit": 1,
+   "signal": null,
+   "stdout": "Failed to authenticate. API Error: 401 Invalid bearer token",
+   "stderr": "⚠ claude.ai connectors are disabled because ANTHROPIC_API_KEY or another auth source is set and takes precedence over your claude.ai login · Unset it to load your organization's connectors"
+  },
+  {
+   "cond": "P4",
+   "n": 3,
+   "started": "2026-11-30T05:06:27.848Z",
+   "ms": 1004,
+   "exit": 1,
+   "signal": null,
+   "stdout": "Failed to authenticate. API Error: 401 Invalid bearer token",
+   "stderr": "⚠ claude.ai connectors are disabled because ANTHROPIC_API_KEY or another auth source is set and takes precedence over your claude.ai login · Unset it to load your organization's connectors"
+  }
+ ]
+}

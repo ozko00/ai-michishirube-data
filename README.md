@@ -10,9 +10,9 @@
 
 | 場所 | 中身 | 数 |
 |---|---|---|
-| [`templates/`](templates/) | 不動産の管理会社・管理組合・仲介の現場で使う書式（Word・Excel・PDF・テキスト）と記入例 | 40ファイル |
-| [`data/ai-kensho-data.csv`](data/ai-kensho-data.csv) | 検証の記録の一覧（CSV。58行） | 1ファイル |
-| [`data/experiments/`](data/experiments/) | 検証の記録の全文（AI への依頼文と、返ってきた出力） | 57ファイル |
+| [`templates/`](templates/) | 不動産の管理会社・管理組合・仲介の現場で使う書式（Word・Excel・PDF・テキスト）と記入例 | 44ファイル |
+| [`data/ai-kensho-data.csv`](data/ai-kensho-data.csv) | 検証の記録の一覧（CSV。62行） | 1ファイル |
+| [`data/experiments/`](data/experiments/) | 検証の記録の全文（AI への依頼文と、返ってきた出力） | 61ファイル |
 
 ## 書式（templates/）
 
@@ -39,6 +39,7 @@
 | 契約更新のご案内（文例） | [Word](templates/keiyaku-koshin-goannai-bunrei.docx) ・ [テキスト](templates/keiyaku-koshin-goannai-bunrei.txt) | https://ai.sanvia.co.jp/articles/rental-renewal-notice-ai |
 | 家賃滞納の督促状 | [Word](templates/yachin-tokusokujo.docx) ・ [PDF](templates/yachin-tokusokujo.pdf) ・ [テキスト](templates/yachin-tokusokujo.txt) | https://ai.sanvia.co.jp/articles/rent-arrears-reminder-ai |
 | オーナーチェンジのお知らせ | [Word](templates/owner-change-oshirase.docx) ・ [PDF](templates/owner-change-oshirase.pdf) ・ [テキスト](templates/owner-change-oshirase.txt) | https://ai.sanvia.co.jp/articles/owner-change-notice-ai |
+| 敷金精算書（原状回復費用の精算明細書） | [Excel](templates/shikikin-seisansho.xlsx) ・ [PDF](templates/shikikin-seisansho.pdf) ・ [テキスト](templates/shikikin-seisansho.txt) ・ [記入例（PDF）](templates/shikikin-seisansho-kinyurei.pdf) | https://ai.sanvia.co.jp/articles/deposit-settlement-ai |
 
 ### 営業・来店
 
@@ -61,10 +62,10 @@
 ## 検証データ（data/）
 
 Codex CLI（OpenAI）と Claude Code に、不動産の実務・仕事の文書・コーディングの作業を頼んだ記録です。
-2026年10月19日から2026年11月28日までの58件、計1,319回の実行を一覧にしています（AIコーディングツール 17件・502回、仕事でのAI活用 9件・198回、不動産の実務 32件・619回）。
+2026年10月19日から2026年12月1日までの62件、計1,403回の実行を一覧にしています（AIコーディングツール 18件・565回、仕事でのAI活用 9件・198回、不動産の実務 35件・640回）。
 
 - **一覧**：[`data/ai-kensho-data.csv`](data/ai-kensho-data.csv)。列は、実施日・分野・題材・種類・実行回数・道具・モデル名・入力（架空かどうか）・補足・記事の URL・記事の題名・記録ファイル名・記録の全文の URL です。文字コードは UTF-8（BOM つき）で、Excel でそのまま開けます
-- **記録の全文**：[`data/experiments/`](data/experiments/)。一覧の58件のうち57件です。依頼文、出力、所要時間、編集部の判定などが、実行1回ごとに入っています。出力は、誤りを含めて手を加えていません。各 JSON の先頭の `_publication` に、出典・ライセンス・対応する記事・伏せた箇所の数を書いています
+- **記録の全文**：[`data/experiments/`](data/experiments/)。一覧の62件のうち61件です。依頼文、出力、所要時間、編集部の判定などが、実行1回ごとに入っています。出力は、誤りを含めて手を加えていません。各 JSON の先頭の `_publication` に、出典・ライセンス・対応する記事・伏せた箇所の数を書いています
 - **公開していない記録**：`2026-11-22-orca-bot-cli.md`（編集部の運用の設定を含むため）
 
 ### 検証の方法
