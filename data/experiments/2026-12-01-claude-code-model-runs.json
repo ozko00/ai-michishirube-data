@@ -1,0 +1,2284 @@
+{
+ "_publication": {
+  "dataset": "AI検証データ集（AIみちしるべ）",
+  "record": "2026-12-01-claude-code-model-runs.json",
+  "url": "https://ai.sanvia.co.jp/data/experiments/2026-12-01-claude-code-model-runs.json",
+  "index": "https://ai.sanvia.co.jp/data#d-2026-12-01-claude-code-model-runs",
+  "articles": [
+   {
+    "title": "Claude Codeのモデル変更のやり方｜/model・--model・settings.jsonの優先順位を69回試した",
+    "url": "https://ai.sanvia.co.jp/articles/claude-code-model"
+   }
+  ],
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "attribution": "AIみちしるべ（株式会社SANVIA） https://ai.sanvia.co.jp/data",
+  "notes": [
+   "AI の出力は、誤りを含めて手を加えずに載せています。出力が引用している法令・公的資料・ウェブページの文は、それぞれの出典の権利に従います。",
+   "この _publication の欄と下の masked 以外は、元の記録のままです。"
+  ],
+  "masked": "なし"
+ },
+ "experiment": "claude-code-model",
+ "date": "2026-12-01",
+ "claudeCode": "2.1.333 (Claude Code)",
+ "os": "Ubuntu 24.04 (Linux 6.8)",
+ "login": "claude.ai のサブスクリプション（このPCの普段の設定フォルダ）",
+ "command": "claude -p \"Reply with OK only.\" --output-format stream-json --verbose --setting-sources project,local [条件の引数]",
+ "slashMethod": "/model の条件は --input-format stream-json で「/model …」と依頼文の2通を同じセッションに送った",
+ "runsPerCondition": 3,
+ "userSettingsHash": {
+  "before": "a4061b075103",
+  "after": "a4061b075103",
+  "unchanged": true
+ },
+ "note": "answeredBy は結果の modelUsage のキー（実際に答えたモデル）。initModels は stream-json の init が示した、その時点のセッションのモデル。パス・ID は伏せた。",
+ "conditions": [
+  {
+   "id": "C0",
+   "label": "何も指定しない（アカウントの既定）",
+   "args": [],
+   "env": {},
+   "projectSettings": null,
+   "localSettings": null,
+   "slashCommand": null
+  },
+  {
+   "id": "X1",
+   "label": "--model default",
+   "args": [
+    "--model",
+    "default"
+   ],
+   "env": {},
+   "projectSettings": null,
+   "localSettings": null,
+   "slashCommand": null
+  },
+  {
+   "id": "F1",
+   "label": "--model sonnet",
+   "args": [
+    "--model",
+    "sonnet"
+   ],
+   "env": {},
+   "projectSettings": null,
+   "localSettings": null,
+   "slashCommand": null
+  },
+  {
+   "id": "F2",
+   "label": "--model claude-haiku-5-5（正式なモデル名）",
+   "args": [
+    "--model",
+    "claude-haiku-5-5"
+   ],
+   "env": {},
+   "projectSettings": null,
+   "localSettings": null,
+   "slashCommand": null
+  },
+  {
+   "id": "E1",
+   "label": "環境変数 ANTHROPIC_MODEL=haiku",
+   "args": [],
+   "env": {
+    "ANTHROPIC_MODEL": "haiku"
+   },
+   "projectSettings": null,
+   "localSettings": null,
+   "slashCommand": null
+  },
+  {
+   "id": "S1",
+   "label": ".claude/settings.json に \"model\": \"haiku\"",
+   "args": [],
+   "env": {},
+   "projectSettings": {
+    "model": "haiku"
+   },
+   "localSettings": null,
+   "slashCommand": null
+  },
+  {
+   "id": "L1",
+   "label": ".claude/settings.json に haiku、.claude/settings.local.json に sonnet",
+   "args": [],
+   "env": {},
+   "projectSettings": {
+    "model": "haiku"
+   },
+   "localSettings": {
+    "model": "sonnet"
+   },
+   "slashCommand": null
+  },
+  {
+   "id": "D1",
+   "label": "環境変数 ANTHROPIC_DEFAULT_MODEL=haiku",
+   "args": [],
+   "env": {
+    "ANTHROPIC_DEFAULT_MODEL": "haiku"
+   },
+   "projectSettings": null,
+   "localSettings": null,
+   "slashCommand": null
+  },
+  {
+   "id": "P1",
+   "label": "--model sonnet と ANTHROPIC_MODEL=haiku",
+   "args": [
+    "--model",
+    "sonnet"
+   ],
+   "env": {
+    "ANTHROPIC_MODEL": "haiku"
+   },
+   "projectSettings": null,
+   "localSettings": null,
+   "slashCommand": null
+  },
+  {
+   "id": "P2",
+   "label": "ANTHROPIC_MODEL=sonnet と settings.json の haiku",
+   "args": [],
+   "env": {
+    "ANTHROPIC_MODEL": "sonnet"
+   },
+   "projectSettings": {
+    "model": "haiku"
+   },
+   "localSettings": null,
+   "slashCommand": null
+  },
+  {
+   "id": "P3",
+   "label": "--model sonnet と settings.json の haiku",
+   "args": [
+    "--model",
+    "sonnet"
+   ],
+   "env": {},
+   "projectSettings": {
+    "model": "haiku"
+   },
+   "localSettings": null,
+   "slashCommand": null
+  },
+  {
+   "id": "P4",
+   "label": "ANTHROPIC_DEFAULT_MODEL=haiku と settings.json の sonnet",
+   "args": [],
+   "env": {
+    "ANTHROPIC_DEFAULT_MODEL": "haiku"
+   },
+   "projectSettings": {
+    "model": "sonnet"
+   },
+   "localSettings": null,
+   "slashCommand": null
+  },
+  {
+   "id": "P5",
+   "label": "ANTHROPIC_DEFAULT_MODEL=sonnet と ANTHROPIC_MODEL=haiku",
+   "args": [],
+   "env": {
+    "ANTHROPIC_DEFAULT_MODEL": "sonnet",
+    "ANTHROPIC_MODEL": "haiku"
+   },
+   "projectSettings": null,
+   "localSettings": null,
+   "slashCommand": null
+  },
+  {
+   "id": "M1",
+   "label": "--model sonnet で起動し、セッションの中で /model haiku",
+   "args": [
+    "--model",
+    "sonnet"
+   ],
+   "env": {},
+   "projectSettings": null,
+   "localSettings": null,
+   "slashCommand": "/model haiku"
+  },
+  {
+   "id": "M2",
+   "label": "ANTHROPIC_MODEL=sonnet と settings.json の sonnet で起動し、/model haiku",
+   "args": [],
+   "env": {
+    "ANTHROPIC_MODEL": "sonnet"
+   },
+   "projectSettings": {
+    "model": "sonnet"
+   },
+   "localSettings": null,
+   "slashCommand": "/model haiku"
+  },
+  {
+   "id": "A1",
+   "label": "ANTHROPIC_DEFAULT_HAIKU_MODEL=claude-sonnet-5-5 と --model haiku（別名の行き先を変える）",
+   "args": [
+    "--model",
+    "haiku"
+   ],
+   "env": {
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "claude-sonnet-5-5"
+   },
+   "projectSettings": null,
+   "localSettings": null,
+   "slashCommand": null
+  },
+  {
+   "id": "O1",
+   "label": "--model opusplan（通常のモード）",
+   "args": [
+    "--model",
+    "opusplan"
+   ],
+   "env": {},
+   "projectSettings": null,
+   "localSettings": null,
+   "slashCommand": null
+  },
+  {
+   "id": "O2",
+   "label": "--model opusplan と --permission-mode plan",
+   "args": [
+    "--model",
+    "opusplan",
+    "--permission-mode",
+    "plan"
+   ],
+   "env": {},
+   "projectSettings": null,
+   "localSettings": null,
+   "slashCommand": null
+  },
+  {
+   "id": "T1",
+   "label": "--model sonet（つづりの誤り）",
+   "args": [
+    "--model",
+    "sonet"
+   ],
+   "env": {},
+   "projectSettings": null,
+   "localSettings": null,
+   "slashCommand": null
+  },
+  {
+   "id": "T2",
+   "label": "settings.json に存在しないモデル名 \"claude-sonnet-9\"",
+   "args": [],
+   "env": {},
+   "projectSettings": {
+    "model": "claude-sonnet-9"
+   },
+   "localSettings": null,
+   "slashCommand": null
+  },
+  {
+   "id": "D2",
+   "label": "環境変数 ANTHROPIC_DEFAULT_MODEL=sonnet",
+   "args": [],
+   "env": {
+    "ANTHROPIC_DEFAULT_MODEL": "sonnet"
+   },
+   "projectSettings": null,
+   "localSettings": null,
+   "slashCommand": null
+  },
+  {
+   "id": "D3",
+   "label": "ANTHROPIC_DEFAULT_MODEL=sonnet と settings.json の haiku",
+   "args": [],
+   "env": {
+    "ANTHROPIC_DEFAULT_MODEL": "sonnet"
+   },
+   "projectSettings": {
+    "model": "haiku"
+   },
+   "localSettings": null,
+   "slashCommand": null
+  },
+  {
+   "id": "M3",
+   "label": "何も指定せずに起動し、セッションの中で /model（引数なし）",
+   "args": [],
+   "env": {},
+   "projectSettings": null,
+   "localSettings": null,
+   "slashCommand": "/model"
+  }
+ ],
+ "runs": [
+  {
+   "cond": "C0",
+   "n": 1,
+   "started": "2026-12-01T05:03:42.271Z",
+   "ms": 1949,
+   "exit": 0,
+   "initModels": [
+    "claude-fable-5-2"
+   ],
+   "answeredBy": "claude-fable-5-2",
+   "assistant": [
+    {
+     "model": "claude-fable-5-2",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-fable-5-2"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "C0",
+   "n": 2,
+   "started": "2026-12-01T05:03:44.221Z",
+   "ms": 2019,
+   "exit": 0,
+   "initModels": [
+    "claude-fable-5-2"
+   ],
+   "answeredBy": "claude-fable-5-2",
+   "assistant": [
+    {
+     "model": "claude-fable-5-2",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-fable-5-2"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "C0",
+   "n": 3,
+   "started": "2026-12-01T05:03:46.240Z",
+   "ms": 2102,
+   "exit": 0,
+   "initModels": [
+    "claude-fable-5-2"
+   ],
+   "answeredBy": "claude-fable-5-2",
+   "assistant": [
+    {
+     "model": "claude-fable-5-2",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-fable-5-2"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "X1",
+   "n": 1,
+   "started": "2026-12-01T05:03:48.343Z",
+   "ms": 2063,
+   "exit": 0,
+   "initModels": [
+    "claude-fable-5-2"
+   ],
+   "answeredBy": "claude-fable-5-2",
+   "assistant": [
+    {
+     "model": "claude-fable-5-2",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-fable-5-2"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "X1",
+   "n": 2,
+   "started": "2026-12-01T05:03:50.407Z",
+   "ms": 1927,
+   "exit": 0,
+   "initModels": [
+    "claude-fable-5-2"
+   ],
+   "answeredBy": "claude-fable-5-2",
+   "assistant": [
+    {
+     "model": "claude-fable-5-2",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-fable-5-2"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "X1",
+   "n": 3,
+   "started": "2026-12-01T05:03:52.335Z",
+   "ms": 1926,
+   "exit": 0,
+   "initModels": [
+    "claude-fable-5-2"
+   ],
+   "answeredBy": "claude-fable-5-2",
+   "assistant": [
+    {
+     "model": "claude-fable-5-2",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-fable-5-2"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "F1",
+   "n": 1,
+   "started": "2026-12-01T05:03:54.261Z",
+   "ms": 2101,
+   "exit": 0,
+   "initModels": [
+    "claude-sonnet-5-5"
+   ],
+   "answeredBy": "claude-sonnet-5-5",
+   "assistant": [
+    {
+     "model": "claude-sonnet-5-5",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-sonnet-5-5"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "F1",
+   "n": 2,
+   "started": "2026-12-01T05:03:56.363Z",
+   "ms": 1795,
+   "exit": 0,
+   "initModels": [
+    "claude-sonnet-5-5"
+   ],
+   "answeredBy": "claude-sonnet-5-5",
+   "assistant": [
+    {
+     "model": "claude-sonnet-5-5",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-sonnet-5-5"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "F1",
+   "n": 3,
+   "started": "2026-12-01T05:03:58.158Z",
+   "ms": 1716,
+   "exit": 0,
+   "initModels": [
+    "claude-sonnet-5-5"
+   ],
+   "answeredBy": "claude-sonnet-5-5",
+   "assistant": [
+    {
+     "model": "claude-sonnet-5-5",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-sonnet-5-5"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "F2",
+   "n": 1,
+   "started": "2026-12-01T05:03:59.875Z",
+   "ms": 2344,
+   "exit": 0,
+   "initModels": [
+    "claude-haiku-5-5"
+   ],
+   "answeredBy": "claude-haiku-5-5",
+   "assistant": [
+    {
+     "model": "claude-haiku-5-5",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-haiku-5-5"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "F2",
+   "n": 2,
+   "started": "2026-12-01T05:04:02.220Z",
+   "ms": 3378,
+   "exit": 0,
+   "initModels": [
+    "claude-haiku-5-5"
+   ],
+   "answeredBy": "claude-haiku-5-5",
+   "assistant": [
+    {
+     "model": "claude-haiku-5-5",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-haiku-5-5"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "F2",
+   "n": 3,
+   "started": "2026-12-01T05:04:05.598Z",
+   "ms": 2996,
+   "exit": 0,
+   "initModels": [
+    "claude-haiku-5-5"
+   ],
+   "answeredBy": "claude-haiku-5-5",
+   "assistant": [
+    {
+     "model": "claude-haiku-5-5",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-haiku-5-5"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "E1",
+   "n": 1,
+   "started": "2026-12-01T05:04:08.594Z",
+   "ms": 2068,
+   "exit": 0,
+   "initModels": [
+    "claude-haiku-5-5"
+   ],
+   "answeredBy": "claude-haiku-5-5",
+   "assistant": [
+    {
+     "model": "claude-haiku-5-5",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-haiku-5-5"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "E1",
+   "n": 2,
+   "started": "2026-12-01T05:04:10.663Z",
+   "ms": 2066,
+   "exit": 0,
+   "initModels": [
+    "claude-haiku-5-5"
+   ],
+   "answeredBy": "claude-haiku-5-5",
+   "assistant": [
+    {
+     "model": "claude-haiku-5-5",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-haiku-5-5"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "E1",
+   "n": 3,
+   "started": "2026-12-01T05:04:12.730Z",
+   "ms": 1984,
+   "exit": 0,
+   "initModels": [
+    "claude-haiku-5-5"
+   ],
+   "answeredBy": "claude-haiku-5-5",
+   "assistant": [
+    {
+     "model": "claude-haiku-5-5",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-haiku-5-5"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "S1",
+   "n": 1,
+   "started": "2026-12-01T05:04:14.714Z",
+   "ms": 1985,
+   "exit": 0,
+   "initModels": [
+    "claude-haiku-5-5"
+   ],
+   "answeredBy": "claude-haiku-5-5",
+   "assistant": [
+    {
+     "model": "claude-haiku-5-5",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-haiku-5-5"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "S1",
+   "n": 2,
+   "started": "2026-12-01T05:04:16.699Z",
+   "ms": 1970,
+   "exit": 0,
+   "initModels": [
+    "claude-haiku-5-5"
+   ],
+   "answeredBy": "claude-haiku-5-5",
+   "assistant": [
+    {
+     "model": "claude-haiku-5-5",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-haiku-5-5"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "S1",
+   "n": 3,
+   "started": "2026-12-01T05:04:18.670Z",
+   "ms": 2021,
+   "exit": 0,
+   "initModels": [
+    "claude-haiku-5-5"
+   ],
+   "answeredBy": "claude-haiku-5-5",
+   "assistant": [
+    {
+     "model": "claude-haiku-5-5",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-haiku-5-5"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "L1",
+   "n": 1,
+   "started": "2026-12-01T05:04:20.691Z",
+   "ms": 1876,
+   "exit": 0,
+   "initModels": [
+    "claude-sonnet-5-5"
+   ],
+   "answeredBy": "claude-sonnet-5-5",
+   "assistant": [
+    {
+     "model": "claude-sonnet-5-5",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-sonnet-5-5"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "L1",
+   "n": 2,
+   "started": "2026-12-01T05:04:22.568Z",
+   "ms": 1853,
+   "exit": 0,
+   "initModels": [
+    "claude-sonnet-5-5"
+   ],
+   "answeredBy": "claude-sonnet-5-5",
+   "assistant": [
+    {
+     "model": "claude-sonnet-5-5",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-sonnet-5-5"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "L1",
+   "n": 3,
+   "started": "2026-12-01T05:04:24.422Z",
+   "ms": 1952,
+   "exit": 0,
+   "initModels": [
+    "claude-sonnet-5-5"
+   ],
+   "answeredBy": "claude-sonnet-5-5",
+   "assistant": [
+    {
+     "model": "claude-sonnet-5-5",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-sonnet-5-5"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "D1",
+   "n": 1,
+   "started": "2026-12-01T05:04:26.374Z",
+   "ms": 1976,
+   "exit": 0,
+   "initModels": [
+    "claude-fable-5-2"
+   ],
+   "answeredBy": "claude-fable-5-2",
+   "assistant": [
+    {
+     "model": "claude-fable-5-2",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-fable-5-2"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "D1",
+   "n": 2,
+   "started": "2026-12-01T05:04:28.351Z",
+   "ms": 1949,
+   "exit": 0,
+   "initModels": [
+    "claude-fable-5-2"
+   ],
+   "answeredBy": "claude-fable-5-2",
+   "assistant": [
+    {
+     "model": "claude-fable-5-2",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-fable-5-2"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "D1",
+   "n": 3,
+   "started": "2026-12-01T05:04:30.300Z",
+   "ms": 1949,
+   "exit": 0,
+   "initModels": [
+    "claude-fable-5-2"
+   ],
+   "answeredBy": "claude-fable-5-2",
+   "assistant": [
+    {
+     "model": "claude-fable-5-2",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-fable-5-2"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "P1",
+   "n": 1,
+   "started": "2026-12-01T05:04:32.249Z",
+   "ms": 1971,
+   "exit": 0,
+   "initModels": [
+    "claude-sonnet-5-5"
+   ],
+   "answeredBy": "claude-sonnet-5-5",
+   "assistant": [
+    {
+     "model": "claude-sonnet-5-5",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-sonnet-5-5"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "P1",
+   "n": 2,
+   "started": "2026-12-01T05:04:34.221Z",
+   "ms": 1735,
+   "exit": 0,
+   "initModels": [
+    "claude-sonnet-5-5"
+   ],
+   "answeredBy": "claude-sonnet-5-5",
+   "assistant": [
+    {
+     "model": "claude-sonnet-5-5",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-sonnet-5-5"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "P1",
+   "n": 3,
+   "started": "2026-12-01T05:04:35.956Z",
+   "ms": 2316,
+   "exit": 0,
+   "initModels": [
+    "claude-sonnet-5-5"
+   ],
+   "answeredBy": "claude-sonnet-5-5",
+   "assistant": [
+    {
+     "model": "claude-sonnet-5-5",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-sonnet-5-5"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "P2",
+   "n": 1,
+   "started": "2026-12-01T05:04:38.272Z",
+   "ms": 1713,
+   "exit": 0,
+   "initModels": [
+    "claude-sonnet-5-5"
+   ],
+   "answeredBy": "claude-sonnet-5-5",
+   "assistant": [
+    {
+     "model": "claude-sonnet-5-5",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-sonnet-5-5"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "P2",
+   "n": 2,
+   "started": "2026-12-01T05:04:39.986Z",
+   "ms": 1882,
+   "exit": 0,
+   "initModels": [
+    "claude-sonnet-5-5"
+   ],
+   "answeredBy": "claude-sonnet-5-5",
+   "assistant": [
+    {
+     "model": "claude-sonnet-5-5",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-sonnet-5-5"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "P2",
+   "n": 3,
+   "started": "2026-12-01T05:04:41.868Z",
+   "ms": 2100,
+   "exit": 0,
+   "initModels": [
+    "claude-sonnet-5-5"
+   ],
+   "answeredBy": "claude-sonnet-5-5",
+   "assistant": [
+    {
+     "model": "claude-sonnet-5-5",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-sonnet-5-5"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "P3",
+   "n": 1,
+   "started": "2026-12-01T05:04:43.969Z",
+   "ms": 1702,
+   "exit": 0,
+   "initModels": [
+    "claude-sonnet-5-5"
+   ],
+   "answeredBy": "claude-sonnet-5-5",
+   "assistant": [
+    {
+     "model": "claude-sonnet-5-5",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-sonnet-5-5"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "P3",
+   "n": 2,
+   "started": "2026-12-01T05:04:45.672Z",
+   "ms": 1811,
+   "exit": 0,
+   "initModels": [
+    "claude-sonnet-5-5"
+   ],
+   "answeredBy": "claude-sonnet-5-5",
+   "assistant": [
+    {
+     "model": "claude-sonnet-5-5",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-sonnet-5-5"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "P3",
+   "n": 3,
+   "started": "2026-12-01T05:04:47.483Z",
+   "ms": 1839,
+   "exit": 0,
+   "initModels": [
+    "claude-sonnet-5-5"
+   ],
+   "answeredBy": "claude-sonnet-5-5",
+   "assistant": [
+    {
+     "model": "claude-sonnet-5-5",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-sonnet-5-5"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "P4",
+   "n": 1,
+   "started": "2026-12-01T05:04:49.323Z",
+   "ms": 1909,
+   "exit": 0,
+   "initModels": [
+    "claude-sonnet-5-5"
+   ],
+   "answeredBy": "claude-sonnet-5-5",
+   "assistant": [
+    {
+     "model": "claude-sonnet-5-5",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-sonnet-5-5"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "P4",
+   "n": 2,
+   "started": "2026-12-01T05:04:51.232Z",
+   "ms": 1748,
+   "exit": 0,
+   "initModels": [
+    "claude-sonnet-5-5"
+   ],
+   "answeredBy": "claude-sonnet-5-5",
+   "assistant": [
+    {
+     "model": "claude-sonnet-5-5",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-sonnet-5-5"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "P4",
+   "n": 3,
+   "started": "2026-12-01T05:04:52.981Z",
+   "ms": 1690,
+   "exit": 0,
+   "initModels": [
+    "claude-sonnet-5-5"
+   ],
+   "answeredBy": "claude-sonnet-5-5",
+   "assistant": [
+    {
+     "model": "claude-sonnet-5-5",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-sonnet-5-5"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "P5",
+   "n": 1,
+   "started": "2026-12-01T05:04:54.672Z",
+   "ms": 1941,
+   "exit": 0,
+   "initModels": [
+    "claude-haiku-5-5"
+   ],
+   "answeredBy": "claude-haiku-5-5",
+   "assistant": [
+    {
+     "model": "claude-haiku-5-5",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-haiku-5-5"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "P5",
+   "n": 2,
+   "started": "2026-12-01T05:04:56.613Z",
+   "ms": 2164,
+   "exit": 0,
+   "initModels": [
+    "claude-haiku-5-5"
+   ],
+   "answeredBy": "claude-haiku-5-5",
+   "assistant": [
+    {
+     "model": "claude-haiku-5-5",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-haiku-5-5"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "P5",
+   "n": 3,
+   "started": "2026-12-01T05:04:58.778Z",
+   "ms": 2496,
+   "exit": 0,
+   "initModels": [
+    "claude-haiku-5-5"
+   ],
+   "answeredBy": "claude-haiku-5-5",
+   "assistant": [
+    {
+     "model": "claude-haiku-5-5",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-haiku-5-5"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "M1",
+   "n": 1,
+   "started": "2026-12-01T05:05:01.275Z",
+   "ms": 2021,
+   "exit": 0,
+   "initModels": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+   ],
+   "answeredBy": "claude-haiku-5-5",
+   "assistant": [
+    {
+     "model": "<synthetic>",
+     "text": "Set model to `Haiku 5.5` for this session only"
+    },
+    {
+     "model": "claude-haiku-5-5",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "Set model to `Haiku 5.5` for this session only",
+     "isError": false,
+     "models": []
+    },
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-haiku-5-5"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "M1",
+   "n": 2,
+   "started": "2026-12-01T05:05:03.297Z",
+   "ms": 2198,
+   "exit": 0,
+   "initModels": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+   ],
+   "answeredBy": "claude-haiku-5-5",
+   "assistant": [
+    {
+     "model": "<synthetic>",
+     "text": "Set model to `Haiku 5.5` for this session only"
+    },
+    {
+     "model": "claude-haiku-5-5",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "Set model to `Haiku 5.5` for this session only",
+     "isError": false,
+     "models": []
+    },
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-haiku-5-5"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "M1",
+   "n": 3,
+   "started": "2026-12-01T05:05:05.496Z",
+   "ms": 2246,
+   "exit": 0,
+   "initModels": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+   ],
+   "answeredBy": "claude-haiku-5-5",
+   "assistant": [
+    {
+     "model": "<synthetic>",
+     "text": "Set model to `Haiku 5.5` for this session only"
+    },
+    {
+     "model": "claude-haiku-5-5",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "Set model to `Haiku 5.5` for this session only",
+     "isError": false,
+     "models": []
+    },
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-haiku-5-5"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "M2",
+   "n": 1,
+   "started": "2026-12-01T05:05:07.743Z",
+   "ms": 2032,
+   "exit": 0,
+   "initModels": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+   ],
+   "answeredBy": "claude-haiku-5-5",
+   "assistant": [
+    {
+     "model": "<synthetic>",
+     "text": "Set model to `Haiku 5.5` for this session only\n     .claude/settings.json pins `Sonnet 5.5` — that applies on restart"
+    },
+    {
+     "model": "claude-haiku-5-5",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "Set model to `Haiku 5.5` for this session only\n     .claude/settings.json pins `Sonnet 5.5` — that applies on restart",
+     "isError": false,
+     "models": []
+    },
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-haiku-5-5"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "M2",
+   "n": 2,
+   "started": "2026-12-01T05:05:09.776Z",
+   "ms": 2130,
+   "exit": 0,
+   "initModels": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+   ],
+   "answeredBy": "claude-haiku-5-5",
+   "assistant": [
+    {
+     "model": "<synthetic>",
+     "text": "Set model to `Haiku 5.5` for this session only\n     .claude/settings.json pins `Sonnet 5.5` — that applies on restart"
+    },
+    {
+     "model": "claude-haiku-5-5",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "Set model to `Haiku 5.5` for this session only\n     .claude/settings.json pins `Sonnet 5.5` — that applies on restart",
+     "isError": false,
+     "models": []
+    },
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-haiku-5-5"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "M2",
+   "n": 3,
+   "started": "2026-12-01T05:05:11.907Z",
+   "ms": 2190,
+   "exit": 0,
+   "initModels": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+   ],
+   "answeredBy": "claude-haiku-5-5",
+   "assistant": [
+    {
+     "model": "<synthetic>",
+     "text": "Set model to `Haiku 5.5` for this session only\n     .claude/settings.json pins `Sonnet 5.5` — that applies on restart"
+    },
+    {
+     "model": "claude-haiku-5-5",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "Set model to `Haiku 5.5` for this session only\n     .claude/settings.json pins `Sonnet 5.5` — that applies on restart",
+     "isError": false,
+     "models": []
+    },
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-haiku-5-5"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "A1",
+   "n": 1,
+   "started": "2026-12-01T05:05:14.098Z",
+   "ms": 1901,
+   "exit": 0,
+   "initModels": [
+    "claude-sonnet-5-5"
+   ],
+   "answeredBy": "claude-sonnet-5-5",
+   "assistant": [
+    {
+     "model": "claude-sonnet-5-5",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-sonnet-5-5"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "A1",
+   "n": 2,
+   "started": "2026-12-01T05:05:15.999Z",
+   "ms": 1775,
+   "exit": 0,
+   "initModels": [
+    "claude-sonnet-5-5"
+   ],
+   "answeredBy": "claude-sonnet-5-5",
+   "assistant": [
+    {
+     "model": "claude-sonnet-5-5",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-sonnet-5-5"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "A1",
+   "n": 3,
+   "started": "2026-12-01T05:05:17.775Z",
+   "ms": 1729,
+   "exit": 0,
+   "initModels": [
+    "claude-sonnet-5-5"
+   ],
+   "answeredBy": "claude-sonnet-5-5",
+   "assistant": [
+    {
+     "model": "claude-sonnet-5-5",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-sonnet-5-5"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "O1",
+   "n": 1,
+   "started": "2026-12-01T05:05:19.505Z",
+   "ms": 1893,
+   "exit": 0,
+   "initModels": [
+    "claude-sonnet-5-5"
+   ],
+   "answeredBy": "claude-sonnet-5-5",
+   "assistant": [
+    {
+     "model": "claude-sonnet-5-5",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-sonnet-5-5"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "O1",
+   "n": 2,
+   "started": "2026-12-01T05:05:21.399Z",
+   "ms": 1681,
+   "exit": 0,
+   "initModels": [
+    "claude-sonnet-5-5"
+   ],
+   "answeredBy": "claude-sonnet-5-5",
+   "assistant": [
+    {
+     "model": "claude-sonnet-5-5",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-sonnet-5-5"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "O1",
+   "n": 3,
+   "started": "2026-12-01T05:05:23.080Z",
+   "ms": 1891,
+   "exit": 0,
+   "initModels": [
+    "claude-sonnet-5-5"
+   ],
+   "answeredBy": "claude-sonnet-5-5",
+   "assistant": [
+    {
+     "model": "claude-sonnet-5-5",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-sonnet-5-5"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "O2",
+   "n": 1,
+   "started": "2026-12-01T05:05:24.971Z",
+   "ms": 2801,
+   "exit": 0,
+   "initModels": [
+    "claude-sonnet-5-5"
+   ],
+   "answeredBy": "claude-opus-5-5",
+   "assistant": [
+    {
+     "model": "claude-opus-5-5",
+     "text": ""
+    },
+    {
+     "model": "claude-opus-5-5",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-opus-5-5"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "O2",
+   "n": 2,
+   "started": "2026-12-01T05:05:27.773Z",
+   "ms": 2683,
+   "exit": 0,
+   "initModels": [
+    "claude-sonnet-5-5"
+   ],
+   "answeredBy": "claude-opus-5-5",
+   "assistant": [
+    {
+     "model": "claude-opus-5-5",
+     "text": ""
+    },
+    {
+     "model": "claude-opus-5-5",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-opus-5-5"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "O2",
+   "n": 3,
+   "started": "2026-12-01T05:05:30.457Z",
+   "ms": 3170,
+   "exit": 0,
+   "initModels": [
+    "claude-sonnet-5-5"
+   ],
+   "answeredBy": "claude-opus-5-5",
+   "assistant": [
+    {
+     "model": "claude-opus-5-5",
+     "text": ""
+    },
+    {
+     "model": "claude-opus-5-5",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-opus-5-5"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "T1",
+   "n": 1,
+   "started": "2026-12-01T05:05:33.627Z",
+   "ms": 1840,
+   "exit": 1,
+   "initModels": [
+    "sonet"
+   ],
+   "answeredBy": null,
+   "assistant": [
+    {
+     "model": "<synthetic>",
+     "text": "There's an issue with the selected model (sonet). It may not exist or you may not have access to it. Run --model to pick a different model."
+    }
+   ],
+   "results": [
+    {
+     "result": "There's an issue with the selected model (sonet). It may not exist or you may not have access to it. Run --model to pick a different model.",
+     "isError": true,
+     "models": []
+    }
+   ],
+   "stderr": "[claude-code:unrecognized_model] {\"model\":\"sonet\",\"query_source\":\"sdk\"}"
+  },
+  {
+   "cond": "T1",
+   "n": 2,
+   "started": "2026-12-01T05:05:35.468Z",
+   "ms": 1615,
+   "exit": 1,
+   "initModels": [
+    "sonet"
+   ],
+   "answeredBy": null,
+   "assistant": [
+    {
+     "model": "<synthetic>",
+     "text": "There's an issue with the selected model (sonet). It may not exist or you may not have access to it. Run --model to pick a different model."
+    }
+   ],
+   "results": [
+    {
+     "result": "There's an issue with the selected model (sonet). It may not exist or you may not have access to it. Run --model to pick a different model.",
+     "isError": true,
+     "models": []
+    }
+   ],
+   "stderr": "[claude-code:unrecognized_model] {\"model\":\"sonet\",\"query_source\":\"sdk\"}"
+  },
+  {
+   "cond": "T1",
+   "n": 3,
+   "started": "2026-12-01T05:05:37.084Z",
+   "ms": 1788,
+   "exit": 1,
+   "initModels": [
+    "sonet"
+   ],
+   "answeredBy": null,
+   "assistant": [
+    {
+     "model": "<synthetic>",
+     "text": "There's an issue with the selected model (sonet). It may not exist or you may not have access to it. Run --model to pick a different model."
+    }
+   ],
+   "results": [
+    {
+     "result": "There's an issue with the selected model (sonet). It may not exist or you may not have access to it. Run --model to pick a different model.",
+     "isError": true,
+     "models": []
+    }
+   ],
+   "stderr": "[claude-code:unrecognized_model] {\"model\":\"sonet\",\"query_source\":\"sdk\"}"
+  },
+  {
+   "cond": "T2",
+   "n": 1,
+   "started": "2026-12-01T05:05:38.872Z",
+   "ms": 1845,
+   "exit": 1,
+   "initModels": [
+    "claude-sonnet-9"
+   ],
+   "answeredBy": null,
+   "assistant": [
+    {
+     "model": "<synthetic>",
+     "text": "There's an issue with the selected model (claude-sonnet-9). It may not exist or you may not have access to it. Run --model to pick a different model."
+    }
+   ],
+   "results": [
+    {
+     "result": "There's an issue with the selected model (claude-sonnet-9). It may not exist or you may not have access to it. Run --model to pick a different model.",
+     "isError": true,
+     "models": []
+    }
+   ],
+   "stderr": "[claude-code:unrecognized_model] {\"model\":\"claude-sonnet-9\",\"query_source\":\"sdk\"}"
+  },
+  {
+   "cond": "T2",
+   "n": 2,
+   "started": "2026-12-01T05:05:40.717Z",
+   "ms": 1633,
+   "exit": 1,
+   "initModels": [
+    "claude-sonnet-9"
+   ],
+   "answeredBy": null,
+   "assistant": [
+    {
+     "model": "<synthetic>",
+     "text": "There's an issue with the selected model (claude-sonnet-9). It may not exist or you may not have access to it. Run --model to pick a different model."
+    }
+   ],
+   "results": [
+    {
+     "result": "There's an issue with the selected model (claude-sonnet-9). It may not exist or you may not have access to it. Run --model to pick a different model.",
+     "isError": true,
+     "models": []
+    }
+   ],
+   "stderr": "[claude-code:unrecognized_model] {\"model\":\"claude-sonnet-9\",\"query_source\":\"sdk\"}"
+  },
+  {
+   "cond": "T2",
+   "n": 3,
+   "started": "2026-12-01T05:05:42.350Z",
+   "ms": 1602,
+   "exit": 1,
+   "initModels": [
+    "claude-sonnet-9"
+   ],
+   "answeredBy": null,
+   "assistant": [
+    {
+     "model": "<synthetic>",
+     "text": "There's an issue with the selected model (claude-sonnet-9). It may not exist or you may not have access to it. Run --model to pick a different model."
+    }
+   ],
+   "results": [
+    {
+     "result": "There's an issue with the selected model (claude-sonnet-9). It may not exist or you may not have access to it. Run --model to pick a different model.",
+     "isError": true,
+     "models": []
+    }
+   ],
+   "stderr": "[claude-code:unrecognized_model] {\"model\":\"claude-sonnet-9\",\"query_source\":\"sdk\"}"
+  },
+  {
+   "cond": "D2",
+   "n": 1,
+   "started": "2026-12-01T05:06:30.600Z",
+   "ms": 1861,
+   "exit": 0,
+   "initModels": [
+    "claude-sonnet-5-5"
+   ],
+   "answeredBy": "claude-sonnet-5-5",
+   "assistant": [
+    {
+     "model": "claude-sonnet-5-5",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-sonnet-5-5"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "D2",
+   "n": 2,
+   "started": "2026-12-01T05:06:32.462Z",
+   "ms": 1675,
+   "exit": 0,
+   "initModels": [
+    "claude-sonnet-5-5"
+   ],
+   "answeredBy": "claude-sonnet-5-5",
+   "assistant": [
+    {
+     "model": "claude-sonnet-5-5",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-sonnet-5-5"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "D2",
+   "n": 3,
+   "started": "2026-12-01T05:06:34.137Z",
+   "ms": 1865,
+   "exit": 0,
+   "initModels": [
+    "claude-sonnet-5-5"
+   ],
+   "answeredBy": "claude-sonnet-5-5",
+   "assistant": [
+    {
+     "model": "claude-sonnet-5-5",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-sonnet-5-5"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "D3",
+   "n": 1,
+   "started": "2026-12-01T05:06:36.004Z",
+   "ms": 2565,
+   "exit": 0,
+   "initModels": [
+    "claude-haiku-5-5"
+   ],
+   "answeredBy": "claude-haiku-5-5",
+   "assistant": [
+    {
+     "model": "claude-haiku-5-5",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-haiku-5-5"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "D3",
+   "n": 2,
+   "started": "2026-12-01T05:06:38.570Z",
+   "ms": 1994,
+   "exit": 0,
+   "initModels": [
+    "claude-haiku-5-5"
+   ],
+   "answeredBy": "claude-haiku-5-5",
+   "assistant": [
+    {
+     "model": "claude-haiku-5-5",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-haiku-5-5"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "D3",
+   "n": 3,
+   "started": "2026-12-01T05:06:40.566Z",
+   "ms": 2155,
+   "exit": 0,
+   "initModels": [
+    "claude-haiku-5-5"
+   ],
+   "answeredBy": "claude-haiku-5-5",
+   "assistant": [
+    {
+     "model": "claude-haiku-5-5",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-haiku-5-5"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "M3",
+   "n": 1,
+   "started": "2026-12-01T05:06:42.722Z",
+   "ms": 1891,
+   "exit": 0,
+   "initModels": [
+    "claude-fable-5-2",
+    "claude-fable-5-2"
+   ],
+   "answeredBy": "claude-fable-5-2",
+   "assistant": [
+    {
+     "model": "<synthetic>",
+     "text": "Current model: `Fable 5.2`\nUsage: /model <name>. Available: sonnet, opus, haiku, fable, best, sonnet[1m], opus[1m], fable[1m], opusplan, default, or a full model ID."
+    },
+    {
+     "model": "claude-fable-5-2",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "Current model: `Fable 5.2`\nUsage: /model <name>. Available: sonnet, opus, haiku, fable, best, sonnet[1m], opus[1m], fable[1m], opusplan, default, or a full model ID.",
+     "isError": false,
+     "models": []
+    },
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-fable-5-2"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "M3",
+   "n": 2,
+   "started": "2026-12-01T05:06:44.613Z",
+   "ms": 1968,
+   "exit": 0,
+   "initModels": [
+    "claude-fable-5-2",
+    "claude-fable-5-2"
+   ],
+   "answeredBy": "claude-fable-5-2",
+   "assistant": [
+    {
+     "model": "<synthetic>",
+     "text": "Current model: `Fable 5.2`\nUsage: /model <name>. Available: sonnet, opus, haiku, fable, best, sonnet[1m], opus[1m], fable[1m], opusplan, default, or a full model ID."
+    },
+    {
+     "model": "claude-fable-5-2",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "Current model: `Fable 5.2`\nUsage: /model <name>. Available: sonnet, opus, haiku, fable, best, sonnet[1m], opus[1m], fable[1m], opusplan, default, or a full model ID.",
+     "isError": false,
+     "models": []
+    },
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-fable-5-2"
+     ]
+    }
+   ],
+   "stderr": ""
+  },
+  {
+   "cond": "M3",
+   "n": 3,
+   "started": "2026-12-01T05:06:46.582Z",
+   "ms": 1771,
+   "exit": 0,
+   "initModels": [
+    "claude-fable-5-2",
+    "claude-fable-5-2"
+   ],
+   "answeredBy": "claude-fable-5-2",
+   "assistant": [
+    {
+     "model": "<synthetic>",
+     "text": "Current model: `Fable 5.2`\nUsage: /model <name>. Available: sonnet, opus, haiku, fable, best, sonnet[1m], opus[1m], fable[1m], opusplan, default, or a full model ID."
+    },
+    {
+     "model": "claude-fable-5-2",
+     "text": "OK"
+    }
+   ],
+   "results": [
+    {
+     "result": "Current model: `Fable 5.2`\nUsage: /model <name>. Available: sonnet, opus, haiku, fable, best, sonnet[1m], opus[1m], fable[1m], opusplan, default, or a full model ID.",
+     "isError": false,
+     "models": []
+    },
+    {
+     "result": "OK",
+     "isError": false,
+     "models": [
+      "claude-fable-5-2"
+     ]
+    }
+   ],
+   "stderr": ""
+  }
+ ],
+ "supplement": {
+  "conds": [
+   "D2",
+   "D3",
+   "M3"
+  ],
+  "started": "2026-12-01T05:06:30.600Z",
+  "userSettingsHash": {
+   "before": "a4061b075103",
+   "after": "a4061b075103",
+   "unchanged": true
+  }
+ }
+}
