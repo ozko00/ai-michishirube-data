@@ -1,0 +1,400 @@
+{
+ "_publication": {
+  "dataset": "AI検証データ集（AIみちしるべ）",
+  "record": "2026-12-02-claude-code-pricing-model-cost-runs.json",
+  "url": "https://ai.sanvia.co.jp/data/experiments/2026-12-02-claude-code-pricing-model-cost-runs.json",
+  "index": "https://ai.sanvia.co.jp/data#d-2026-12-02-claude-code-pricing-model-cost-runs",
+  "articles": [
+   {
+    "title": "Claude Code（クロードコード）の料金とプラン｜Pro・Max・Ultra・APIの違いと、モデル別の1回のコストを実測",
+    "url": "https://ai.sanvia.co.jp/articles/claude-code-pricing"
+   }
+  ],
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "attribution": "AIみちしるべ（株式会社SANVIA） https://ai.sanvia.co.jp/data",
+  "notes": [
+   "AI の出力は、誤りを含めて手を加えずに載せています。出力が引用している法令・公的資料・ウェブページの文は、それぞれの出典の権利に従います。",
+   "この _publication の欄と下の masked 以外は、元の記録のままです。"
+  ],
+  "masked": "なし"
+ },
+ "title": "Claude Code のモデルごとの1回の作業のAPI換算額（同じバグ修正を4モデル×3回）",
+ "date": "2026-12-02",
+ "claudeCodeVersion": "2.1.334 (Claude Code)",
+ "method": "claude -p（--output-format json、--setting-sources project,local、--allowedTools Read,Edit,Bash(node test.js)、--permission-mode acceptEdits）。claude.ai のサブスクリプションでログイン。ANTHROPIC_・CLAUDE で始まる環境変数は外した。totalCostUsd は Claude Code がトークン数×リスト価格でローカルに概算した推定額で、サブスクリプションでは請求されない",
+ "prompt": "sum.js の sumPositive が負の数も足してしまうバグがあります。sum.js だけを直して、`node test.js` が「ok」と出ることを確かめてください。終わったら直した行を1行で答えてください。",
+ "files": {
+  "sum.js": "// 正の数だけを足す\nfunction sumPositive(xs) {\n  let total = 0;\n  for (const x of xs) {\n    if (x >= -Infinity) total += x;\n  }\n  return total;\n}\nmodule.exports = { sumPositive };\n",
+  "test.js": "const assert = require('node:assert');\nconst { sumPositive } = require('./sum.js');\nassert.strictEqual(sumPositive([1, 2, 3]), 6);\nassert.strictEqual(sumPositive([1, -2, 3]), 4);\nassert.strictEqual(sumPositive([-1, -2]), 0);\nassert.strictEqual(sumPositive([]), 0);\nconsole.log('ok');\n"
+ },
+ "models": [
+  "haiku",
+  "sonnet",
+  "opus",
+  "fable"
+ ],
+ "runsPerModel": 3,
+ "runs": [
+  {
+   "model": "haiku",
+   "n": 1,
+   "started": "2026-12-02T00:26:29.538Z",
+   "ms": 7777,
+   "exit": 0,
+   "isError": false,
+   "numTurns": 4,
+   "durationApiMs": 6317,
+   "totalCostUsd": 0.00431199,
+   "usage": {
+    "input": 6,
+    "output": 915,
+    "cacheRead": 58909,
+    "cacheCreation": 16324
+   },
+   "modelUsage": {
+    "claude-haiku-5-5": {
+     "input": 6,
+     "output": 915,
+     "cacheRead": 58909,
+     "cacheCreation": 16324,
+     "costUSD": 0.00431199
+    }
+   },
+   "testOk": true,
+   "fixedLine": "if (x > 0) total += x;",
+   "result": "直したのは sum.js の 5 行目です。\n\n```js\nif (x > 0) total += x;\n```\n\n`node test.js` は「ok」と出力しました。変更したのは sum.js だけです。",
+   "stderr": ""
+  },
+  {
+   "model": "sonnet",
+   "n": 1,
+   "started": "2026-12-02T00:26:37.347Z",
+   "ms": 7552,
+   "exit": 0,
+   "isError": false,
+   "numTurns": 4,
+   "durationApiMs": 6325,
+   "totalCostUsd": 0.0690345,
+   "usage": {
+    "input": 6,
+    "output": 550,
+    "cacheRead": 56545,
+    "cacheCreation": 14467
+   },
+   "modelUsage": {
+    "claude-sonnet-5-5": {
+     "input": 6,
+     "output": 550,
+     "cacheRead": 56545,
+     "cacheCreation": 14467,
+     "costUSD": 0.0690345
+    }
+   },
+   "testOk": true,
+   "fixedLine": "if (x > 0) total += x;",
+   "result": "`sum.js` の5行目を `if (x >= -Infinity) total += x;` から `if (x > 0) total += x;` に直しました。`node test.js` を実行して「ok」と出ることを確認しています。",
+   "stderr": ""
+  },
+  {
+   "model": "opus",
+   "n": 1,
+   "started": "2026-12-02T00:26:44.926Z",
+   "ms": 9241,
+   "exit": 0,
+   "isError": false,
+   "numTurns": 4,
+   "durationApiMs": 7999,
+   "totalCostUsd": 0.14232140000000001,
+   "usage": {
+    "input": 6,
+    "output": 648,
+    "cacheRead": 56887,
+    "cacheCreation": 14745
+   },
+   "modelUsage": {
+    "claude-opus-5-5": {
+     "input": 6,
+     "output": 648,
+     "cacheRead": 56887,
+     "cacheCreation": 14745,
+     "costUSD": 0.14232140000000001
+    }
+   },
+   "testOk": true,
+   "fixedLine": "if (x > 0) total += x;",
+   "result": "sum.js の5行目を直し、`node test.js` で「ok」と出ることを確かめました。\n\n直した行: `sum.js:5` `if (x >= -Infinity) total += x;` → `if (x > 0) total += x;`",
+   "stderr": ""
+  },
+  {
+   "model": "fable",
+   "n": 1,
+   "started": "2026-12-02T00:26:54.193Z",
+   "ms": 7773,
+   "exit": 0,
+   "isError": false,
+   "numTurns": 5,
+   "durationApiMs": 6660,
+   "totalCostUsd": 0.2961566,
+   "usage": {
+    "input": 8,
+    "output": 555,
+    "cacheRead": 86903,
+    "cacheCreation": 16032
+   },
+   "modelUsage": {
+    "claude-fable-5-2": {
+     "input": 8,
+     "output": 555,
+     "cacheRead": 86903,
+     "cacheCreation": 16032,
+     "costUSD": 0.2961566
+    }
+   },
+   "testOk": true,
+   "fixedLine": "if (x > 0) total += x;",
+   "result": "`sum.js` の5行目を `if (x >= -Infinity) total += x;` から `if (x > 0) total += x;` に直し、`node test.js` が「ok」と出ることを確認しました。",
+   "stderr": ""
+  },
+  {
+   "model": "haiku",
+   "n": 2,
+   "started": "2026-12-02T00:27:01.996Z",
+   "ms": 7389,
+   "exit": 0,
+   "isError": false,
+   "numTurns": 5,
+   "durationApiMs": 6265,
+   "totalCostUsd": 0.00473901,
+   "usage": {
+    "input": 8,
+    "output": 974,
+    "cacheRead": 85081,
+    "cacheCreation": 17002
+   },
+   "modelUsage": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 974,
+     "cacheRead": 85081,
+     "cacheCreation": 17002,
+     "costUSD": 0.00473901
+    }
+   },
+   "testOk": true,
+   "fixedLine": "if (x > 0) total += x;",
+   "result": "`node test.js` now prints `ok`.\n\n直した行: `sum.js` の 5 行目 `if (x >= -Infinity) total += x;` を `if (x > 0) total += x;` に変更しました。",
+   "stderr": ""
+  },
+  {
+   "model": "sonnet",
+   "n": 2,
+   "started": "2026-12-02T00:27:09.411Z",
+   "ms": 8155,
+   "exit": 0,
+   "isError": false,
+   "numTurns": 4,
+   "durationApiMs": 7106,
+   "totalCostUsd": 0.0687305,
+   "usage": {
+    "input": 6,
+    "output": 526,
+    "cacheRead": 56545,
+    "cacheCreation": 14451
+   },
+   "modelUsage": {
+    "claude-sonnet-5-5": {
+     "input": 6,
+     "output": 526,
+     "cacheRead": 56545,
+     "cacheCreation": 14451,
+     "costUSD": 0.0687305
+    }
+   },
+   "testOk": true,
+   "fixedLine": "if (x > 0) total += x;",
+   "result": "`sum.js` の5行目を `if (x >= -Infinity) total += x;` から `if (x > 0) total += x;` に直しました。`node test.js` は「ok」と出ました。",
+   "stderr": ""
+  },
+  {
+   "model": "opus",
+   "n": 2,
+   "started": "2026-12-02T00:27:17.597Z",
+   "ms": 9327,
+   "exit": 0,
+   "isError": false,
+   "numTurns": 4,
+   "durationApiMs": 8265,
+   "totalCostUsd": 0.14664,
+   "usage": {
+    "input": 8,
+    "output": 617,
+    "cacheRead": 83260,
+    "cacheCreation": 14702
+   },
+   "modelUsage": {
+    "claude-opus-5-5": {
+     "input": 8,
+     "output": 617,
+     "cacheRead": 83260,
+     "cacheCreation": 14702,
+     "costUSD": 0.14664
+    }
+   },
+   "testOk": true,
+   "fixedLine": "if (x > 0) total += x;",
+   "result": "直した行は `sum.js:5` の `if (x > 0) total += x;` です（元は `x >= -Infinity` で、すべての数が条件を通っていました）。`node test.js` を実行して「ok」と出ることを確認しました。",
+   "stderr": ""
+  },
+  {
+   "model": "fable",
+   "n": 2,
+   "started": "2026-12-02T00:27:26.954Z",
+   "ms": 8656,
+   "exit": 0,
+   "isError": false,
+   "numTurns": 5,
+   "durationApiMs": 7592,
+   "totalCostUsd": 0.2961566,
+   "usage": {
+    "input": 8,
+    "output": 555,
+    "cacheRead": 86903,
+    "cacheCreation": 16032
+   },
+   "modelUsage": {
+    "claude-fable-5-2": {
+     "input": 8,
+     "output": 555,
+     "cacheRead": 86903,
+     "cacheCreation": 16032,
+     "costUSD": 0.2961566
+    }
+   },
+   "testOk": true,
+   "fixedLine": "if (x > 0) total += x;",
+   "result": "`sum.js` の5行目を `if (x >= -Infinity) total += x;` から `if (x > 0) total += x;` に直し、`node test.js` が「ok」と出ることを確認しました。",
+   "stderr": ""
+  },
+  {
+   "model": "haiku",
+   "n": 3,
+   "started": "2026-12-02T00:27:35.640Z",
+   "ms": 6007,
+   "exit": 0,
+   "isError": false,
+   "numTurns": 4,
+   "durationApiMs": 4890,
+   "totalCostUsd": 0.0042296,
+   "usage": {
+    "input": 6,
+    "output": 797,
+    "cacheRead": 58910,
+    "cacheCreation": 16207
+   },
+   "modelUsage": {
+    "claude-haiku-5-5": {
+     "input": 6,
+     "output": 797,
+     "cacheRead": 58910,
+     "cacheCreation": 16207,
+     "costUSD": 0.0042296
+    }
+   },
+   "testOk": true,
+   "fixedLine": "if (x > 0) total += x;",
+   "result": "`node test.js` now prints `ok`.\n\n直した行は `sum.js` の 5 行目: `if (x >= -Infinity) total += x;` → `if (x > 0) total += x;`",
+   "stderr": ""
+  },
+  {
+   "model": "sonnet",
+   "n": 3,
+   "started": "2026-12-02T00:27:41.676Z",
+   "ms": 7737,
+   "exit": 0,
+   "isError": false,
+   "numTurns": 4,
+   "durationApiMs": 6714,
+   "totalCostUsd": 0.0687905,
+   "usage": {
+    "input": 6,
+    "output": 532,
+    "cacheRead": 56545,
+    "cacheCreation": 14451
+   },
+   "modelUsage": {
+    "claude-sonnet-5-5": {
+     "input": 6,
+     "output": 532,
+     "cacheRead": 56545,
+     "cacheCreation": 14451,
+     "costUSD": 0.0687905
+    }
+   },
+   "testOk": true,
+   "fixedLine": "if (x > 0) total += x;",
+   "result": "`sum.js` の5行目を `if (x >= -Infinity) total += x;` から `if (x > 0) total += x;` に直しました。`node test.js` で「ok」と出ることを確認済みです。",
+   "stderr": ""
+  },
+  {
+   "model": "opus",
+   "n": 3,
+   "started": "2026-12-02T00:27:49.444Z",
+   "ms": 8849,
+   "exit": 0,
+   "isError": false,
+   "numTurns": 4,
+   "durationApiMs": 7763,
+   "totalCostUsd": 0.14185160000000002,
+   "usage": {
+    "input": 6,
+    "output": 635,
+    "cacheRead": 56878,
+    "cacheCreation": 14719
+   },
+   "modelUsage": {
+    "claude-opus-5-5": {
+     "input": 6,
+     "output": 635,
+     "cacheRead": 56878,
+     "cacheCreation": 14719,
+     "costUSD": 0.14185160000000002
+    }
+   },
+   "testOk": true,
+   "fixedLine": "if (x > 0) total += x;",
+   "result": "`sum.js` の5行目を `if (x > 0) total += x;` に直したところ、`node test.js` で「ok」が出ました。",
+   "stderr": ""
+  },
+  {
+   "model": "fable",
+   "n": 3,
+   "started": "2026-12-02T00:27:58.322Z",
+   "ms": 6016,
+   "exit": 0,
+   "isError": false,
+   "numTurns": 4,
+   "durationApiMs": 4810,
+   "totalCostUsd": 0.2888882,
+   "usage": {
+    "input": 6,
+    "output": 399,
+    "cacheRead": 57361,
+    "cacheCreation": 16338
+   },
+   "modelUsage": {
+    "claude-fable-5-2": {
+     "input": 6,
+     "output": 399,
+     "cacheRead": 57361,
+     "cacheCreation": 16338,
+     "costUSD": 0.2888882
+    }
+   },
+   "testOk": true,
+   "fixedLine": "if (x > 0) total += x;",
+   "result": "`node test.js` は「ok」と出ました。直した行: `if (x >= -Infinity) total += x;` → `if (x > 0) total += x;`",
+   "stderr": ""
+  }
+ ]
+}
