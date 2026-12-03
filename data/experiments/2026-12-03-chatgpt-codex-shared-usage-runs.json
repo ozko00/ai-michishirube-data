@@ -1,0 +1,190 @@
+{
+ "_publication": {
+  "dataset": "AI検証データ集（AIみちしるべ）",
+  "record": "2026-12-03-chatgpt-codex-shared-usage-runs.json",
+  "url": "https://ai.sanvia.co.jp/data/experiments/2026-12-03-chatgpt-codex-shared-usage-runs.json",
+  "index": "https://ai.sanvia.co.jp/data#d-2026-12-03-chatgpt-codex-shared-usage-runs",
+  "articles": [
+   {
+    "title": "Codexの使用制限と上限の確認方法｜5時間・週の枠と、12月からのChatGPTとの共通化",
+    "url": "https://ai.sanvia.co.jp/articles/chatgpt-codex-shared-usage"
+   }
+  ],
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "attribution": "AIみちしるべ（株式会社SANVIA） https://ai.sanvia.co.jp/data",
+  "notes": [
+   "AI の出力は、誤りを含めて手を加えずに載せています。出力が引用している法令・公的資料・ウェブページの文は、それぞれの出典の権利に従います。",
+   "この _publication の欄と下の masked 以外は、元の記録のままです。"
+  ],
+  "masked": "なし"
+ },
+ "title": "Codex CLI の利用枠の表示（5時間・週）と1回の作業のトークン数（2026年12月3日・ChatGPT Plus）",
+ "date": "2026-12-03",
+ "tool": "Codex CLI 0.173.0（npx @openai/codex@0.173.0。ChatGPT のアカウントでサインイン）",
+ "method": "codex exec --json --skip-git-repo-check で、短い質問を3回、小さなプログラム作成を1回。トークン数は turn.completed の usage、枠の表示は同じ実行のセッション記録（~/.codex/sessions）の rate_limits の最後の値。同じアカウントで他の作業も動くことがあるため、％の変化は今回の作業だけの減り方とは限らない",
+ "runs": [
+  {
+   "n": 1,
+   "task": "短い質問",
+   "model": "gpt-6.2-sol",
+   "startedJst": "2026-12-03 09:03:15",
+   "seconds": 7,
+   "usage": {
+    "input_tokens": 17270,
+    "cached_input_tokens": 13696,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 5,
+    "reasoning_output_tokens": 0
+   },
+   "answer": "東京",
+   "rateLimitsAfter": {
+    "limitId": "codex",
+    "planType": "plus",
+    "primary": {
+     "usedPercent": 43,
+     "windowMinutes": 300,
+     "resetsAtJst": "2026-12-03 11:40 JST"
+    },
+    "secondary": {
+     "usedPercent": 9,
+     "windowMinutes": 10080,
+     "resetsAtJst": "2026-12-09 14:06 JST"
+    }
+   }
+  },
+  {
+   "n": 2,
+   "task": "短い質問",
+   "model": "gpt-6.2-sol",
+   "startedJst": "2026-12-03 09:03:39",
+   "seconds": 5,
+   "usage": {
+    "input_tokens": 17763,
+    "cached_input_tokens": 13696,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 5,
+    "reasoning_output_tokens": 0
+   },
+   "answer": "東京",
+   "rateLimitsAfter": {
+    "limitId": "codex",
+    "planType": "plus",
+    "primary": {
+     "usedPercent": 43,
+     "windowMinutes": 300,
+     "resetsAtJst": "2026-12-03 11:40 JST"
+    },
+    "secondary": {
+     "usedPercent": 9,
+     "windowMinutes": 10080,
+     "resetsAtJst": "2026-12-09 14:06 JST"
+    }
+   }
+  },
+  {
+   "n": 3,
+   "task": "短い質問",
+   "model": "gpt-6.2-sol",
+   "startedJst": "2026-12-03 09:03:44",
+   "seconds": 4,
+   "usage": {
+    "input_tokens": 17763,
+    "cached_input_tokens": 13696,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 5,
+    "reasoning_output_tokens": 0
+   },
+   "answer": "東京",
+   "rateLimitsAfter": {
+    "limitId": "codex",
+    "planType": "plus",
+    "primary": {
+     "usedPercent": 43,
+     "windowMinutes": 300,
+     "resetsAtJst": "2026-12-03 11:40 JST"
+    },
+    "secondary": {
+     "usedPercent": 9,
+     "windowMinutes": 10080,
+     "resetsAtJst": "2026-12-09 14:06 JST"
+    }
+   }
+  },
+  {
+   "n": 5,
+   "task": "小さなプログラム作成",
+   "model": "gpt-6.2-sol",
+   "startedJst": "2026-12-03 09:04:36",
+   "seconds": 24,
+   "usage": {
+    "input_tokens": 53131,
+    "cached_input_tokens": 44672,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 869,
+    "reasoning_output_tokens": 7
+   },
+   "answer": "[monthly.py](<作業フォルダ>/monthly.py) に `monthly_totals(path)` を実装しました。標準ライブラリだけを使い、`YYYY-MM` をキー、`Decimal` 型の合計を値とする辞書を返します。\n\n[test_monthly.py](<作業フォルダ>",
+   "rateLimitsAfter": {
+    "limitId": "codex",
+    "planType": "plus",
+    "primary": {
+     "usedPercent": 44,
+     "windowMinutes": 300,
+     "resetsAtJst": "2026-12-03 11:40 JST"
+    },
+    "secondary": {
+     "usedPercent": 9,
+     "windowMinutes": 10080,
+     "resetsAtJst": "2026-12-09 14:06 JST"
+    }
+   },
+   "testOk": true,
+   "testNote": "作業フォルダで編集部が python3 -m unittest を実行し Ran 3 tests ... OK"
+  }
+ ],
+ "failedRuns": [
+  {
+   "n": 4,
+   "task": "小さなプログラム作成",
+   "model": "gpt-6.2-sol",
+   "startedJst": "2026-12-03 09:03:48",
+   "seconds": 35,
+   "usage": {
+    "input_tokens": 91774,
+    "cached_input_tokens": 81536,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1200,
+    "reasoning_output_tokens": 16
+   },
+   "answer": "作業環境でファイルの書き込みに失敗し、`python3 -m unittest` もサンドボックスの初期化エラーで起動できませんでした。以下が `monthly.py` と `test_monthly.py` の内容です。集計結果のキーは `YYYY-MM`、値は小数を扱える `Decimal` です。\n\n**`monthly.py`**\n\n```python\nimport csv\nfrom datetime import date\nfrom decimal import Decimal\n\n\ndef monthly_totals(path):\n    \"\"\"Return the total a",
+   "rateLimitsAfter": {
+    "limitId": "codex",
+    "planType": "plus",
+    "primary": {
+     "usedPercent": 44,
+     "windowMinutes": 300,
+     "resetsAtJst": "2026-12-03 11:40 JST"
+    },
+    "secondary": {
+     "usedPercent": 9,
+     "windowMinutes": 10080,
+     "resetsAtJst": "2026-12-09 14:06 JST"
+    }
+   },
+   "note": "--sandbox workspace-write ではファイルの書き込みとテストの起動がサンドボックスの初期化エラーで失敗（Codex の答えより）。同じ依頼を --sandbox danger-full-access（作業用の一時フォルダ）でやり直したのが runs の4件目。回数に数えない"
+  }
+ ],
+ "officialPagesChecked": {
+  "fetchedJst": "2026-12-03 09:01",
+  "pages": [
+   "https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits",
+   "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan",
+   "https://help.openai.com/en/articles/12003714-chatgpt-business-models-and-limits",
+   "https://help.openai.com/en/articles/20001498-how-resets-work-in-codex",
+   "https://developers.openai.com/codex/pricing",
+   "https://developers.openai.com/codex/changelog",
+   "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+  ]
+ }
+}
