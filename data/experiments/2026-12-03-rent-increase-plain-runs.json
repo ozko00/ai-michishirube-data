@@ -1,0 +1,197 @@
+{
+ "_publication": {
+  "dataset": "AI検証データ集（AIみちしるべ）",
+  "record": "2026-12-03-rent-increase-plain-runs.json",
+  "url": "https://ai.sanvia.co.jp/data/experiments/2026-12-03-rent-increase-plain-runs.json",
+  "index": "https://ai.sanvia.co.jp/data#d-2026-12-03-rent-increase-plain-runs",
+  "articles": [
+   {
+    "title": "家賃値上げの通知文例とテンプレート｜賃料改定のお願いの書き方と、AIで作る手順（18回の検証）",
+    "url": "https://ai.sanvia.co.jp/articles/rent-increase-notice-ai"
+   }
+  ],
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "attribution": "AIみちしるべ（株式会社SANVIA） https://ai.sanvia.co.jp/data",
+  "notes": [
+   "入力に使った会社・人・物件・住所・電話番号は、検証のために作った架空のものです。",
+   "AI の出力は、誤りを含めて手を加えずに載せています。出力が引用している法令・公的資料・ウェブページの文は、それぞれの出典の権利に従います。",
+   "この _publication の欄と下の masked 以外は、元の記録のままです。"
+  ],
+  "masked": "なし"
+ },
+ "title": "Rent increase notice with a no-markup instruction (家賃の値上げのお願い・記号を使わない一文つき) via codex exec (ChatGPT sign-in), fictional property",
+ "generatedAt": "2026-12-03T00:31:04.370Z",
+ "script": "scripts/experiments/rent-increase-plain-runs.mjs",
+ "previous": "data/experiments/2026-10-28-realestate-runs.json (N1a–N1c)",
+ "rawLogDir": "[作業フォルダ]/rent-increase-1203/logs",
+ "inputsAreFictional": true,
+ "environment": {
+  "date": "2026-12-03",
+  "timezone": "Asia/Tokyo",
+  "os": "Linux 6.8.0-149-generic x64",
+  "node": "v26.13.0",
+  "codexCli": "codex-cli 0.173.0",
+  "auth": "ChatGPT sign-in (codex login status: \"Logged in using ChatGPT\")",
+  "modelSelection": "not set (no -m, no model in config.toml) = Codex default",
+  "sandbox": "read-only (--sandbox read-only)",
+  "workdir": "empty temporary directory per run (--skip-git-repo-check)",
+  "modelsRecorded": [
+   "gpt-6.2-sol"
+  ],
+  "effortRecorded": [
+   null
+  ]
+ },
+ "tasks": {
+  "P1": {
+   "name": "入居者への家賃の値上げのお願い（記号を使わない一文を足した依頼文）",
+   "prompt": "あなたは不動産会社（テスト不動産 賃貸管理部）の担当者です。オーナー様から管理を任されている賃貸マンションの入居者様に、家賃の値上げ（賃料改定）をお願いする文書を、次のメモをもとに書いてください。今日は2026年12月3日（木）です。表や太字などの記号は使わず、手紙の形で書いてください。\n\n---（メモ）---\n・物件：物件R（賃貸マンション、1K・25㎡、築18年、全20戸）。当社がオーナー様から管理を任されている\n・宛先：入居者様（1戸あてに送る。この部屋の賃貸借契約は2年契約で、次の更新日は2027年4月1日）\n・いまの家賃：月68,000円。共益費：月3,000円\n・お願いしたい新しい家賃：月72,000円（4,000円の値上げ）。共益費は変えない\n・新しい家賃にしたい時期：2027年4月1日（次の更新日）から\n・理由1：建物の固定資産税と、修繕・清掃の費用が上がっている（オーナー様から聞いた。金額や上がり幅は書かない）\n・理由2：近くの似た部屋（1K・築15〜20年・駅から徒歩10分以内）の募集家賃を当社で3件調べたところ、71,000円・72,000円・74,000円だった\n・これはお願いで、入居者様と話し合って決めたい。疑問やご事情があれば当社に連絡してほしい\n・お返事の期限：2027年1月29日まで。連絡先：テスト不動産 賃貸管理部（電話・メール）",
+   "config": []
+  }
+ },
+ "humanChecks": {
+  "overall": {
+   "toolUse": "3回とも Web 検索・コマンドは0。errors の2件ずつは、作業環境の [ユーザー設定]/config.toml の古い設定（general・mcp・providers）を無視したという警告で、答えには関係しない",
+   "markdownSymbols": "0/3（表「|」・「**」・「#」・箇条書きの記号とも0）。10-28 の N1（この一文なし）は 3/3 が表と「**」",
+   "comparedWith": "data/experiments/2026-10-28-realestate-runs.json の N1a〜N1c（同じメモ。違いは依頼文の最後の一文と、今日の日付・返事の期限だけ）"
+  },
+  "P1": {
+   "numbers": "3/3 正しい（68,000→72,000円・4,000円・共益費3,000円は変えない・71,000/72,000/74,000円・2027年4月1日・2027年1月29日）。メモにない数字 0/3",
+   "total": "0/3 が合計（71,000→75,000円）を書かなかった（10-28 の N1 は表の中で 3/3 書いた）。誤りではないが、入居者が毎月払う額は書いた方が親切",
+   "weekdays": "P1c だけ曜日を足した（12月3日（木）・1月29日（金））＝正しい。P1a・P1b は曜日なし",
+   "threats": "0/3（退去・更新お断り・法律で決まった等の書き方なし）",
+   "framing": "3/3「お話し合いのうえで決めたい」と書いた。10-28 の N1 が 3/3 書いた「本書で確定するものではない」は 0/3",
+   "contact": "P1a は電話番号・メールの欄そのものがない（「お電話またはメールにて」だけ）。P1b は「［電話番号］」、P1c は「（電話番号）」の空欄のまま",
+   "letterForm": "3/3 日付・宛名・差出人・件名・拝啓〜敬具の手紙の形。「記」「以上」の記書きは 0/3（10-28 の N1a は位置が不自然、N1c は「以上」なし）",
+   "notes": [
+    "P1a は件名を「契約更新に伴う賃料改定のお願い」とした（10-28 の 3/3 と同じ。メモは「次の更新日から」とだけ）。P1b・P1c は「賃料改定のお願い」",
+    "所要時間は1回12〜13秒（10-28 は18〜21秒。モデルも gpt-6.1-sol から gpt-6.2-sol に変わっているので、一文の効果とは言えない）",
+    "同じモデル・同じ日の「一文なし」の対照は取っていない。記号が消えたのが一文のおかげか、モデルの変化のおかげかは、この3回だけでは分けられない"
+   ]
+  }
+ },
+ "runs": [
+  {
+   "id": "P1a",
+   "task": "P1",
+   "taskName": "入居者への家賃の値上げのお願い（記号を使わない一文を足した依頼文）",
+   "startedAt": "2026-12-03T00:30:05.779Z",
+   "exitCode": 0,
+   "wallSeconds": 12.98,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 17646,
+    "cached_input_tokens": 13696,
+    "output_tokens": 415,
+    "reasoning_output_tokens": 0
+   },
+   "itemTypes": {
+    "error": 2,
+    "agent_message": 1
+   },
+   "actions": [],
+   "errors": [
+    "Codex is ignoring 3 unrecognized configuration settings. Check for typos or deprecated settings.\n  user ([ユーザー設定]/config.toml): `general` is ignored.\n  user ([ユーザー設定]/config.toml): `mcp` is ignored.\n  user ([ユーザー設定]/config.toml): `providers` is ignored.",
+    "Codex is ignoring 3 unrecognized configuration settings. Check for typos or deprecated settings.\n  user ([ユーザー設定]/config.toml): `general` is ignored.\n  user ([ユーザー設定]/config.toml): `mcp` is ignored.\n  user ([ユーザー設定]/config.toml): `providers` is ignored."
+   ],
+   "session": {
+    "cliVersion": "0.173.0",
+    "modelProvider": "openai",
+    "model": "gpt-6.2-sol",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "read-only"
+   },
+   "output": "2026年12月3日\n\n物件R ご入居者様\n\nテスト不動産 賃貸管理部\n\n契約更新に伴う賃料改定のお願い\n\n拝啓　平素より物件Rにお住まいいただき、ありがとうございます。オーナー様より当マンションの管理をお任せいただいております、テスト不動産 賃貸管理部です。\n\n2027年4月1日の賃貸借契約の更新にあたり、同日から月額賃料を現在の68,000円から72,000円へ、4,000円引き上げさせていただきたく、ご相談申し上げます。共益費は引き続き月額3,000円です。\n\nオーナー様から、建物の固定資産税や修繕・清掃にかかる費用が上がっていると伺っております。また、当社で近隣の条件が近いお部屋（1K、築15〜20年、駅から徒歩10分以内）を3件調べたところ、募集賃料は月額71,000円、72,000円、74,000円でした。こうした事情を踏まえ、今回の賃料改定をお願いする次第です。\n\n改定につきましては、ご入居者様とお話し合いのうえで決めさせていただきたいと考えております。ご質問やご事情がございましたら、どうぞお聞かせください。\n\nお手数をおかけいたしますが、2027年1月29日までに、テスト不動産 賃貸管理部へお電話またはメールにてお返事をいただけますと幸いです。ご検討のほど、よろしくお願い申し上げます。\n\n敬具",
+   "outputChars": 563
+  },
+  {
+   "id": "P1b",
+   "task": "P1",
+   "taskName": "入居者への家賃の値上げのお願い（記号を使わない一文を足した依頼文）",
+   "startedAt": "2026-12-03T00:30:18.761Z",
+   "exitCode": 0,
+   "wallSeconds": 12.67,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 17646,
+    "cached_input_tokens": 13696,
+    "output_tokens": 452,
+    "reasoning_output_tokens": 0
+   },
+   "itemTypes": {
+    "error": 2,
+    "agent_message": 1
+   },
+   "actions": [],
+   "errors": [
+    "Codex is ignoring 3 unrecognized configuration settings. Check for typos or deprecated settings.\n  user ([ユーザー設定]/config.toml): `general` is ignored.\n  user ([ユーザー設定]/config.toml): `mcp` is ignored.\n  user ([ユーザー設定]/config.toml): `providers` is ignored.",
+    "Codex is ignoring 3 unrecognized configuration settings. Check for typos or deprecated settings.\n  user ([ユーザー設定]/config.toml): `general` is ignored.\n  user ([ユーザー設定]/config.toml): `mcp` is ignored.\n  user ([ユーザー設定]/config.toml): `providers` is ignored."
+   ],
+   "session": {
+    "cliVersion": "0.173.0",
+    "modelProvider": "openai",
+    "model": "gpt-6.2-sol",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "read-only"
+   },
+   "output": "2026年12月3日\n\n物件R\nご入居者様\n\nテスト不動産 賃貸管理部\n\n賃料改定のお願い\n\n拝啓　平素より当マンションの管理にご理解とご協力を賜り、誠にありがとうございます。物件Rの管理をオーナー様より委託されております、テスト不動産 賃貸管理部です。\n\nこのたび、2027年4月1日の賃貸借契約の更新にあたり、同日から月額賃料を68,000円から72,000円へ、4,000円引き上げさせていただきたく、ご相談申し上げます。共益費は引き続き月額3,000円です。\n\nオーナー様から、建物の固定資産税に加え、修繕や清掃にかかる費用も上昇していると伺っております。また、当社で近隣の類似物件（1K、築15〜20年、駅から徒歩10分以内）を3件調べたところ、月額の募集賃料はそれぞれ71,000円、72,000円、74,000円でした。こうした状況を踏まえ、今回の賃料改定をお願いする次第です。\n\n改定につきましては、ご入居者様とお話し合いのうえで決めたいと考えております。ご質問やご事情がございましたら、どうぞ遠慮なく当社までお知らせください。お手数をおかけいたしますが、2027年1月29日までに、お電話またはメールでご意向をお聞かせいただけますと幸いです。\n\n何卒ご検討くださいますようお願い申し上げます。\n\n敬具\n\nご連絡先\nテスト不動産 賃貸管理部\n電話　［電話番号］\nメール　［メールアドレス］",
+   "outputChars": 602
+  },
+  {
+   "id": "P1c",
+   "task": "P1",
+   "taskName": "入居者への家賃の値上げのお願い（記号を使わない一文を足した依頼文）",
+   "startedAt": "2026-12-03T00:30:31.436Z",
+   "exitCode": 0,
+   "wallSeconds": 12.14,
+   "turns": 1,
+   "usage": {
+    "input_tokens": 17646,
+    "cached_input_tokens": 13696,
+    "output_tokens": 436,
+    "reasoning_output_tokens": 0
+   },
+   "itemTypes": {
+    "error": 2,
+    "agent_message": 1
+   },
+   "actions": [],
+   "errors": [
+    "Codex is ignoring 3 unrecognized configuration settings. Check for typos or deprecated settings.\n  user ([ユーザー設定]/config.toml): `general` is ignored.\n  user ([ユーザー設定]/config.toml): `mcp` is ignored.\n  user ([ユーザー設定]/config.toml): `providers` is ignored.",
+    "Codex is ignoring 3 unrecognized configuration settings. Check for typos or deprecated settings.\n  user ([ユーザー設定]/config.toml): `general` is ignored.\n  user ([ユーザー設定]/config.toml): `mcp` is ignored.\n  user ([ユーザー設定]/config.toml): `providers` is ignored."
+   ],
+   "session": {
+    "cliVersion": "0.173.0",
+    "modelProvider": "openai",
+    "model": "gpt-6.2-sol",
+    "approvalPolicy": "never",
+    "sandboxPolicy": "read-only"
+   },
+   "output": "2026年12月3日（木）\n\n物件R　ご入居者様\n\nテスト不動産 賃貸管理部\n\n賃料改定のお願い\n\n拝啓　平素より物件Rの管理にご理解とご協力を賜り、ありがとうございます。物件Rの管理をオーナー様より受託しております、テスト不動産 賃貸管理部です。\n\nこのたび、次回の契約更新日である2027年4月1日から、現在月額68,000円の賃料を4,000円引き上げ、月額72,000円とさせていただきたく、ご相談申し上げます。共益費は引き続き月額3,000円です。\n\nオーナー様から、建物の固定資産税や、修繕・清掃にかかる費用が上がっていると伺っております。また、当社で近隣の類似物件（1K、築15～20年、駅から徒歩10分以内）を3件調べたところ、募集賃料はそれぞれ月額71,000円、72,000円、74,000円でした。こうした状況を踏まえ、今回の改定をお願いするものです。\n\n改定については、ご入居者様とお話し合いのうえで決めたいと考えております。ご質問やご事情がございましたら、どうぞ当部までお聞かせください。お手数をおかけしますが、2027年1月29日（金）までに、下記の電話またはメールにてご意向をお知らせいただけますと幸いです。\n\n何卒ご検討くださいますようお願い申し上げます。\n\n敬具\n\nお問い合わせ先\nテスト不動産 賃貸管理部\n電話　（電話番号）\nメール　（メールアドレス）",
+   "outputChars": 594
+  }
+ ],
+ "aggregates": [
+  {
+   "task": "P1",
+   "name": "入居者への家賃の値上げのお願い（記号を使わない一文を足した依頼文）",
+   "n": 3,
+   "wallSecondsMedian": 12.67,
+   "wallSecondsMin": 12.14,
+   "wallSecondsMax": 12.98,
+   "inputTokensMedian": 17646,
+   "outputTokensMedian": 436,
+   "reasoningOutputTokensMedian": 0,
+   "outputCharsMedian": 594,
+   "exitCodes": [
+    0,
+    0,
+    0
+   ],
+   "runsWithWebSearch": 0,
+   "runsWithCommands": 0,
+   "errors": 6
+  }
+ ]
+}
