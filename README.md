@@ -10,9 +10,9 @@
 
 | 場所 | 中身 | 数 |
 |---|---|---|
-| [`templates/`](templates/) | 不動産の管理会社・管理組合・仲介の現場で使う書式（Word・Excel・PDF・テキスト）と記入例 | 44ファイル |
-| [`data/ai-kensho-data.csv`](data/ai-kensho-data.csv) | 検証の記録の一覧（CSV。67行） | 1ファイル |
-| [`data/experiments/`](data/experiments/) | 検証の記録の全文（AI への依頼文と、返ってきた出力） | 66ファイル |
+| [`templates/`](templates/) | 不動産の管理会社・管理組合・仲介の現場で使う書式（Word・Excel・PDF・テキスト）と記入例 | 74ファイル |
+| [`data/ai-kensho-data.csv`](data/ai-kensho-data.csv) | 検証の記録の一覧（CSV。71行） | 1ファイル |
+| [`data/experiments/`](data/experiments/) | 検証の記録の全文（AI への依頼文と、返ってきた出力） | 70ファイル |
 
 ## 書式（templates/）
 
@@ -40,12 +40,16 @@
 | 家賃滞納の督促状 | [Word](templates/yachin-tokusokujo.docx) ・ [PDF](templates/yachin-tokusokujo.pdf) ・ [テキスト](templates/yachin-tokusokujo.txt) | https://ai.sanvia.co.jp/articles/rent-arrears-reminder-ai |
 | オーナーチェンジのお知らせ | [Word](templates/owner-change-oshirase.docx) ・ [PDF](templates/owner-change-oshirase.pdf) ・ [テキスト](templates/owner-change-oshirase.txt) | https://ai.sanvia.co.jp/articles/owner-change-notice-ai |
 | 敷金精算書（原状回復費用の精算明細書） | [Excel](templates/shikikin-seisansho.xlsx) ・ [PDF](templates/shikikin-seisansho.pdf) ・ [テキスト](templates/shikikin-seisansho.txt) ・ [記入例（PDF）](templates/shikikin-seisansho-kinyurei.pdf) | https://ai.sanvia.co.jp/articles/deposit-settlement-ai |
+| 賃貸の解約通知書（解約届） | [Word](templates/kaiyaku-tsuchisho.docx) ・ [PDF](templates/kaiyaku-tsuchisho.pdf) ・ [テキスト](templates/kaiyaku-tsuchisho.txt) ・ [記入例（PDF）](templates/kaiyaku-tsuchisho-kinyurei.pdf) | https://ai.sanvia.co.jp/articles/rental-cancellation-notice-template |
+| 駐車場の解約通知書（月極） | [Word](templates/chushajo-kaiyaku-tsuchisho.docx) ・ [PDF](templates/chushajo-kaiyaku-tsuchisho.pdf) ・ [テキスト](templates/chushajo-kaiyaku-tsuchisho.txt) | https://ai.sanvia.co.jp/articles/rental-cancellation-notice-template |
+| 駐車場賃貸借契約書（月極・簡易版） | [Word](templates/chushajo-keiyakusho-kani.docx) ・ [PDF](templates/chushajo-keiyakusho-kani.pdf) ・ [テキスト](templates/chushajo-keiyakusho-kani.txt) ・ [記入例（PDF）](templates/chushajo-keiyakusho-kani-kinyurei.pdf) | https://ai.sanvia.co.jp/articles/parking-contract-template |
+| 駐車場賃貸借契約書（月極・標準版） | [Word](templates/chushajo-keiyakusho.docx) ・ [PDF](templates/chushajo-keiyakusho.pdf) ・ [テキスト](templates/chushajo-keiyakusho.txt) | https://ai.sanvia.co.jp/articles/parking-contract-template |
 
 ### 営業・来店
 
 | 書式 | ファイル | 使い方と注意点の記事 |
 |---|---|---|
-| 注文住宅（住宅営業）の来場ヒアリングシート | [Excel](templates/jutaku-eigyo-hearing-sheet.xlsx) ・ [PDF](templates/jutaku-eigyo-hearing-sheet.pdf) ・ [テキスト](templates/jutaku-eigyo-hearing-sheet.txt) | https://ai.sanvia.co.jp/articles/real-estate-hearing-sheet-ai |
+| 注文住宅（住宅営業）の来場ヒアリングシート | [Excel](templates/jutaku-eigyo-hearing-sheet.xlsx) ・ [PDF](templates/jutaku-eigyo-hearing-sheet.pdf) ・ [テキスト](templates/jutaku-eigyo-hearing-sheet.txt) ・ [記入例（PDF）](templates/jutaku-eigyo-hearing-sheet-kinyurei.pdf) | https://ai.sanvia.co.jp/articles/real-estate-hearing-sheet-ai |
 | 購入相談のヒアリングシート | [Excel](templates/fudosan-konyu-hearing-sheet.xlsx) ・ [PDF](templates/fudosan-konyu-hearing-sheet.pdf) ・ [テキスト](templates/fudosan-konyu-hearing-sheet.txt) | https://ai.sanvia.co.jp/articles/real-estate-hearing-sheet-ai |
 | 売却相談のヒアリングシート | [Excel](templates/fudosan-baikyaku-hearing-sheet.xlsx) ・ [PDF](templates/fudosan-baikyaku-hearing-sheet.pdf) ・ [テキスト](templates/fudosan-baikyaku-hearing-sheet.txt) | https://ai.sanvia.co.jp/articles/real-estate-hearing-sheet-ai |
 | 賃貸の来店ヒアリングシート | [Excel](templates/fudosan-hearing-sheet.xlsx) ・ [PDF](templates/fudosan-hearing-sheet.pdf) ・ [テキスト](templates/fudosan-hearing-sheet.txt) | https://ai.sanvia.co.jp/articles/real-estate-hearing-sheet-ai |
@@ -57,15 +61,29 @@
 | 買付証明書（購入申込書） | [Word](templates/kaitsuke-shomeisho.docx) ・ [PDF](templates/kaitsuke-shomeisho.pdf) ・ [テキスト](templates/kaitsuke-shomeisho.txt) ・ [記入例（PDF）](templates/kaitsuke-shomeisho-kinyurei.pdf) | https://ai.sanvia.co.jp/articles/kaitsuke-shomeisho-ai |
 | 売渡承諾書 | [Word](templates/uriwatashi-shodakusho.docx) ・ [PDF](templates/uriwatashi-shodakusho.pdf) ・ [テキスト](templates/uriwatashi-shodakusho.txt) ・ [記入例（PDF）](templates/uriwatashi-shodakusho-kinyurei.pdf) | https://ai.sanvia.co.jp/articles/kaitsuke-shomeisho-ai |
 
+### 売買・物件の紹介
+
+| 書式 | ファイル | 使い方と注意点の記事 |
+|---|---|---|
+| マイソク（販売図面）中古マンション | [Word](templates/hanbai-zumen-mansion.docx) ・ [Excel](templates/hanbai-zumen-mansion.xlsx) ・ [PDF](templates/hanbai-zumen-mansion.pdf) ・ [テキスト](templates/hanbai-zumen-mansion.txt) ・ [記入例（PDF）](templates/hanbai-zumen-mansion-kinyurei.pdf) | https://ai.sanvia.co.jp/articles/maisoku-ai |
+| マイソク（販売図面）中古戸建て | [Word](templates/hanbai-zumen-kodate.docx) ・ [Excel](templates/hanbai-zumen-kodate.xlsx) ・ [PDF](templates/hanbai-zumen-kodate.pdf) ・ [テキスト](templates/hanbai-zumen-kodate.txt) | https://ai.sanvia.co.jp/articles/maisoku-ai |
+
+### そのほかの書式（サイトの書式の一覧には載せず、記事で配っているもの）
+
+| 書式 | ファイル | 使い方と注意点の記事 |
+|---|---|---|
+| 生成AI利用規程（ひな形） | [Word](templates/ai-riyo-kitei.docx) ・ [PDF](templates/ai-riyo-kitei.pdf) ・ [テキスト](templates/ai-riyo-kitei.txt) | https://ai.sanvia.co.jp/articles/ai-usage-policy |
+| 生成AI利用ルール（テンプレート） | [Word](templates/ai-riyo-rule.docx) ・ [PDF](templates/ai-riyo-rule.pdf) ・ [テキスト](templates/ai-riyo-rule.txt) | https://ai.sanvia.co.jp/articles/ai-usage-policy |
+
 ファイルのない「文面だけ」の書式（ペットの注意文、たばこの注意文、お礼メール、年賀状の文例など）は、サイトの[書式の一覧](https://ai.sanvia.co.jp/templates)から記事を開いてコピーできます。
 
 ## 検証データ（data/）
 
 Codex CLI（OpenAI）と Claude Code に、不動産の実務・仕事の文書・コーディングの作業を頼んだ記録です。
-2026年10月19日から2026年12月4日までの67件、計1,497回の実行を一覧にしています（AIコーディングツール 22件・656回、仕事でのAI活用 9件・198回、不動産の実務 36件・643回）。
+2026年10月19日から2026年12月13日までの71件、計1,537回の実行を一覧にしています（AIコーディングツール 24件・678回、仕事でのAI活用 9件・198回、不動産の実務 38件・661回）。
 
 - **一覧**：[`data/ai-kensho-data.csv`](data/ai-kensho-data.csv)。列は、実施日・分野・題材・種類・実行回数・道具・モデル名・入力（架空かどうか）・補足・記事の URL・記事の題名・記録ファイル名・記録の全文の URL です。文字コードは UTF-8（BOM つき）で、Excel でそのまま開けます
-- **記録の全文**：[`data/experiments/`](data/experiments/)。一覧の67件のうち66件です。依頼文、出力、所要時間、編集部の判定などが、実行1回ごとに入っています。出力は、誤りを含めて手を加えていません。各 JSON の先頭の `_publication` に、出典・ライセンス・対応する記事・伏せた箇所の数を書いています
+- **記録の全文**：[`data/experiments/`](data/experiments/)。一覧の71件のうち70件です。依頼文、出力、所要時間、編集部の判定などが、実行1回ごとに入っています。出力は、誤りを含めて手を加えていません。各 JSON の先頭の `_publication` に、出典・ライセンス・対応する記事・伏せた箇所の数を書いています
 - **公開していない記録**：`2026-11-22-orca-bot-cli.md`（編集部の運用の設定を含むため）
 
 ### 検証の方法

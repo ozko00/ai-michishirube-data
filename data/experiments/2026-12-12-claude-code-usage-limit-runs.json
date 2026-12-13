@@ -1,0 +1,615 @@
+{
+ "_publication": {
+  "dataset": "AI検証データ集（AIみちしるべ）",
+  "record": "2026-12-12-claude-code-usage-limit-runs.json",
+  "url": "https://ai.sanvia.co.jp/data/experiments/2026-12-12-claude-code-usage-limit-runs.json",
+  "index": "https://ai.sanvia.co.jp/data#d-2026-12-12-claude-code-usage-limit-runs",
+  "articles": [
+   {
+    "title": "Claude Codeの使用制限（rate limit）とリセット時刻｜/usageで使用量を確認する方法と5時間・週の枠",
+    "url": "https://ai.sanvia.co.jp/articles/claude-code-usage-limit"
+   }
+  ],
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "attribution": "AIみちしるべ（株式会社SANVIA） https://ai.sanvia.co.jp/data",
+  "notes": [
+   "AI の出力は、誤りを含めて手を加えずに載せています。出力が引用している法令・公的資料・ウェブページの文は、それぞれの出典の権利に従います。",
+   "この _publication の欄と下の masked 以外は、元の記録のままです。"
+  ],
+  "masked": "なし"
+ },
+ "experiment": "claude-code-usage-limit",
+ "date": "2026-12-12",
+ "claudeCode": "2.1.346 (Claude Code)",
+ "os": "Ubuntu 24.04 (Linux 6.8)",
+ "login": "claude.ai のサブスクリプション（claude auth status の planTier は max_20x＝旧Max 20x、いまのUltra）",
+ "command": "claude -p \"<依頼文>\" --output-format stream-json --verbose --setting-sources project,local [--model <別名>]（空の作業フォルダで実行）",
+ "conditions": [
+  {
+   "id": "U-before",
+   "label": "/usage を3回（モデルを呼ぶ前）"
+  },
+  {
+   "id": "M-haiku",
+   "label": "--model haiku で「Reply with OK only.」を3回"
+  },
+  {
+   "id": "M-sonnet",
+   "label": "--model sonnet で同じ依頼を3回"
+  },
+  {
+   "id": "M-opus",
+   "label": "--model opus で同じ依頼を3回"
+  },
+  {
+   "id": "M-fable",
+   "label": "--model fable で同じ依頼を3回"
+  },
+  {
+   "id": "U-after",
+   "label": "/usage を3回（12回のあと）"
+  }
+ ],
+ "runsPerCondition": 3,
+ "note": "rateLimitEvents は stream-json の rate_limit_event の rate_limit_info をそのまま写した（utilization は 0〜1、resetsAt は Unix 秒。1797328800 = 2026-12-15 19:00 JST）。usageLines は /usage の出力のうち、プランの使用量の行だけを写した（その下の『使用量の内訳』はこのPCのプラグイン名・MCP サーバー名を含むので省いた）。costUsd は結果の total_cost_usd（API の単価で換算した額。サブスクリプションでは請求されない）。answeredBy は結果の modelUsage のキー。sonnet・opus・fable の実行には、依頼に答えるモデルのほかに haiku の呼び出しも記録された。",
+ "summary": {
+  "modelRunsCostUsdTotal": 1.879,
+  "usageBefore": [
+   "Current week (all models): 39% used · day 4 of 7 · resets Dec 15, 7pm (Asia/Tokyo)",
+   "Current week (Fable): 30% used · resets Dec 15, 7pm (Asia/Tokyo)"
+  ],
+  "usageAfter": [
+   "Current week (all models): 39% used · day 4 of 7 · resets Dec 15, 7pm (Asia/Tokyo)",
+   "Current week (Fable): 30% used · resets Dec 15, 7pm (Asia/Tokyo)"
+  ],
+  "fiveHourWindowSeen": false
+ },
+ "runs": [
+  {
+   "started": "2026-12-12T05:07:18.914Z",
+   "ms": 5658,
+   "exit": 0,
+   "initModel": "claude-fable-5-2",
+   "rateLimitEvents": [],
+   "costUsd": 0,
+   "numTurns": 0,
+   "answeredBy": [],
+   "isError": false,
+   "cond": "U-before",
+   "n": 1,
+   "usageLines": [
+    "You are currently using your subscription to power your Claude Code usage",
+    "Current week (all models): 39% used · day 4 of 7 · resets Dec 15, 7pm (Asia/Tokyo)",
+    "Current week (Fable): 30% used · resets Dec 15, 7pm (Asia/Tokyo)"
+   ]
+  },
+  {
+   "started": "2026-12-12T05:07:24.571Z",
+   "ms": 5212,
+   "exit": 0,
+   "initModel": "claude-fable-5-2",
+   "rateLimitEvents": [],
+   "costUsd": 0,
+   "numTurns": 0,
+   "answeredBy": [],
+   "isError": false,
+   "cond": "U-before",
+   "n": 2,
+   "usageLines": [
+    "You are currently using your subscription to power your Claude Code usage",
+    "Current week (all models): 39% used · day 4 of 7 · resets Dec 15, 7pm (Asia/Tokyo)",
+    "Current week (Fable): 30% used · resets Dec 15, 7pm (Asia/Tokyo)"
+   ]
+  },
+  {
+   "started": "2026-12-12T05:07:29.784Z",
+   "ms": 5430,
+   "exit": 0,
+   "initModel": "claude-fable-5-2",
+   "rateLimitEvents": [],
+   "costUsd": 0,
+   "numTurns": 0,
+   "answeredBy": [],
+   "isError": false,
+   "cond": "U-before",
+   "n": 3,
+   "usageLines": [
+    "You are currently using your subscription to power your Claude Code usage",
+    "Current week (all models): 39% used · day 4 of 7 · resets Dec 15, 7pm (Asia/Tokyo)",
+    "Current week (Fable): 30% used · resets Dec 15, 7pm (Asia/Tokyo)"
+   ]
+  },
+  {
+   "started": "2026-12-12T05:07:35.214Z",
+   "ms": 5856,
+   "exit": 0,
+   "initModel": "claude-haiku-5-5",
+   "rateLimitEvents": [
+    {
+     "status": "allowed",
+     "resetsAt": 1797328800,
+     "rateLimitType": "seven_day",
+     "overageStatus": "rejected",
+     "overageDisabledReason": "out_of_credits",
+     "isUsingOverage": false,
+     "unifiedWindows": {
+      "seven_day": {
+       "utilization": 0.39,
+       "resetsAt": 1797328800,
+       "status": "allowed"
+      }
+     }
+    }
+   ],
+   "costUsd": 0.00445654,
+   "numTurns": 1,
+   "answeredBy": [
+    "claude-haiku-5-5"
+   ],
+   "isError": false,
+   "cond": "M-haiku",
+   "n": 1,
+   "text": "OK",
+   "model": "claude-haiku-5-5"
+  },
+  {
+   "started": "2026-12-12T05:07:41.071Z",
+   "ms": 5848,
+   "exit": 0,
+   "initModel": "claude-haiku-5-5",
+   "rateLimitEvents": [
+    {
+     "status": "allowed",
+     "resetsAt": 1797328800,
+     "rateLimitType": "seven_day",
+     "overageStatus": "rejected",
+     "overageDisabledReason": "out_of_credits",
+     "isUsingOverage": false,
+     "unifiedWindows": {
+      "seven_day": {
+       "utilization": 0.39,
+       "resetsAt": 1797328800,
+       "status": "allowed"
+      }
+     }
+    }
+   ],
+   "costUsd": 0.0038199700000000002,
+   "numTurns": 1,
+   "answeredBy": [
+    "claude-haiku-5-5"
+   ],
+   "isError": false,
+   "cond": "M-haiku",
+   "n": 2,
+   "text": "OK",
+   "model": "claude-haiku-5-5"
+  },
+  {
+   "started": "2026-12-12T05:07:46.920Z",
+   "ms": 5794,
+   "exit": 0,
+   "initModel": "claude-haiku-5-5",
+   "rateLimitEvents": [
+    {
+     "status": "allowed",
+     "resetsAt": 1797328800,
+     "rateLimitType": "seven_day",
+     "overageStatus": "rejected",
+     "overageDisabledReason": "out_of_credits",
+     "isUsingOverage": false,
+     "unifiedWindows": {
+      "seven_day": {
+       "utilization": 0.39,
+       "resetsAt": 1797328800,
+       "status": "allowed"
+      }
+     }
+    }
+   ],
+   "costUsd": 0.00382107,
+   "numTurns": 1,
+   "answeredBy": [
+    "claude-haiku-5-5"
+   ],
+   "isError": false,
+   "cond": "M-haiku",
+   "n": 3,
+   "text": "OK",
+   "model": "claude-haiku-5-5"
+  },
+  {
+   "started": "2026-12-12T05:07:52.714Z",
+   "ms": 7349,
+   "exit": 0,
+   "initModel": "claude-sonnet-5-5",
+   "rateLimitEvents": [
+    {
+     "status": "allowed",
+     "resetsAt": 1797328800,
+     "rateLimitType": "seven_day",
+     "overageStatus": "rejected",
+     "overageDisabledReason": "out_of_credits",
+     "isUsingOverage": false,
+     "unifiedWindows": {
+      "seven_day": {
+       "utilization": 0.39,
+       "resetsAt": 1797328800,
+       "status": "allowed"
+      }
+     }
+    }
+   ],
+   "costUsd": 0.081586,
+   "numTurns": 1,
+   "answeredBy": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "isError": false,
+   "cond": "M-sonnet",
+   "n": 1,
+   "text": "OK",
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "started": "2026-12-12T05:08:00.064Z",
+   "ms": 6162,
+   "exit": 0,
+   "initModel": "claude-sonnet-5-5",
+   "rateLimitEvents": [
+    {
+     "status": "allowed",
+     "resetsAt": 1797328800,
+     "rateLimitType": "seven_day",
+     "overageStatus": "rejected",
+     "overageDisabledReason": "out_of_credits",
+     "isUsingOverage": false,
+     "unifiedWindows": {
+      "seven_day": {
+       "utilization": 0.39,
+       "resetsAt": 1797328800,
+       "status": "allowed"
+      }
+     }
+    }
+   ],
+   "costUsd": 0.07167210000000002,
+   "numTurns": 1,
+   "answeredBy": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "isError": false,
+   "cond": "M-sonnet",
+   "n": 2,
+   "text": "OK",
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "started": "2026-12-12T05:08:06.226Z",
+   "ms": 6227,
+   "exit": 0,
+   "initModel": "claude-sonnet-5-5",
+   "rateLimitEvents": [
+    {
+     "status": "allowed",
+     "resetsAt": 1797328800,
+     "rateLimitType": "seven_day",
+     "overageStatus": "rejected",
+     "overageDisabledReason": "out_of_credits",
+     "isUsingOverage": false,
+     "unifiedWindows": {
+      "seven_day": {
+       "utilization": 0.39,
+       "resetsAt": 1797328800,
+       "status": "allowed"
+      }
+     }
+    }
+   ],
+   "costUsd": 0.0716761,
+   "numTurns": 1,
+   "answeredBy": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "isError": false,
+   "cond": "M-sonnet",
+   "n": 3,
+   "text": "OK",
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "started": "2026-12-12T05:08:12.454Z",
+   "ms": 7586,
+   "exit": 0,
+   "initModel": "claude-opus-5-5",
+   "rateLimitEvents": [
+    {
+     "status": "allowed",
+     "resetsAt": 1797328800,
+     "rateLimitType": "seven_day",
+     "overageStatus": "rejected",
+     "overageDisabledReason": "out_of_credits",
+     "isUsingOverage": false,
+     "unifiedWindows": {
+      "seven_day": {
+       "utilization": 0.39,
+       "resetsAt": 1797328800,
+       "status": "allowed"
+      }
+     }
+    }
+   ],
+   "costUsd": 0.1626269,
+   "numTurns": 1,
+   "answeredBy": [
+    "claude-haiku-5-5",
+    "claude-opus-5-5"
+   ],
+   "isError": false,
+   "cond": "M-opus",
+   "n": 1,
+   "text": "OK",
+   "model": "claude-opus-5-5"
+  },
+  {
+   "started": "2026-12-12T05:08:20.040Z",
+   "ms": 6451,
+   "exit": 0,
+   "initModel": "claude-opus-5-5",
+   "rateLimitEvents": [
+    {
+     "status": "allowed",
+     "resetsAt": 1797328800,
+     "rateLimitType": "seven_day",
+     "overageStatus": "rejected",
+     "overageDisabledReason": "out_of_credits",
+     "isUsingOverage": false,
+     "unifiedWindows": {
+      "seven_day": {
+       "utilization": 0.39,
+       "resetsAt": 1797328800,
+       "status": "allowed"
+      }
+     }
+    }
+   ],
+   "costUsd": 0.14322189999999999,
+   "numTurns": 1,
+   "answeredBy": [
+    "claude-haiku-5-5",
+    "claude-opus-5-5"
+   ],
+   "isError": false,
+   "cond": "M-opus",
+   "n": 2,
+   "text": "OK",
+   "model": "claude-opus-5-5"
+  },
+  {
+   "started": "2026-12-12T05:08:26.491Z",
+   "ms": 7025,
+   "exit": 0,
+   "initModel": "claude-opus-5-5",
+   "rateLimitEvents": [
+    {
+     "status": "allowed",
+     "resetsAt": 1797328800,
+     "rateLimitType": "seven_day",
+     "overageStatus": "rejected",
+     "overageDisabledReason": "out_of_credits",
+     "isUsingOverage": false,
+     "unifiedWindows": {
+      "seven_day": {
+       "utilization": 0.39,
+       "resetsAt": 1797328800,
+       "status": "allowed"
+      }
+     }
+    }
+   ],
+   "costUsd": 0.1432144,
+   "numTurns": 1,
+   "answeredBy": [
+    "claude-haiku-5-5",
+    "claude-opus-5-5"
+   ],
+   "isError": false,
+   "cond": "M-opus",
+   "n": 3,
+   "text": "OK",
+   "model": "claude-opus-5-5"
+  },
+  {
+   "started": "2026-12-12T05:08:33.517Z",
+   "ms": 7434,
+   "exit": 0,
+   "initModel": "claude-fable-5-2",
+   "rateLimitEvents": [
+    {
+     "status": "allowed",
+     "resetsAt": 1797328800,
+     "rateLimitType": "seven_day",
+     "overageStatus": "rejected",
+     "overageDisabledReason": "out_of_credits",
+     "isUsingOverage": false,
+     "unifiedWindows": {
+      "seven_day": {
+       "utilization": 0.39,
+       "resetsAt": 1797328800,
+       "status": "allowed"
+      },
+      "seven_day_overage_included": {
+       "utilization": 0.3,
+       "resetsAt": 1797328800,
+       "status": "allowed"
+      }
+     }
+    }
+   ],
+   "costUsd": 0.6279520999999999,
+   "numTurns": 1,
+   "answeredBy": [
+    "claude-haiku-5-5",
+    "claude-fable-5-2"
+   ],
+   "isError": false,
+   "cond": "M-fable",
+   "n": 1,
+   "text": "OK",
+   "model": "claude-fable-5-2"
+  },
+  {
+   "started": "2026-12-12T05:08:40.951Z",
+   "ms": 7243,
+   "exit": 0,
+   "initModel": "claude-fable-5-2",
+   "rateLimitEvents": [
+    {
+     "status": "allowed",
+     "resetsAt": 1797328800,
+     "rateLimitType": "seven_day",
+     "overageStatus": "rejected",
+     "overageDisabledReason": "out_of_credits",
+     "isUsingOverage": false,
+     "unifiedWindows": {
+      "seven_day": {
+       "utilization": 0.39,
+       "resetsAt": 1797328800,
+       "status": "allowed"
+      },
+      "seven_day_overage_included": {
+       "utilization": 0.3,
+       "resetsAt": 1797328800,
+       "status": "allowed"
+      }
+     }
+    }
+   ],
+   "costUsd": 0.2824695,
+   "numTurns": 1,
+   "answeredBy": [
+    "claude-haiku-5-5",
+    "claude-fable-5-2"
+   ],
+   "isError": false,
+   "cond": "M-fable",
+   "n": 2,
+   "text": "OK",
+   "model": "claude-fable-5-2"
+  },
+  {
+   "started": "2026-12-12T05:08:48.194Z",
+   "ms": 7742,
+   "exit": 0,
+   "initModel": "claude-fable-5-2",
+   "rateLimitEvents": [
+    {
+     "status": "allowed",
+     "resetsAt": 1797328800,
+     "rateLimitType": "seven_day",
+     "overageStatus": "rejected",
+     "overageDisabledReason": "out_of_credits",
+     "isUsingOverage": false,
+     "unifiedWindows": {
+      "seven_day": {
+       "utilization": 0.39,
+       "resetsAt": 1797328800,
+       "status": "allowed"
+      },
+      "seven_day_overage_included": {
+       "utilization": 0.3,
+       "resetsAt": 1797328800,
+       "status": "allowed"
+      }
+     }
+    }
+   ],
+   "costUsd": 0.28246999999999994,
+   "numTurns": 1,
+   "answeredBy": [
+    "claude-haiku-5-5",
+    "claude-fable-5-2"
+   ],
+   "isError": false,
+   "cond": "M-fable",
+   "n": 3,
+   "text": "OK",
+   "model": "claude-fable-5-2"
+  },
+  {
+   "started": "2026-12-12T05:08:55.937Z",
+   "ms": 5414,
+   "exit": 0,
+   "initModel": "claude-fable-5-2",
+   "rateLimitEvents": [],
+   "costUsd": 0,
+   "numTurns": 0,
+   "answeredBy": [],
+   "isError": false,
+   "cond": "U-after",
+   "n": 1,
+   "usageLines": [
+    "You are currently using your subscription to power your Claude Code usage",
+    "Current week (all models): 39% used · day 4 of 7 · resets Dec 15, 7pm (Asia/Tokyo)",
+    "Current week (Fable): 30% used · resets Dec 15, 7pm (Asia/Tokyo)"
+   ]
+  },
+  {
+   "started": "2026-12-12T05:09:01.351Z",
+   "ms": 5299,
+   "exit": 0,
+   "initModel": "claude-fable-5-2",
+   "rateLimitEvents": [],
+   "costUsd": 0,
+   "numTurns": 0,
+   "answeredBy": [],
+   "isError": false,
+   "cond": "U-after",
+   "n": 2,
+   "usageLines": [
+    "You are currently using your subscription to power your Claude Code usage",
+    "Current week (all models): 39% used · day 4 of 7 · resets Dec 15, 7pm (Asia/Tokyo)",
+    "Current week (Fable): 30% used · resets Dec 15, 7pm (Asia/Tokyo)"
+   ]
+  },
+  {
+   "started": "2026-12-12T05:09:06.651Z",
+   "ms": 5349,
+   "exit": 0,
+   "initModel": "claude-fable-5-2",
+   "rateLimitEvents": [],
+   "costUsd": 0,
+   "numTurns": 0,
+   "answeredBy": [],
+   "isError": false,
+   "cond": "U-after",
+   "n": 3,
+   "usageLines": [
+    "You are currently using your subscription to power your Claude Code usage",
+    "Current week (all models): 39% used · day 4 of 7 · resets Dec 15, 7pm (Asia/Tokyo)",
+    "Current week (Fable): 30% used · resets Dec 15, 7pm (Asia/Tokyo)"
+   ]
+  }
+ ],
+ "supplement": {
+  "note": "記録の前の下調べ（2026-12-12 14:03〜14:04 JST、各1回。回数に含めない）",
+  "items": [
+   {
+    "command": "claude -p \"/status\"",
+    "result": "/status isn't available in this environment."
+   },
+   {
+    "command": "claude -p \"/cost\"",
+    "result": "/usage と同じ出力（公式ドキュメントでは /cost は /usage の別名）"
+   },
+   {
+    "command": "claude -p \"Reply with OK only.\" --model haiku",
+    "result": "rate_limit_event は seven_day の1つ（utilization 0.39）。five_hour は出ない"
+   }
+  ]
+ }
+}
