@@ -10,9 +10,9 @@
 
 | 場所 | 中身 | 数 |
 |---|---|---|
-| [`templates/`](templates/) | 不動産の管理会社・管理組合・仲介の現場で使う書式（Word・Excel・PDF・テキスト）と記入例 | 74ファイル |
-| [`data/ai-kensho-data.csv`](data/ai-kensho-data.csv) | 検証の記録の一覧（CSV。71行） | 1ファイル |
-| [`data/experiments/`](data/experiments/) | 検証の記録の全文（AI への依頼文と、返ってきた出力） | 70ファイル |
+| [`templates/`](templates/) | 不動産の管理会社・管理組合・仲介の現場で使う書式（Word・Excel・PDF・テキスト）と記入例 | 86ファイル |
+| [`data/ai-kensho-data.csv`](data/ai-kensho-data.csv) | 検証の記録の一覧（CSV。79行） | 1ファイル |
+| [`data/experiments/`](data/experiments/) | 検証の記録の全文（AI への依頼文と、返ってきた出力） | 78ファイル |
 
 ## 書式（templates/）
 
@@ -42,6 +42,7 @@
 | 敷金精算書（原状回復費用の精算明細書） | [Excel](templates/shikikin-seisansho.xlsx) ・ [PDF](templates/shikikin-seisansho.pdf) ・ [テキスト](templates/shikikin-seisansho.txt) ・ [記入例（PDF）](templates/shikikin-seisansho-kinyurei.pdf) | https://ai.sanvia.co.jp/articles/deposit-settlement-ai |
 | 賃貸の解約通知書（解約届） | [Word](templates/kaiyaku-tsuchisho.docx) ・ [PDF](templates/kaiyaku-tsuchisho.pdf) ・ [テキスト](templates/kaiyaku-tsuchisho.txt) ・ [記入例（PDF）](templates/kaiyaku-tsuchisho-kinyurei.pdf) | https://ai.sanvia.co.jp/articles/rental-cancellation-notice-template |
 | 駐車場の解約通知書（月極） | [Word](templates/chushajo-kaiyaku-tsuchisho.docx) ・ [PDF](templates/chushajo-kaiyaku-tsuchisho.pdf) ・ [テキスト](templates/chushajo-kaiyaku-tsuchisho.txt) | https://ai.sanvia.co.jp/articles/rental-cancellation-notice-template |
+| 定期借家の終了通知書 | [Word](templates/teishaku-shuryo-tsuchisho.docx) ・ [PDF](templates/teishaku-shuryo-tsuchisho.pdf) ・ [テキスト](templates/teishaku-shuryo-tsuchisho.txt) ・ [記入例（PDF）](templates/teishaku-shuryo-tsuchisho-kinyurei.pdf) | https://ai.sanvia.co.jp/articles/fixed-term-lease-end-notice |
 | 駐車場賃貸借契約書（月極・簡易版） | [Word](templates/chushajo-keiyakusho-kani.docx) ・ [PDF](templates/chushajo-keiyakusho-kani.pdf) ・ [テキスト](templates/chushajo-keiyakusho-kani.txt) ・ [記入例（PDF）](templates/chushajo-keiyakusho-kani-kinyurei.pdf) | https://ai.sanvia.co.jp/articles/parking-contract-template |
 | 駐車場賃貸借契約書（月極・標準版） | [Word](templates/chushajo-keiyakusho.docx) ・ [PDF](templates/chushajo-keiyakusho.pdf) ・ [テキスト](templates/chushajo-keiyakusho.txt) | https://ai.sanvia.co.jp/articles/parking-contract-template |
 
@@ -53,12 +54,14 @@
 | 購入相談のヒアリングシート | [Excel](templates/fudosan-konyu-hearing-sheet.xlsx) ・ [PDF](templates/fudosan-konyu-hearing-sheet.pdf) ・ [テキスト](templates/fudosan-konyu-hearing-sheet.txt) | https://ai.sanvia.co.jp/articles/real-estate-hearing-sheet-ai |
 | 売却相談のヒアリングシート | [Excel](templates/fudosan-baikyaku-hearing-sheet.xlsx) ・ [PDF](templates/fudosan-baikyaku-hearing-sheet.pdf) ・ [テキスト](templates/fudosan-baikyaku-hearing-sheet.txt) | https://ai.sanvia.co.jp/articles/real-estate-hearing-sheet-ai |
 | 賃貸の来店ヒアリングシート | [Excel](templates/fudosan-hearing-sheet.xlsx) ・ [PDF](templates/fudosan-hearing-sheet.pdf) ・ [テキスト](templates/fudosan-hearing-sheet.txt) | https://ai.sanvia.co.jp/articles/real-estate-hearing-sheet-ai |
+| 入居申込書（賃貸住宅・個人用） | [Word](templates/nyukyo-moushikomisho.docx) ・ [PDF](templates/nyukyo-moushikomisho.pdf) ・ [テキスト](templates/nyukyo-moushikomisho.txt) ・ [記入例（PDF）](templates/nyukyo-moushikomisho-kinyurei.pdf) | https://ai.sanvia.co.jp/articles/rental-application-form-template |
+| 入居申込書（賃貸住宅・法人用・社宅） | [Word](templates/nyukyo-moushikomisho-hojin.docx) ・ [PDF](templates/nyukyo-moushikomisho-hojin.pdf) ・ [テキスト](templates/nyukyo-moushikomisho-hojin.txt) | https://ai.sanvia.co.jp/articles/rental-application-form-template |
 
 ### 売買の申込み
 
 | 書式 | ファイル | 使い方と注意点の記事 |
 |---|---|---|
-| 買付証明書（購入申込書） | [Word](templates/kaitsuke-shomeisho.docx) ・ [PDF](templates/kaitsuke-shomeisho.pdf) ・ [テキスト](templates/kaitsuke-shomeisho.txt) ・ [記入例（PDF）](templates/kaitsuke-shomeisho-kinyurei.pdf) | https://ai.sanvia.co.jp/articles/kaitsuke-shomeisho-ai |
+| 買付証明書（購入申込書） | [Word](templates/kaitsuke-shomeisho.docx) ・ [Excel](templates/kaitsuke-shomeisho.xlsx) ・ [PDF](templates/kaitsuke-shomeisho.pdf) ・ [テキスト](templates/kaitsuke-shomeisho.txt) ・ [記入例（PDF）](templates/kaitsuke-shomeisho-kinyurei.pdf) | https://ai.sanvia.co.jp/articles/kaitsuke-shomeisho-ai |
 | 売渡承諾書 | [Word](templates/uriwatashi-shodakusho.docx) ・ [PDF](templates/uriwatashi-shodakusho.pdf) ・ [テキスト](templates/uriwatashi-shodakusho.txt) ・ [記入例（PDF）](templates/uriwatashi-shodakusho-kinyurei.pdf) | https://ai.sanvia.co.jp/articles/kaitsuke-shomeisho-ai |
 
 ### 売買・物件の紹介
@@ -80,10 +83,10 @@
 ## 検証データ（data/）
 
 Codex CLI（OpenAI）と Claude Code に、不動産の実務・仕事の文書・コーディングの作業を頼んだ記録です。
-2026年10月19日から2026年12月13日までの71件、計1,537回の実行を一覧にしています（AIコーディングツール 24件・678回、仕事でのAI活用 9件・198回、不動産の実務 38件・661回）。
+2026年10月19日から2026年12月20日までの79件、計1,708回の実行を一覧にしています（AIコーディングツール 29件・798回、仕事でのAI活用 10件・222回、不動産の実務 40件・688回）。
 
 - **一覧**：[`data/ai-kensho-data.csv`](data/ai-kensho-data.csv)。列は、実施日・分野・題材・種類・実行回数・道具・モデル名・入力（架空かどうか）・補足・記事の URL・記事の題名・記録ファイル名・記録の全文の URL です。文字コードは UTF-8（BOM つき）で、Excel でそのまま開けます
-- **記録の全文**：[`data/experiments/`](data/experiments/)。一覧の71件のうち70件です。依頼文、出力、所要時間、編集部の判定などが、実行1回ごとに入っています。出力は、誤りを含めて手を加えていません。各 JSON の先頭の `_publication` に、出典・ライセンス・対応する記事・伏せた箇所の数を書いています
+- **記録の全文**：[`data/experiments/`](data/experiments/)。一覧の79件のうち78件です。依頼文、出力、所要時間、編集部の判定などが、実行1回ごとに入っています。出力は、誤りを含めて手を加えていません。各 JSON の先頭の `_publication` に、出典・ライセンス・対応する記事・伏せた箇所の数を書いています
 - **公開していない記録**：`2026-11-22-orca-bot-cli.md`（編集部の運用の設定を含むため）
 
 ### 検証の方法

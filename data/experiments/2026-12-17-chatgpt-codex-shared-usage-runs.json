@@ -1,0 +1,128 @@
+{
+ "_publication": {
+  "dataset": "AI検証データ集（AIみちしるべ）",
+  "record": "2026-12-17-chatgpt-codex-shared-usage-runs.json",
+  "url": "https://ai.sanvia.co.jp/data/experiments/2026-12-17-chatgpt-codex-shared-usage-runs.json",
+  "index": "https://ai.sanvia.co.jp/data#d-2026-12-17-chatgpt-codex-shared-usage-runs",
+  "articles": [
+   {
+    "title": "Codexの使用制限と上限の確認方法｜12月14日からChatGPTと共通の枠に。5時間・週のリセットと残りの見方",
+    "url": "https://ai.sanvia.co.jp/articles/chatgpt-codex-shared-usage"
+   }
+  ],
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "attribution": "AIみちしるべ（株式会社SANVIA） https://ai.sanvia.co.jp/data",
+  "notes": [
+   "AI の出力は、誤りを含めて手を加えずに載せています。出力が引用している法令・公的資料・ウェブページの文は、それぞれの出典の権利に従います。",
+   "この _publication の欄と下の masked 以外は、元の記録のままです。"
+  ],
+  "masked": "なし"
+ },
+ "title": "ChatGPT と Codex の共通の枠が始まったあとの Codex CLI の枠の表示（2026年12月17日・ChatGPT Plus）",
+ "date": "2026-12-17",
+ "tool": "Codex CLI 0.178.0（npx @openai/codex@0.178.0。ChatGPT のアカウントでサインイン）",
+ "method": "codex exec --json --skip-git-repo-check で、12月3日と同じ短い質問を3回。モデルは指定せず既定（gpt-6.3-astra）。トークン数は turn.completed の usage、枠の表示は同じ実行のセッション記録（~/.codex/sessions）の rate_limits の最後の値。ChatGPT の設定 ＞ 使用量の画面は、作業したブラウザが ChatGPT にログインしていないため見ていない。同じアカウントで他の作業も動くことがあるため、％の変化は今回の作業だけの減り方とは限らない",
+ "background": "OpenAI は 2026-12-14 のリリースノートで、Plus・Pro・Business の ChatGPT と Codex が1つの使用量を共有すると告知（順次）。この記録は、その3日後の Plus のアカウントで CLI 側の表示がどうなっているかを見たもの",
+ "runs": [
+  {
+   "n": 1,
+   "task": "短い質問",
+   "prompt": "日本の首都はどこ？一語で",
+   "model": "gpt-6.3-astra",
+   "startedJst": "2026-12-17 09:06:48",
+   "usage": {
+    "input_tokens": 12009,
+    "cached_input_tokens": 9472,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 5,
+    "reasoning_output_tokens": 0
+   },
+   "answer": "東京",
+   "rateLimitsAfter": {
+    "limitId": "codex",
+    "planType": "plus",
+    "primary": {
+     "usedPercent": 64,
+     "windowMinutes": 300,
+     "resetsAtJst": "2026-12-17 11:18 JST"
+    },
+    "secondary": {
+     "usedPercent": 22,
+     "windowMinutes": 10080,
+     "resetsAtJst": "2026-12-23 06:30 JST"
+    },
+    "creditsBalance": "0",
+    "rateLimitReachedType": null
+   }
+  },
+  {
+   "n": 2,
+   "task": "短い質問",
+   "prompt": "日本の首都はどこ？一語で",
+   "model": "gpt-6.3-astra",
+   "startedJst": "2026-12-17 09:06:56",
+   "usage": {
+    "input_tokens": 12493,
+    "cached_input_tokens": 9472,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 5,
+    "reasoning_output_tokens": 0
+   },
+   "answer": "東京",
+   "rateLimitsAfter": {
+    "limitId": "codex",
+    "planType": "plus",
+    "primary": {
+     "usedPercent": 64,
+     "windowMinutes": 300,
+     "resetsAtJst": "2026-12-17 11:18 JST"
+    },
+    "secondary": {
+     "usedPercent": 22,
+     "windowMinutes": 10080,
+     "resetsAtJst": "2026-12-23 06:30 JST"
+    },
+    "creditsBalance": "0",
+    "rateLimitReachedType": null
+   }
+  },
+  {
+   "n": 3,
+   "task": "短い質問",
+   "prompt": "日本の首都はどこ？一語で",
+   "model": "gpt-6.3-astra",
+   "startedJst": "2026-12-17 09:07:02",
+   "usage": {
+    "input_tokens": 12493,
+    "cached_input_tokens": 9472,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 5,
+    "reasoning_output_tokens": 0
+   },
+   "answer": "東京",
+   "rateLimitsAfter": {
+    "limitId": "codex",
+    "planType": "plus",
+    "primary": {
+     "usedPercent": 64,
+     "windowMinutes": 300,
+     "resetsAtJst": "2026-12-17 11:18 JST"
+    },
+    "secondary": {
+     "usedPercent": 22,
+     "windowMinutes": 10080,
+     "resetsAtJst": "2026-12-23 06:30 JST"
+    },
+    "creditsBalance": "0",
+    "rateLimitReachedType": null
+   }
+  }
+ ],
+ "compareWith": "2026-12-03-chatgpt-codex-shared-usage-runs.json（Codex CLI 0.173.0・gpt-6.2-sol。週の枠のリセットは 2026-12-09 14:06 JST と表示）",
+ "notes": [
+  "3回とも答えは「東京」",
+  "枠の名前（limit_id）は 12月3日と同じ「codex」のまま。5時間（300分）と週（10,080分）の2つの枠が出た。この表示だけでは、このアカウントが共通の枠に切り替わったかは判断できない",
+  "週の枠のリセット時刻が 12月3日の記録（12-09 14:06）から7日刻みの時刻（14:06）ではなく 12-23 06:30 になっていた。理由は公式に書かれておらず、確かめていない（リセット権の使用でも週のリセット日が変わることがあるとヘルプにある）"
+ ]
+}

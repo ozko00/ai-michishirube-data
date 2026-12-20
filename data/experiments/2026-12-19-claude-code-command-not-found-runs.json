@@ -1,0 +1,524 @@
+{
+ "_publication": {
+  "dataset": "AI検証データ集（AIみちしるべ）",
+  "record": "2026-12-19-claude-code-command-not-found-runs.json",
+  "url": "https://ai.sanvia.co.jp/data/experiments/2026-12-19-claude-code-command-not-found-runs.json",
+  "index": "https://ai.sanvia.co.jp/data#d-2026-12-19-claude-code-command-not-found-runs",
+  "articles": [
+   {
+    "title": "Claude Codeで「command not found」が出たら｜claudeが見つからない原因とPATHの直し方を48回の再現で確かめた",
+    "url": "https://ai.sanvia.co.jp/articles/claude-code-command-not-found"
+   }
+  ],
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "attribution": "AIみちしるべ（株式会社SANVIA） https://ai.sanvia.co.jp/data",
+  "notes": [
+   "AI の出力は、誤りを含めて手を加えずに載せています。出力が引用している法令・公的資料・ウェブページの文は、それぞれの出典の権利に従います。",
+   "この _publication の欄と下の masked 以外は、元の記録のままです。"
+  ],
+  "masked": "なし"
+ },
+ "experiment": "claude-code-command-not-found",
+ "date": "2026-12-19",
+ "claude_code_version": "2.1.353",
+ "os": "Ubuntu 24.04.5 LTS / Linux 6.8.0-155-generic",
+ "bash": "GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)",
+ "node": "v26.13.1",
+ "npm": "11.20.0",
+ "note": "各回、空の HOME に公式インストーラで入れたものをハードリンクで写し、env -i（HOME・PATH・LANG・TERM・SHLVL=1 だけ。標準入力は /dev/null）で bash を起動。本物の HOME・PATH・設定ファイルは読ませていない。出力の HOME は ~、作業フォルダは <work>、ls のユーザー名は <user> に置き換えた。exit は終了コード（127 はコマンドが見つからない、126 は見つかったが実行できない）。",
+ "installer": {
+  "command": "env -i HOME=<空のフォルダ> PATH=/usr/local/bin:/usr/bin:/bin bash -c 'curl -fsSL https://claude.ai/install.sh | bash'",
+  "output": "Setting up Claude Code...\n\nChecking installation…\nInstalling Claude Code native build latest…\nSetting up launcher and shell integration…\n✔ Claude Code successfully installed!\n\n  Version: 2.1.353\n\n  Location: ~/.local/bin/claude\n\n\n  Next: Run claude to get started\n\n⚠ Setup notes:\n  ● Native installation exists but ~/.local/bin is not in your PATH. Run:\n\n    echo 'export PATH=\"$HOME/.local/bin:$PATH\"' >> your shell config file && source your shell config file\n\n\n✅ Installation complete!\n\nexit=0 start=2026-12-19T14:05:07+09:00 end=2026-12-19T14:05:16+09:00",
+  "note": "インストーラは ~/.bashrc などの設定ファイルを作らず、書き換えもしなかった（実行後の HOME に .bashrc・.profile は無い）。1回だけ実行し、各条件はこの HOME を写して使った。"
+ },
+ "npm_install": {
+  "commands": [
+   "npm install -g --prefix ~/.npm-global @anthropic-ai/claude-code（H1〜H3）",
+   "npm install -g --ignore-scripts --prefix ~/.npm-global @anthropic-ai/claude-code（I）"
+  ],
+  "note": "どちらも ~/.npm-global/bin/claude（../lib/node_modules/@anthropic-ai/claude-code/bin/claude.exe へのリンク）ができた。npm 11.20.0。"
+ },
+ "runs": [
+  {
+   "id": "A",
+   "n": 1,
+   "desc": "公式インストーラの直後。PATH に ~/.local/bin が無い（インストーラは設定ファイルを書き換えない）",
+   "exit": 127,
+   "stdout": "",
+   "stderr": "bash: line 1: claude: command not found",
+   "ms": 3,
+   "at": "2026-12-19T05:07:09.524Z"
+  },
+  {
+   "id": "A",
+   "n": 2,
+   "desc": "公式インストーラの直後。PATH に ~/.local/bin が無い（インストーラは設定ファイルを書き換えない）",
+   "exit": 127,
+   "stdout": "",
+   "stderr": "bash: line 1: claude: command not found",
+   "ms": 3,
+   "at": "2026-12-19T05:07:09.532Z"
+  },
+  {
+   "id": "A",
+   "n": 3,
+   "desc": "公式インストーラの直後。PATH に ~/.local/bin が無い（インストーラは設定ファイルを書き換えない）",
+   "exit": 127,
+   "stdout": "",
+   "stderr": "bash: line 1: claude: command not found",
+   "ms": 3,
+   "at": "2026-12-19T05:07:09.539Z"
+  },
+  {
+   "id": "A-ja",
+   "n": 1,
+   "desc": "A と同じ状態で LANG=ja_JP.UTF-8",
+   "exit": 127,
+   "stdout": "",
+   "stderr": "bash: 行 1: claude: コマンドが見つかりません",
+   "ms": 2,
+   "at": "2026-12-19T05:07:09.545Z"
+  },
+  {
+   "id": "A-ja",
+   "n": 2,
+   "desc": "A と同じ状態で LANG=ja_JP.UTF-8",
+   "exit": 127,
+   "stdout": "",
+   "stderr": "bash: 行 1: claude: コマンドが見つかりません",
+   "ms": 3,
+   "at": "2026-12-19T05:07:09.552Z"
+  },
+  {
+   "id": "A-ja",
+   "n": 3,
+   "desc": "A と同じ状態で LANG=ja_JP.UTF-8",
+   "exit": 127,
+   "stdout": "",
+   "stderr": "bash: 行 1: claude: コマンドが見つかりません",
+   "ms": 2,
+   "at": "2026-12-19T05:07:09.558Z"
+  },
+  {
+   "id": "B",
+   "n": 1,
+   "desc": "公式の確認コマンド（ls・PATH の確認・which -a・type -a・command -v）を A の状態で",
+   "exit": 0,
+   "stdout": "lrwxrwxrwx 1 <user> <user> 62 Dec 19 14:07 ~/.local/bin/claude -> ~/.local/share/claude/versions/2.1.353\n--- PATH check:\ngrep exit=1\n--- which -a:\nwhich exit=1\n--- type -a:\ntype exit=1\n--- command -v:\ncommand-v exit=1",
+   "stderr": "bash: line 1: type: claude: not found",
+   "ms": 6,
+   "at": "2026-12-19T05:07:09.568Z"
+  },
+  {
+   "id": "B",
+   "n": 2,
+   "desc": "公式の確認コマンド（ls・PATH の確認・which -a・type -a・command -v）を A の状態で",
+   "exit": 0,
+   "stdout": "lrwxrwxrwx 1 <user> <user> 62 Dec 19 14:07 ~/.local/bin/claude -> ~/.local/share/claude/versions/2.1.353\n--- PATH check:\ngrep exit=1\n--- which -a:\nwhich exit=1\n--- type -a:\ntype exit=1\n--- command -v:\ncommand-v exit=1",
+   "stderr": "bash: line 1: type: claude: not found",
+   "ms": 7,
+   "at": "2026-12-19T05:07:09.579Z"
+  },
+  {
+   "id": "B",
+   "n": 3,
+   "desc": "公式の確認コマンド（ls・PATH の確認・which -a・type -a・command -v）を A の状態で",
+   "exit": 0,
+   "stdout": "lrwxrwxrwx 1 <user> <user> 62 Dec 19 14:07 ~/.local/bin/claude -> ~/.local/share/claude/versions/2.1.353\n--- PATH check:\ngrep exit=1\n--- which -a:\nwhich exit=1\n--- type -a:\ntype exit=1\n--- command -v:\ncommand-v exit=1",
+   "stderr": "bash: line 1: type: claude: not found",
+   "ms": 6,
+   "at": "2026-12-19T05:07:09.589Z"
+  },
+  {
+   "id": "C1",
+   "n": 1,
+   "desc": "~/.bashrc に export を足したが、開いていたシェルで続けて実行（読み直していない）",
+   "exit": 127,
+   "stdout": "",
+   "stderr": "bash: line 1: claude: command not found",
+   "ms": 7,
+   "at": "2026-12-19T05:07:09.600Z"
+  },
+  {
+   "id": "C1",
+   "n": 2,
+   "desc": "~/.bashrc に export を足したが、開いていたシェルで続けて実行（読み直していない）",
+   "exit": 127,
+   "stdout": "",
+   "stderr": "bash: line 1: claude: command not found",
+   "ms": 2,
+   "at": "2026-12-19T05:07:09.606Z"
+  },
+  {
+   "id": "C1",
+   "n": 3,
+   "desc": "~/.bashrc に export を足したが、開いていたシェルで続けて実行（読み直していない）",
+   "exit": 127,
+   "stdout": "",
+   "stderr": "bash: line 1: claude: command not found",
+   "ms": 3,
+   "at": "2026-12-19T05:07:09.613Z"
+  },
+  {
+   "id": "C2",
+   "n": 1,
+   "desc": "C1 の状態で source ~/.bashrc してから実行",
+   "exit": 0,
+   "stdout": "2.1.353 (Claude Code)",
+   "stderr": "",
+   "ms": 13,
+   "at": "2026-12-19T05:07:09.630Z"
+  },
+  {
+   "id": "C2",
+   "n": 2,
+   "desc": "C1 の状態で source ~/.bashrc してから実行",
+   "exit": 0,
+   "stdout": "2.1.353 (Claude Code)",
+   "stderr": "",
+   "ms": 13,
+   "at": "2026-12-19T05:07:09.647Z"
+  },
+  {
+   "id": "C2",
+   "n": 3,
+   "desc": "C1 の状態で source ~/.bashrc してから実行",
+   "exit": 0,
+   "stdout": "2.1.353 (Claude Code)",
+   "stderr": "",
+   "ms": 10,
+   "at": "2026-12-19T05:07:09.662Z"
+  },
+  {
+   "id": "C3",
+   "n": 1,
+   "desc": "C1 の状態で新しい対話シェル（bash -i）を開いて実行",
+   "exit": 0,
+   "stdout": "To run a command as administrator (user \"root\"), use \"sudo <command>\".\nSee \"man sudo_root\" for details.\n\n2.1.353 (Claude Code)",
+   "stderr": "bash: cannot set terminal process group (591803): Inappropriate ioctl for device\nbash: no job control in this shell",
+   "ms": 11,
+   "at": "2026-12-19T05:07:09.677Z"
+  },
+  {
+   "id": "C3",
+   "n": 2,
+   "desc": "C1 の状態で新しい対話シェル（bash -i）を開いて実行",
+   "exit": 0,
+   "stdout": "To run a command as administrator (user \"root\"), use \"sudo <command>\".\nSee \"man sudo_root\" for details.\n\n2.1.353 (Claude Code)",
+   "stderr": "bash: cannot set terminal process group (591803): Inappropriate ioctl for device\nbash: no job control in this shell",
+   "ms": 12,
+   "at": "2026-12-19T05:07:09.693Z"
+  },
+  {
+   "id": "C3",
+   "n": 3,
+   "desc": "C1 の状態で新しい対話シェル（bash -i）を開いて実行",
+   "exit": 0,
+   "stdout": "To run a command as administrator (user \"root\"), use \"sudo <command>\".\nSee \"man sudo_root\" for details.\n\n2.1.353 (Claude Code)",
+   "stderr": "bash: cannot set terminal process group (591803): Inappropriate ioctl for device\nbash: no job control in this shell",
+   "ms": 12,
+   "at": "2026-12-19T05:07:09.709Z"
+  },
+  {
+   "id": "D1",
+   "n": 1,
+   "desc": "~/.bashrc にだけ書き、ログインシェル（bash -l。macOS のターミナルの bash と同じ起動のしかた）で実行。~/.bash_profile・~/.profile は無い",
+   "exit": 127,
+   "stdout": "",
+   "stderr": "bash: line 1: claude: command not found",
+   "ms": 8,
+   "at": "2026-12-19T05:07:09.722Z"
+  },
+  {
+   "id": "D1",
+   "n": 2,
+   "desc": "~/.bashrc にだけ書き、ログインシェル（bash -l。macOS のターミナルの bash と同じ起動のしかた）で実行。~/.bash_profile・~/.profile は無い",
+   "exit": 127,
+   "stdout": "",
+   "stderr": "bash: line 1: claude: command not found",
+   "ms": 6,
+   "at": "2026-12-19T05:07:09.732Z"
+  },
+  {
+   "id": "D1",
+   "n": 3,
+   "desc": "~/.bashrc にだけ書き、ログインシェル（bash -l。macOS のターミナルの bash と同じ起動のしかた）で実行。~/.bash_profile・~/.profile は無い",
+   "exit": 127,
+   "stdout": "",
+   "stderr": "bash: line 1: claude: command not found",
+   "ms": 7,
+   "at": "2026-12-19T05:07:09.742Z"
+  },
+  {
+   "id": "D2",
+   "n": 1,
+   "desc": "D1 と同じ行を ~/.bash_profile に書いてログインシェルで実行",
+   "exit": 0,
+   "stdout": "2.1.353 (Claude Code)",
+   "stderr": "",
+   "ms": 15,
+   "at": "2026-12-19T05:07:09.761Z"
+  },
+  {
+   "id": "D2",
+   "n": 2,
+   "desc": "D1 と同じ行を ~/.bash_profile に書いてログインシェルで実行",
+   "exit": 0,
+   "stdout": "2.1.353 (Claude Code)",
+   "stderr": "",
+   "ms": 15,
+   "at": "2026-12-19T05:07:09.780Z"
+  },
+  {
+   "id": "D2",
+   "n": 3,
+   "desc": "D1 と同じ行を ~/.bash_profile に書いてログインシェルで実行",
+   "exit": 0,
+   "stdout": "2.1.353 (Claude Code)",
+   "stderr": "",
+   "ms": 16,
+   "at": "2026-12-19T05:07:09.800Z"
+  },
+  {
+   "id": "E1",
+   "n": 1,
+   "desc": "PATH は通っているが ~/.local/bin/claude（リンク）が消えている。本体は ~/.local/share/claude/versions に残る",
+   "exit": 0,
+   "stdout": "claude exit=127\n--- versions:\n2.1.353",
+   "stderr": "bash: line 1: claude: command not found",
+   "ms": 3,
+   "at": "2026-12-19T05:07:09.808Z"
+  },
+  {
+   "id": "E1",
+   "n": 2,
+   "desc": "PATH は通っているが ~/.local/bin/claude（リンク）が消えている。本体は ~/.local/share/claude/versions に残る",
+   "exit": 0,
+   "stdout": "claude exit=127\n--- versions:\n2.1.353",
+   "stderr": "bash: line 1: claude: command not found",
+   "ms": 5,
+   "at": "2026-12-19T05:07:09.817Z"
+  },
+  {
+   "id": "E1",
+   "n": 3,
+   "desc": "PATH は通っているが ~/.local/bin/claude（リンク）が消えている。本体は ~/.local/share/claude/versions に残る",
+   "exit": 0,
+   "stdout": "claude exit=127\n--- versions:\n2.1.353",
+   "stderr": "bash: line 1: claude: command not found",
+   "ms": 4,
+   "at": "2026-12-19T05:07:09.825Z"
+  },
+  {
+   "id": "E2",
+   "n": 1,
+   "desc": "E1 の状態で、残っている本体から claude install を実行してリンクを作り直し、そのあと claude --version",
+   "exit": 0,
+   "stdout": "Checking installation…\nInstalling Claude Code native build latest…\nSetting up launcher and shell integration…\n✔ Claude Code successfully installed!\n\n  Version: 2.1.353\n\n  Location: ~/.local/bin/claude\n\n\n  Next: Run claude to get started\n--- after:\nlrwxrwxrwx 1 <user> <user> 63 Dec 19 14:07 ~/.local/bin/claude -> ~/.local/share/claude/versions/2.1.353\n2.1.353 (Claude Code)\nclaude exit=0",
+   "stderr": "",
+   "ms": 1549,
+   "at": "2026-12-19T05:07:11.379Z"
+  },
+  {
+   "id": "E2",
+   "n": 2,
+   "desc": "E1 の状態で、残っている本体から claude install を実行してリンクを作り直し、そのあと claude --version",
+   "exit": 0,
+   "stdout": "Checking installation…\nInstalling Claude Code native build latest…\nSetting up launcher and shell integration…\n✔ Claude Code successfully installed!\n\n  Version: 2.1.353\n\n  Location: ~/.local/bin/claude\n\n\n  Next: Run claude to get started\n--- after:\nlrwxrwxrwx 1 <user> <user> 63 Dec 19 14:07 ~/.local/bin/claude -> ~/.local/share/claude/versions/2.1.353\n2.1.353 (Claude Code)\nclaude exit=0",
+   "stderr": "",
+   "ms": 1124,
+   "at": "2026-12-19T05:07:12.507Z"
+  },
+  {
+   "id": "E2",
+   "n": 3,
+   "desc": "E1 の状態で、残っている本体から claude install を実行してリンクを作り直し、そのあと claude --version",
+   "exit": 0,
+   "stdout": "Checking installation…\nInstalling Claude Code native build latest…\nSetting up launcher and shell integration…\n✔ Claude Code successfully installed!\n\n  Version: 2.1.353\n\n  Location: ~/.local/bin/claude\n\n\n  Next: Run claude to get started\n--- after:\nlrwxrwxrwx 1 <user> <user> 63 Dec 19 14:07 ~/.local/bin/claude -> ~/.local/share/claude/versions/2.1.353\n2.1.353 (Claude Code)\nclaude exit=0",
+   "stderr": "",
+   "ms": 1105,
+   "at": "2026-12-19T05:07:13.616Z"
+  },
+  {
+   "id": "F",
+   "n": 1,
+   "desc": "PATH は通っているが、リンクの先の版（versions の中身）が消えている（壊れたリンク）",
+   "exit": 0,
+   "stdout": "claude exit=127\n--- ls:\nlrwxrwxrwx 1 <user> <user> 62 Dec 19 14:07 ~/.local/bin/claude -> ~/.local/share/claude/versions/2.1.353",
+   "stderr": "bash: line 1: claude: command not found",
+   "ms": 4,
+   "at": "2026-12-19T05:07:13.624Z"
+  },
+  {
+   "id": "F",
+   "n": 2,
+   "desc": "PATH は通っているが、リンクの先の版（versions の中身）が消えている（壊れたリンク）",
+   "exit": 0,
+   "stdout": "claude exit=127\n--- ls:\nlrwxrwxrwx 1 <user> <user> 62 Dec 19 14:07 ~/.local/bin/claude -> ~/.local/share/claude/versions/2.1.353",
+   "stderr": "bash: line 1: claude: command not found",
+   "ms": 3,
+   "at": "2026-12-19T05:07:13.631Z"
+  },
+  {
+   "id": "F",
+   "n": 3,
+   "desc": "PATH は通っているが、リンクの先の版（versions の中身）が消えている（壊れたリンク）",
+   "exit": 0,
+   "stdout": "claude exit=127\n--- ls:\nlrwxrwxrwx 1 <user> <user> 62 Dec 19 14:07 ~/.local/bin/claude -> ~/.local/share/claude/versions/2.1.353",
+   "stderr": "bash: line 1: claude: command not found",
+   "ms": 3,
+   "at": "2026-12-19T05:07:13.638Z"
+  },
+  {
+   "id": "G",
+   "n": 1,
+   "desc": "PATH は通っているが、本体に実行の権限が無い（chmod -x）",
+   "exit": 126,
+   "stdout": "",
+   "stderr": "bash: line 1: ~/.local/bin/claude: Permission denied",
+   "ms": 2,
+   "at": "2026-12-19T05:07:13.953Z"
+  },
+  {
+   "id": "G",
+   "n": 2,
+   "desc": "PATH は通っているが、本体に実行の権限が無い（chmod -x）",
+   "exit": 126,
+   "stdout": "",
+   "stderr": "bash: line 1: ~/.local/bin/claude: Permission denied",
+   "ms": 4,
+   "at": "2026-12-19T05:07:14.262Z"
+  },
+  {
+   "id": "G",
+   "n": 3,
+   "desc": "PATH は通っているが、本体に実行の権限が無い（chmod -x）",
+   "exit": 126,
+   "stdout": "",
+   "stderr": "bash: line 1: ~/.local/bin/claude: Permission denied",
+   "ms": 3,
+   "at": "2026-12-19T05:07:14.582Z"
+  },
+  {
+   "id": "H1",
+   "n": 1,
+   "desc": "npm install -g（--prefix ~/.npm-global）で入れ、その bin を PATH に入れていない",
+   "exit": 0,
+   "stdout": "claude exit=127\n--- npm ls:\n└── @anthropic-ai/claude-code@2.1.353",
+   "stderr": "bash: line 1: claude: command not found",
+   "ms": 156,
+   "at": "2026-12-19T05:07:15.094Z"
+  },
+  {
+   "id": "H1",
+   "n": 2,
+   "desc": "npm install -g（--prefix ~/.npm-global）で入れ、その bin を PATH に入れていない",
+   "exit": 0,
+   "stdout": "claude exit=127\n--- npm ls:\n└── @anthropic-ai/claude-code@2.1.353",
+   "stderr": "bash: line 1: claude: command not found",
+   "ms": 181,
+   "at": "2026-12-19T05:07:15.638Z"
+  },
+  {
+   "id": "H1",
+   "n": 3,
+   "desc": "npm install -g（--prefix ~/.npm-global）で入れ、その bin を PATH に入れていない",
+   "exit": 0,
+   "stdout": "claude exit=127\n--- npm ls:\n└── @anthropic-ai/claude-code@2.1.353",
+   "stderr": "bash: line 1: claude: command not found",
+   "ms": 215,
+   "at": "2026-12-19T05:07:16.236Z"
+  },
+  {
+   "id": "H2",
+   "n": 1,
+   "desc": "H1 で ~/.npm-global/bin を PATH に足して実行",
+   "exit": 0,
+   "stdout": "2.1.353 (Claude Code)",
+   "stderr": "",
+   "ms": 12,
+   "at": "2026-12-19T05:07:16.690Z"
+  },
+  {
+   "id": "H2",
+   "n": 2,
+   "desc": "H1 で ~/.npm-global/bin を PATH に足して実行",
+   "exit": 0,
+   "stdout": "2.1.353 (Claude Code)",
+   "stderr": "",
+   "ms": 11,
+   "at": "2026-12-19T05:07:17.131Z"
+  },
+  {
+   "id": "H2",
+   "n": 3,
+   "desc": "H1 で ~/.npm-global/bin を PATH に足して実行",
+   "exit": 0,
+   "stdout": "2.1.353 (Claude Code)",
+   "stderr": "",
+   "ms": 15,
+   "at": "2026-12-19T05:07:17.549Z"
+  },
+  {
+   "id": "H3",
+   "n": 1,
+   "desc": "npm で入れたのとは別の Node の bin だけが PATH にある（nvm で Node の版を切り替えたのと同じ形。nvm そのものは使っていない）",
+   "exit": 127,
+   "stdout": "",
+   "stderr": "bash: line 1: claude: command not found",
+   "ms": 2,
+   "at": "2026-12-19T05:07:17.932Z"
+  },
+  {
+   "id": "H3",
+   "n": 2,
+   "desc": "npm で入れたのとは別の Node の bin だけが PATH にある（nvm で Node の版を切り替えたのと同じ形。nvm そのものは使っていない）",
+   "exit": 127,
+   "stdout": "",
+   "stderr": "bash: line 1: claude: command not found",
+   "ms": 3,
+   "at": "2026-12-19T05:07:18.345Z"
+  },
+  {
+   "id": "H3",
+   "n": 3,
+   "desc": "npm で入れたのとは別の Node の bin だけが PATH にある（nvm で Node の版を切り替えたのと同じ形。nvm そのものは使っていない）",
+   "exit": 127,
+   "stdout": "",
+   "stderr": "bash: line 1: claude: command not found",
+   "ms": 3,
+   "at": "2026-12-19T05:07:18.788Z"
+  },
+  {
+   "id": "I",
+   "n": 1,
+   "desc": "npm install -g --ignore-scripts で入れた（postinstall が走らない）。bin は PATH にある",
+   "exit": 126,
+   "stdout": "",
+   "stderr": "Error: claude native binary not installed.\n\nClaude Code's install script didn't run, or the binary wasn't downloaded.\nnpm 12 and later skip install scripts by default. If your organization\nrestricts install scripts, ask before you run these commands.\n\nFor a global npm install, close Claude Code and reinstall the latest version:\n  npm i -g @anthropic-ai/claude-code --allow-scripts=@anthropic-ai/claude-code\n\nWith ignore-scripts on, run the script yourself:\n  node \"$(npm root -g)/@anthropic-ai/claude-code/install.cjs\"\n\nFor a local install, run this in the folder you installed to:\n  node node_modules/@anthropic-ai/claude-code/install.cjs\n\nTo fix future updates too, or for pnpm and --omit=optional, see:\n  https://code.claude.com/docs/en/troubleshoot-install#native-binary-not-found-after-npm-install",
+   "ms": 4,
+   "at": "2026-12-19T05:07:19.204Z"
+  },
+  {
+   "id": "I",
+   "n": 2,
+   "desc": "npm install -g --ignore-scripts で入れた（postinstall が走らない）。bin は PATH にある",
+   "exit": 126,
+   "stdout": "",
+   "stderr": "Error: claude native binary not installed.\n\nClaude Code's install script didn't run, or the binary wasn't downloaded.\nnpm 12 and later skip install scripts by default. If your organization\nrestricts install scripts, ask before you run these commands.\n\nFor a global npm install, close Claude Code and reinstall the latest version:\n  npm i -g @anthropic-ai/claude-code --allow-scripts=@anthropic-ai/claude-code\n\nWith ignore-scripts on, run the script yourself:\n  node \"$(npm root -g)/@anthropic-ai/claude-code/install.cjs\"\n\nFor a local install, run this in the folder you installed to:\n  node node_modules/@anthropic-ai/claude-code/install.cjs\n\nTo fix future updates too, or for pnpm and --omit=optional, see:\n  https://code.claude.com/docs/en/troubleshoot-install#native-binary-not-found-after-npm-install",
+   "ms": 3,
+   "at": "2026-12-19T05:07:19.567Z"
+  },
+  {
+   "id": "I",
+   "n": 3,
+   "desc": "npm install -g --ignore-scripts で入れた（postinstall が走らない）。bin は PATH にある",
+   "exit": 126,
+   "stdout": "",
+   "stderr": "Error: claude native binary not installed.\n\nClaude Code's install script didn't run, or the binary wasn't downloaded.\nnpm 12 and later skip install scripts by default. If your organization\nrestricts install scripts, ask before you run these commands.\n\nFor a global npm install, close Claude Code and reinstall the latest version:\n  npm i -g @anthropic-ai/claude-code --allow-scripts=@anthropic-ai/claude-code\n\nWith ignore-scripts on, run the script yourself:\n  node \"$(npm root -g)/@anthropic-ai/claude-code/install.cjs\"\n\nFor a local install, run this in the folder you installed to:\n  node node_modules/@anthropic-ai/claude-code/install.cjs\n\nTo fix future updates too, or for pnpm and --omit=optional, see:\n  https://code.claude.com/docs/en/troubleshoot-install#native-binary-not-found-after-npm-install",
+   "ms": 4,
+   "at": "2026-12-19T05:07:19.973Z"
+  }
+ ]
+}

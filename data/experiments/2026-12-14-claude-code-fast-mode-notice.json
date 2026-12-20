@@ -1,0 +1,125 @@
+{
+ "_publication": {
+  "dataset": "AI検証データ集（AIみちしるべ）",
+  "record": "2026-12-14-claude-code-fast-mode-notice.json",
+  "url": "https://ai.sanvia.co.jp/data/experiments/2026-12-14-claude-code-fast-mode-notice.json",
+  "index": "https://ai.sanvia.co.jp/data#d-2026-12-14-claude-code-fast-mode-notice",
+  "articles": [
+   {
+    "title": "Claude Codeの使用制限（rate limit）とリセット時刻｜/usageで使用量を確認する方法と5時間・週の枠",
+    "url": "https://ai.sanvia.co.jp/articles/claude-code-usage-limit"
+   }
+  ],
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "attribution": "AIみちしるべ（株式会社SANVIA） https://ai.sanvia.co.jp/data",
+  "notes": [
+   "AI の出力は、誤りを含めて手を加えずに載せています。出力が引用している法令・公的資料・ウェブページの文は、それぞれの出典の権利に従います。",
+   "この _publication の欄と下の masked 以外は、元の記録のままです。"
+  ],
+  "masked": "なし"
+ },
+ "experiment": "claude-code-fast-mode-notice",
+ "date": "2026-12-14",
+ "claudeCode": "2.1.346 (Claude Code)",
+ "os": "Ubuntu 24.04 (Linux 6.8)",
+ "login": "claude.ai のサブスクリプション（2026-12-12 の記録と同じアカウント。claude auth status の planTier は max_20x＝旧Max 20x、いまのUltra）",
+ "command": "claude -p \"<コマンド>\" --setting-sources project,local [--settings '{\"fastMode\": true}'] [--model <別名>] --output-format json（空の作業フォルダで実行）",
+ "note": "AI に依頼していない確認（/fast はモデルを呼ばない組み込みのコマンド）。どの回も total_cost_usd は 0、num_turns は 0、modelUsage は空。result は結果の result の文字列をそのまま写した。fastModeState は結果の fast_mode_state。-p では /fast は fast mode をオンにした --settings を付けたときだけ動き、切り替えはその実行の中だけ（公式ドキュメント「Speed up responses with fast mode」）。起動時の通知（2.1.345 で追加）は対話画面のもので、-p では確かめていない。2026-12-14 09:05〜09:06 JST に実行。 n=2 と同じ条件を --output-format stream-json --verbose でもう1回実行し、同じ result（init の model は claude-fable-5-2）だったので回数に含めていない。",
+ "runs": [
+  {
+   "n": 1,
+   "args": "/fast",
+   "settings": null,
+   "model": null,
+   "result": "Fast mode unavailable: Fast mode is not available in the Agent SDK",
+   "fastModeState": "off",
+   "fastModeDisabledReason": "sdk_opt_in_required",
+   "costUsd": 0
+  },
+  {
+   "n": 2,
+   "args": "/fast",
+   "settings": "{\"fastMode\": true}",
+   "model": null,
+   "result": "Fast mode OFF (this session only)",
+   "fastModeState": "off",
+   "fastModeDisabledReason": "sdk_opt_in_required",
+   "costUsd": 0
+  },
+  {
+   "n": 3,
+   "args": "/fast on",
+   "settings": "{\"fastMode\": true}",
+   "model": null,
+   "initModel": "claude-fable-5-2",
+   "result": "↯ Fast mode ON · $16/$80 per Mtok (this session only) · draws from usage credits",
+   "fastModeState": "on",
+   "costUsd": 0
+  },
+  {
+   "n": 4,
+   "args": "/fast off",
+   "settings": "{\"fastMode\": true}",
+   "model": null,
+   "result": "Fast mode OFF (this session only)",
+   "fastModeState": "off",
+   "fastModeDisabledReason": "sdk_opt_in_required",
+   "costUsd": 0
+  },
+  {
+   "n": 5,
+   "args": "/fast on",
+   "settings": "{\"fastMode\": true}",
+   "model": null,
+   "initModel": "claude-fable-5-2",
+   "result": "↯ Fast mode ON · $16/$80 per Mtok (this session only) · draws from usage credits",
+   "fastModeState": "on",
+   "costUsd": 0
+  },
+  {
+   "n": 6,
+   "args": "/fast on",
+   "settings": "{\"fastMode\": true}",
+   "model": "opus",
+   "result": "↯ Fast mode ON · $8/$40 per Mtok (this session only) · draws from usage credits",
+   "fastModeState": "on",
+   "costUsd": 0
+  },
+  {
+   "n": 7,
+   "args": "/fast on",
+   "settings": "{\"fastMode\": true}",
+   "model": "sonnet",
+   "result": "↯ Fast mode ON · model set to `Opus 5.5` · $8/$40 per Mtok (this session only) · draws from usage credits",
+   "fastModeState": "off",
+   "costUsd": 0
+  },
+  {
+   "n": 8,
+   "args": "/fast on",
+   "settings": "{\"fastMode\": true}",
+   "model": "haiku",
+   "result": "↯ Fast mode ON · model set to `Opus 5.5` · $8/$40 per Mtok (this session only) · draws from usage credits",
+   "fastModeState": "off",
+   "costUsd": 0
+  }
+ ],
+ "sources": [
+  {
+   "title": "Claude Code changelog（2.1.340 12-08・2.1.341 12-09・2.1.345 12-10）",
+   "url": "https://code.claude.com/docs/en/changelog",
+   "retrieved": "2026-12-14"
+  },
+  {
+   "title": "Speed up responses with fast mode",
+   "url": "https://code.claude.com/docs/en/fast-mode",
+   "retrieved": "2026-12-14"
+  },
+  {
+   "title": "Manage costs effectively",
+   "url": "https://code.claude.com/docs/en/costs",
+   "retrieved": "2026-12-14"
+  }
+ ]
+}
