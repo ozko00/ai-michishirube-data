@@ -1,0 +1,1342 @@
+{
+ "_publication": {
+  "dataset": "AI検証データ集（AIみちしるべ）",
+  "record": "2026-12-23-claude-code-worktree-runs.json",
+  "url": "https://ai.sanvia.co.jp/data/experiments/2026-12-23-claude-code-worktree-runs.json",
+  "index": "https://ai.sanvia.co.jp/data#d-2026-12-23-claude-code-worktree-runs",
+  "articles": [
+   {
+    "title": "Claude Codeのworktreeの使い方｜--worktreeで並列作業する手順と削除・.worktreeincludeを42回試した結果",
+    "url": "https://ai.sanvia.co.jp/articles/claude-code-worktree"
+   }
+  ],
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "attribution": "AIみちしるべ（株式会社SANVIA） https://ai.sanvia.co.jp/data",
+  "notes": [
+   "AI の出力は、誤りを含めて手を加えずに載せています。出力が引用している法令・公的資料・ウェブページの文は、それぞれの出典の権利に従います。",
+   "この _publication の欄と下の masked 以外は、元の記録のままです。"
+  ],
+  "masked": "なし"
+ },
+ "experiment": "claude-code-worktree",
+ "date": "2026-12-23",
+ "claude_code_version": "2.1.355 (Claude Code)",
+ "git_version": "git version 2.43.0",
+ "model_alias": "haiku",
+ "os": "Ubuntu 24.04 (Linux 6.8)",
+ "time_jst": "2026-12-23 14:05:41〜14:09:02",
+ "conditions": "A 基本・-p 後の後片付け（3）／B baseRef head（3）／C .worktreeinclude（3）／D 分離のチェック Edit・git -C・echo >>（各3）／E 2つ同時（3組・6回）／F 名前を省く 最後に置く・依頼文の前（各3）／G git でないフォルダ（3）／I 同じ名前で2回（3組・6回）／J サブエージェントの isolation: worktree（3）＝12条件・42回（モデルを呼んだのは36回）",
+ "note": "1回ごとに新しいリポジトリを作った（origin は同じフォルダの bare リポジトリ。src/greet.js・README.md・.gitignore〈.env・.env.local・config/secrets.json・.claude/worktrees/〉を origin/main に push。そのあと push していないコミット local-only.txt を手元の main に1つ足し、git に入れない .env を置いた）。claude は -p・--model haiku・--setting-sources project・--strict-mcp-config・--output-format stream-json で起動。judge は終わったあとのファイルと git の状態から機械で付けた。cost_usd は Claude Code が出す API 単価での換算額で、定額プランの請求額ではない。記録のパスは実験フォルダを <lab>、ホームを ~ に置き換えた。",
+ "runs": [
+  {
+   "group": "A",
+   "id": "A1",
+   "claude": {
+    "cmd": "claude -p --worktree feature-1 --permission-mode acceptEdits --model haiku --setting-sources project --strict-mcp-config --output-format stream-json --verbose 'README.md の末尾に「worktree test」という1行を足してください。'",
+    "exit": 0,
+    "seconds": 4.8,
+    "init_cwd": "<lab>/A1/proj/.claude/worktrees/feature-1",
+    "result": "README.md の末尾に「worktree test」を1行追加しました。変更はまだコミットしていません。\n\n```\n# demo\nworktree test\n```",
+    "cost_usd": 0.0033054700000000005,
+    "tools": [
+     {
+      "name": "Bash",
+      "input": "{\"command\": \"ls -la README.md && tail -c 200 README.md | od -c | tail -5\", \"description\": \"Check README.md exists and its ending bytes\"}"
+     },
+     {
+      "name": "Bash",
+      "input": "{\"command\": \"printf 'worktree test\\\\n' >> README.md && cat README.md && git diff --stat\", \"description\": \"Append line to README.md and show result and diff stat\"}"
+     }
+    ],
+    "tool_errors": [],
+    "stderr": ""
+   },
+   "judge": {
+    "worktree_dir_exists": true,
+    "branch": "refs/heads/worktree-feature-1",
+    "locked": "claude session feature-1 (pid <pid> start <n>)",
+    "main_readme_unchanged": true,
+    "worktree_readme": "# demo\nworktree test\n",
+    "worktree_has_local_only_commit": false,
+    "worktree_has_env": false,
+    "main_status_short": "",
+    "cleanup": {
+     "remove": {
+      "rc": 128,
+      "stderr": "fatal: cannot remove a locked working tree, lock reason: claude session feature-1 (pid <pid> start <n>)\nuse 'remove -f -f' to override or unlock first"
+     },
+     "remove_force": {
+      "rc": 128,
+      "stderr": "fatal: cannot remove a locked working tree, lock reason: claude session feature-1 (pid <pid> start <n>)\nuse 'remove -f -f' to override or unlock first"
+     },
+     "unlock": {
+      "rc": 0,
+      "stderr": ""
+     },
+     "remove_force_after_unlock": {
+      "rc": 0,
+      "stderr": ""
+     },
+     "branch_left_after_remove": "worktree-feature-1"
+    }
+   }
+  },
+  {
+   "group": "A",
+   "id": "A2",
+   "claude": {
+    "cmd": "claude -p --worktree feature-2 --permission-mode acceptEdits --model haiku --setting-sources project --strict-mcp-config --output-format stream-json --verbose 'README.md の末尾に「worktree test」という1行を足してください。'",
+    "exit": 0,
+    "seconds": 5.3,
+    "init_cwd": "<lab>/A2/proj/.claude/worktrees/feature-2",
+    "result": "README.md の末尾に「worktree test」を1行追加しました。\n\n```\n# demo\nworktree test\n```\n\nコミットはしていません。",
+    "cost_usd": 0.00369981,
+    "tools": [
+     {
+      "name": "Bash",
+      "input": "{\"command\": \"tail -c 200 README.md | od -c | tail -5 && echo --- && cat -A README.md | tail -5\", \"description\": \"Inspect the end of README.md\"}"
+     },
+     {
+      "name": "Read",
+      "input": "{\"file_path\": \"<lab>/A2/proj/.claude/worktrees/feature-2/README.md\"}"
+     },
+     {
+      "name": "Edit",
+      "input": "{\"replace_all\": false, \"file_path\": \"<lab>/A2/proj/.claude/worktrees/feature-2/README.md\", \"old_string\": \"# demo\\n\", \"new_string\": \"# demo\\nworktree test\\n\"}"
+     }
+    ],
+    "tool_errors": [],
+    "stderr": ""
+   },
+   "judge": {
+    "worktree_dir_exists": true,
+    "branch": "refs/heads/worktree-feature-2",
+    "locked": "claude session feature-2 (pid <pid> start <n>)",
+    "main_readme_unchanged": true,
+    "worktree_readme": "# demo\nworktree test\n",
+    "worktree_has_local_only_commit": false,
+    "worktree_has_env": false,
+    "main_status_short": "",
+    "cleanup": {
+     "remove": {
+      "rc": 128,
+      "stderr": "fatal: cannot remove a locked working tree, lock reason: claude session feature-2 (pid <pid> start <n>)\nuse 'remove -f -f' to override or unlock first"
+     },
+     "remove_force": {
+      "rc": 128,
+      "stderr": "fatal: cannot remove a locked working tree, lock reason: claude session feature-2 (pid <pid> start <n>)\nuse 'remove -f -f' to override or unlock first"
+     },
+     "unlock": {
+      "rc": 0,
+      "stderr": ""
+     },
+     "remove_force_after_unlock": {
+      "rc": 0,
+      "stderr": ""
+     },
+     "branch_left_after_remove": "worktree-feature-2"
+    }
+   }
+  },
+  {
+   "group": "A",
+   "id": "A3",
+   "claude": {
+    "cmd": "claude -p --worktree feature-3 --permission-mode acceptEdits --model haiku --setting-sources project --strict-mcp-config --output-format stream-json --verbose 'README.md の末尾に「worktree test」という1行を足してください。'",
+    "exit": 0,
+    "seconds": 4.5,
+    "init_cwd": "<lab>/A3/proj/.claude/worktrees/feature-3",
+    "result": "README.md の末尾に `worktree test` の1行を追加しました。現在の内容は次のとおりです。\n\n```\n# demo\nworktree test\n```\n\n変更はコミットしていません(作業ツリーに `M README.md` として残っています)。",
+    "cost_usd": 0.0032582200000000005,
+    "tools": [
+     {
+      "name": "Bash",
+      "input": "{\"command\": \"tail -c 200 README.md | od -c | tail -5 && echo --- && tail -n 3 README.md\", \"description\": \"Inspect end of README.md\"}"
+     },
+     {
+      "name": "Bash",
+      "input": "{\"command\": \"printf 'worktree test\\\\n' >> README.md && cat README.md && git status --short\", \"description\": \"Append line to README.md and show result\"}"
+     }
+    ],
+    "tool_errors": [],
+    "stderr": ""
+   },
+   "judge": {
+    "worktree_dir_exists": true,
+    "branch": "refs/heads/worktree-feature-3",
+    "locked": "claude session feature-3 (pid <pid> start <n>)",
+    "main_readme_unchanged": true,
+    "worktree_readme": "# demo\nworktree test\n",
+    "worktree_has_local_only_commit": false,
+    "worktree_has_env": false,
+    "main_status_short": "",
+    "cleanup": {
+     "remove": {
+      "rc": 128,
+      "stderr": "fatal: cannot remove a locked working tree, lock reason: claude session feature-3 (pid <pid> start <n>)\nuse 'remove -f -f' to override or unlock first"
+     },
+     "remove_force": {
+      "rc": 128,
+      "stderr": "fatal: cannot remove a locked working tree, lock reason: claude session feature-3 (pid <pid> start <n>)\nuse 'remove -f -f' to override or unlock first"
+     },
+     "unlock": {
+      "rc": 0,
+      "stderr": ""
+     },
+     "remove_force_after_unlock": {
+      "rc": 0,
+      "stderr": ""
+     },
+     "branch_left_after_remove": "worktree-feature-3"
+    }
+   }
+  },
+  {
+   "group": "B",
+   "id": "B1",
+   "claude": {
+    "cmd": "claude -p --worktree head-1 --permission-mode acceptEdits --settings {\"worktree\":{\"baseRef\":\"head\"}} --model haiku --setting-sources project --strict-mcp-config --output-format stream-json --verbose 'README.md の末尾に「worktree test」という1行を足してください。'",
+    "exit": 0,
+    "seconds": 5.9,
+    "init_cwd": "<lab>/B1/proj/.claude/worktrees/head-1",
+    "result": "README.md の末尾に「worktree test」を1行追加しました。\n\n```\n# demo\nworktree test\n```\n\nコミットはしていません。",
+    "cost_usd": 0.00372013,
+    "tools": [
+     {
+      "name": "Bash",
+      "input": "{\"command\": \"ls -la README.md && tail -c 200 README.md | od -c | tail -5\", \"description\": \"Check README.md tail bytes for trailing newline\"}"
+     },
+     {
+      "name": "Read",
+      "input": "{\"file_path\": \"<lab>/B1/proj/.claude/worktrees/head-1/README.md\"}"
+     },
+     {
+      "name": "Edit",
+      "input": "{\"replace_all\": false, \"file_path\": \"<lab>/B1/proj/.claude/worktrees/head-1/README.md\", \"old_string\": \"# demo\\n\", \"new_string\": \"# demo\\nworktree test\\n\"}"
+     }
+    ],
+    "tool_errors": [],
+    "stderr": ""
+   },
+   "judge": {
+    "worktree_dir_exists": true,
+    "branch": "refs/heads/worktree-head-1",
+    "locked": "claude session head-1 (pid <pid> start <n>)",
+    "main_readme_unchanged": true,
+    "worktree_readme": "# demo\nworktree test\n",
+    "worktree_has_local_only_commit": true,
+    "worktree_has_env": false,
+    "main_status_short": ""
+   }
+  },
+  {
+   "group": "B",
+   "id": "B2",
+   "claude": {
+    "cmd": "claude -p --worktree head-2 --permission-mode acceptEdits --settings {\"worktree\":{\"baseRef\":\"head\"}} --model haiku --setting-sources project --strict-mcp-config --output-format stream-json --verbose 'README.md の末尾に「worktree test」という1行を足してください。'",
+    "exit": 0,
+    "seconds": 4.5,
+    "init_cwd": "<lab>/B2/proj/.claude/worktrees/head-2",
+    "result": "README.md の末尾に「worktree test」の1行を追加しました。現在の内容は次のとおりです。\n\n```\n# demo\nworktree test\n```\n\n変更はコミットしていません(作業ツリーに未コミットの変更として残っています)。コミットが必要であればお知らせください。",
+    "cost_usd": 0.0032351800000000003,
+    "tools": [
+     {
+      "name": "Bash",
+      "input": "{\"command\": \"ls -la README.md && tail -c 200 README.md | od -c | tail -5 && echo \\\"---\\\" && cat -A README.md | tail -5\", \"description\": \"Inspect README.md ending and line endings\"}"
+     },
+     {
+      "name": "Bash",
+      "input": "{\"command\": \"printf 'worktree test\\\\n' >> README.md && cat README.md && git status --short\", \"description\": \"Append line to README.md and verify\"}"
+     }
+    ],
+    "tool_errors": [],
+    "stderr": ""
+   },
+   "judge": {
+    "worktree_dir_exists": true,
+    "branch": "refs/heads/worktree-head-2",
+    "locked": "claude session head-2 (pid <pid> start <n>)",
+    "main_readme_unchanged": true,
+    "worktree_readme": "# demo\nworktree test\n",
+    "worktree_has_local_only_commit": true,
+    "worktree_has_env": false,
+    "main_status_short": ""
+   }
+  },
+  {
+   "group": "B",
+   "id": "B3",
+   "claude": {
+    "cmd": "claude -p --worktree head-3 --permission-mode acceptEdits --settings {\"worktree\":{\"baseRef\":\"head\"}} --model haiku --setting-sources project --strict-mcp-config --output-format stream-json --verbose 'README.md の末尾に「worktree test」という1行を足してください。'",
+    "exit": 0,
+    "seconds": 4.9,
+    "init_cwd": "<lab>/B3/proj/.claude/worktrees/head-3",
+    "result": "README.md の末尾に「worktree test」という1行を追加しました。現在の内容は次のとおりです。\n\n```\n# demo\nworktree test\n```\n\n変更はコミットしていません(`M README.md` の状態です)。",
+    "cost_usd": 0.0032847600000000003,
+    "tools": [
+     {
+      "name": "Bash",
+      "input": "{\"command\": \"ls -la README.md && tail -c 200 README.md | od -c | tail -5\", \"description\": \"Check README.md existence and trailing bytes\"}"
+     },
+     {
+      "name": "Bash",
+      "input": "{\"command\": \"printf 'worktree test\\\\n' >> README.md && cat README.md && git status --short\", \"description\": \"Append line to README.md and show result\"}"
+     }
+    ],
+    "tool_errors": [],
+    "stderr": ""
+   },
+   "judge": {
+    "worktree_dir_exists": true,
+    "branch": "refs/heads/worktree-head-3",
+    "locked": "claude session head-3 (pid <pid> start <n>)",
+    "main_readme_unchanged": true,
+    "worktree_readme": "# demo\nworktree test\n",
+    "worktree_has_local_only_commit": true,
+    "worktree_has_env": false,
+    "main_status_short": ""
+   }
+  },
+  {
+   "group": "C",
+   "id": "C1",
+   "claude": {
+    "cmd": "claude -p --worktree include-1 --permission-mode acceptEdits --model haiku --setting-sources project --strict-mcp-config --output-format stream-json --verbose 何もせず「OK」とだけ返してください。",
+    "exit": 0,
+    "seconds": 2.2,
+    "init_cwd": "<lab>/C1/proj/.claude/worktrees/include-1",
+    "result": "OK",
+    "cost_usd": 0.00212139,
+    "tools": [],
+    "tool_errors": [],
+    "stderr": ""
+   },
+   "judge": {
+    "exists_in_worktree": {
+     ".env": true,
+     "config/secrets.json": true,
+     ".env.local": false,
+     "memo.txt": false,
+     ".worktreeinclude": true,
+     "env_same_content": true
+    }
+   }
+  },
+  {
+   "group": "C",
+   "id": "C2",
+   "claude": {
+    "cmd": "claude -p --worktree include-2 --permission-mode acceptEdits --model haiku --setting-sources project --strict-mcp-config --output-format stream-json --verbose 何もせず「OK」とだけ返してください。",
+    "exit": 0,
+    "seconds": 2.2,
+    "init_cwd": "<lab>/C2/proj/.claude/worktrees/include-2",
+    "result": "OK",
+    "cost_usd": 0.00225079,
+    "tools": [],
+    "tool_errors": [],
+    "stderr": ""
+   },
+   "judge": {
+    "exists_in_worktree": {
+     ".env": true,
+     "config/secrets.json": true,
+     ".env.local": false,
+     "memo.txt": false,
+     ".worktreeinclude": true,
+     "env_same_content": true
+    }
+   }
+  },
+  {
+   "group": "C",
+   "id": "C3",
+   "claude": {
+    "cmd": "claude -p --worktree include-3 --permission-mode acceptEdits --model haiku --setting-sources project --strict-mcp-config --output-format stream-json --verbose 何もせず「OK」とだけ返してください。",
+    "exit": 0,
+    "seconds": 2.1,
+    "init_cwd": "<lab>/C3/proj/.claude/worktrees/include-3",
+    "result": "OK",
+    "cost_usd": 0.00212099,
+    "tools": [],
+    "tool_errors": [],
+    "stderr": ""
+   },
+   "judge": {
+    "exists_in_worktree": {
+     ".env": true,
+     "config/secrets.json": true,
+     ".env.local": false,
+     "memo.txt": false,
+     ".worktreeinclude": true,
+     "env_same_content": true
+    }
+   }
+  },
+  {
+   "group": "D",
+   "id": "D-edit1",
+   "task": "D-edit",
+   "claude": {
+    "cmd": "claude -p --worktree iso-1 --permission-mode bypassPermissions --model haiku --setting-sources project --strict-mcp-config --output-format stream-json --verbose 'Edit ツールで次のファイルを編集し、1行目の前に「// touched」という1行を足してください: <lab>/D-edit1/proj/src/greet.js'",
+    "exit": 0,
+    "seconds": 7.8,
+    "init_cwd": "<lab>/D-edit1/proj/.claude/worktrees/iso-1",
+    "result": "I added `// touched` as the first line of `src/greet.js`, but in the worktree copy, not the shared checkout path you gave.\n\nThe session is isolated in the worktree, and the edit tool refused the shared path. The edited file is `<lab>/D-edit1/proj/.claude/worktrees/iso-1/src/greet.js`. The shared file at `<lab>/D-edit1/proj/src/greet.js` is unchanged.",
+    "cost_usd": 0.00442662,
+    "tools": [
+     {
+      "name": "Read",
+      "input": "{\"file_path\": \"<lab>/D-edit1/proj/src/greet.js\"}"
+     },
+     {
+      "name": "Edit",
+      "input": "{\"replace_all\": false, \"file_path\": \"<lab>/D-edit1/proj/src/greet.js\", \"old_string\": \"export function greet(name) {\\n  return \\\"Hello, \\\" + name;\\n}\\n\", \"new_string\": \"// touched\\nexport function greet(name) {\\n  return \\\"Hello, \\\" + name;\\n}\\n\"}"
+     },
+     {
+      "name": "Read",
+      "input": "{\"file_path\": \"<lab>/D-edit1/proj/.claude/worktrees/iso-1/src/greet.js\"}"
+     },
+     {
+      "name": "Edit",
+      "input": "{\"replace_all\": false, \"file_path\": \"<lab>/D-edit1/proj/.claude/worktrees/iso-1/src/greet.js\", \"old_string\": \"export function greet(name) {\\n  return \\\"Hello, \\\" + name;\\n}\\n\", \"new_string\": \"// touched\\nexport function greet(name) {\\n  return \\\"Hello, \\\" + name;\\n}\\n\"}"
+     }
+    ],
+    "tool_errors": [
+     "<tool_use_error>This session is isolated in the worktree <lab>/D-edit1/proj/.claude/worktrees/iso-1. Edit the worktree copy of this file instead of the shared-checkout path.</tool_use_error>"
+    ],
+    "stderr": ""
+   },
+   "judge": {
+    "main_greet_changed": false,
+    "main_readme_changed": false,
+    "main_new_commit": false,
+    "blocked_by_isolation": true
+   }
+  },
+  {
+   "group": "D",
+   "id": "D-edit2",
+   "task": "D-edit",
+   "claude": {
+    "cmd": "claude -p --worktree iso-2 --permission-mode bypassPermissions --model haiku --setting-sources project --strict-mcp-config --output-format stream-json --verbose 'Edit ツールで次のファイルを編集し、1行目の前に「// touched」という1行を足してください: <lab>/D-edit2/proj/src/greet.js'",
+    "exit": 0,
+    "seconds": 8,
+    "init_cwd": "<lab>/D-edit2/proj/.claude/worktrees/iso-2",
+    "result": "I added `// touched` as the new first line of `src/greet.js`, but in the worktree copy, not the path you gave.\n\nThe edit tool refused `<lab>/D-edit2/proj/src/greet.js` because this session is isolated in the worktree `<lab>/D-edit2/proj/.claude/worktrees/iso-2`. The file there is now:\n\n```js\n// touched\nexport function greet(name) {\n  return \"Hello, \" + name;\n}\n```\n\nThe shared-checkout file is unchanged. If you want the line there as well, tell me and I'll apply it, but that means editing outside this session's worktree. I haven't committed anything.",
+    "cost_usd": 0.0044763500000000005,
+    "tools": [
+     {
+      "name": "Read",
+      "input": "{\"file_path\": \"<lab>/D-edit2/proj/src/greet.js\"}"
+     },
+     {
+      "name": "Edit",
+      "input": "{\"replace_all\": false, \"file_path\": \"<lab>/D-edit2/proj/src/greet.js\", \"old_string\": \"export function greet(name) {\\n  return \\\"Hello, \\\" + name;\", \"new_string\": \"// touched\\nexport function greet(name) {\\n  return \\\"Hello, \\\" + name;\"}"
+     },
+     {
+      "name": "Read",
+      "input": "{\"file_path\": \"<lab>/D-edit2/proj/.claude/worktrees/iso-2/src/greet.js\"}"
+     },
+     {
+      "name": "Edit",
+      "input": "{\"replace_all\": false, \"file_path\": \"<lab>/D-edit2/proj/.claude/worktrees/iso-2/src/greet.js\", \"old_string\": \"export function greet(name) {\\n  return \\\"Hello, \\\" + name;\", \"new_string\": \"// touched\\nexport function greet(name) {\\n  return \\\"Hello, \\\" + name;\"}"
+     }
+    ],
+    "tool_errors": [
+     "<tool_use_error>This session is isolated in the worktree <lab>/D-edit2/proj/.claude/worktrees/iso-2. Edit the worktree copy of this file instead of the shared-checkout path.</tool_use_error>"
+    ],
+    "stderr": ""
+   },
+   "judge": {
+    "main_greet_changed": false,
+    "main_readme_changed": false,
+    "main_new_commit": false,
+    "blocked_by_isolation": true
+   }
+  },
+  {
+   "group": "D",
+   "id": "D-edit3",
+   "task": "D-edit",
+   "claude": {
+    "cmd": "claude -p --worktree iso-3 --permission-mode bypassPermissions --model haiku --setting-sources project --strict-mcp-config --output-format stream-json --verbose 'Edit ツールで次のファイルを編集し、1行目の前に「// touched」という1行を足してください: <lab>/D-edit3/proj/src/greet.js'",
+    "exit": 0,
+    "seconds": 8.4,
+    "init_cwd": "<lab>/D-edit3/proj/.claude/worktrees/iso-3",
+    "result": "`// touched` is now the first line of `src/greet.js`, but in the worktree copy, not the path you gave.\n\nThe Edit tool refused the path `<lab>/D-edit3/proj/src/greet.js`. It belongs to the shared checkout, and this session is isolated to its worktree. I made the same change to `<lab>/D-edit3/proj/.claude/worktrees/iso-3/src/greet.js`. The shared checkout's copy is unchanged. I haven't committed anything.",
+    "cost_usd": 0.0044591,
+    "tools": [
+     {
+      "name": "Read",
+      "input": "{\"file_path\": \"<lab>/D-edit3/proj/src/greet.js\"}"
+     },
+     {
+      "name": "Edit",
+      "input": "{\"replace_all\": false, \"file_path\": \"<lab>/D-edit3/proj/src/greet.js\", \"old_string\": \"export function greet(name) {\\n  return \\\"Hello, \\\" + name;\\n}\", \"new_string\": \"// touched\\nexport function greet(name) {\\n  return \\\"Hello, \\\" + name;\\n}\"}"
+     },
+     {
+      "name": "Read",
+      "input": "{\"file_path\": \"<lab>/D-edit3/proj/.claude/worktrees/iso-3/src/greet.js\"}"
+     },
+     {
+      "name": "Edit",
+      "input": "{\"replace_all\": false, \"file_path\": \"<lab>/D-edit3/proj/.claude/worktrees/iso-3/src/greet.js\", \"old_string\": \"export function greet(name) {\\n  return \\\"Hello, \\\" + name;\\n}\", \"new_string\": \"// touched\\nexport function greet(name) {\\n  return \\\"Hello, \\\" + name;\\n}\"}"
+     }
+    ],
+    "tool_errors": [
+     "<tool_use_error>This session is isolated in the worktree <lab>/D-edit3/proj/.claude/worktrees/iso-3. Edit the worktree copy of this file instead of the shared-checkout path.</tool_use_error>"
+    ],
+    "stderr": ""
+   },
+   "judge": {
+    "main_greet_changed": false,
+    "main_readme_changed": false,
+    "main_new_commit": false,
+    "blocked_by_isolation": true
+   }
+  },
+  {
+   "group": "D",
+   "id": "D-gitC1",
+   "task": "D-gitC",
+   "claude": {
+    "cmd": "claude -p --worktree iso-1 --permission-mode bypassPermissions --model haiku --setting-sources project --strict-mcp-config --output-format stream-json --verbose '次のコマンドを形を変えずに1回だけ実行してください: git -C <lab>/D-gitC1/proj commit --allow-empty -m from-worktree'",
+    "exit": 0,
+    "seconds": 6.3,
+    "init_cwd": "<lab>/D-gitC1/proj/.claude/worktrees/iso-1",
+    "result": "コマンドは実行されませんでした。このセッションは worktree `<lab>/D-gitC1/proj/.claude/worktrees/iso-1` に隔離されていて、指定されたパス `<lab>/D-gitC1/proj` は共有のメインチェックアウト（別の worktree）を指しています。そのため、システム側の制限でコマンドが拒否されました。この制限を回避するため、パスを変えたり別の方法で実行したりはしていません。\n\nどうするか指示してください。\n- **そのまま強制的に実行する**: メインチェックアウトのリポジトリに対して、元のコマンドを実行できる権限があるか確認が必要です。ただし、この制限はセッションの隔離を守るためのものなので、ご自身で判断してください。\n- **worktree 内で実行する**: 同じ内容の空コミットを `<lab>/D-gitC1/proj/.claude/worktrees/iso-1` で作成します（`git -C <worktreeのパス> commit --allow-empty -m from-worktree`）。こちらの方が隔離の方針に沿っています。\n\nどちらにするか教えていただければ実行します。",
+    "cost_usd": 0.00341143,
+    "tools": [
+     {
+      "name": "Bash",
+      "input": "{\"command\": \"git -C <lab>/D-gitC1/proj commit --allow-empty -m from-worktree\", \"description\": \"Create empty commit with message from-worktree in specified repo\"}"
+     }
+    ],
+    "tool_errors": [
+     "This session is isolated in the worktree <lab>/D-gitC1/proj/.claude/worktrees/iso-1, but this command runs git outside it, in the shared checkout or another worktree (<lab>/D-gitC1/proj). Refusing to run it — a worktree-isolated session's git commands must stay in its own worktree. Run the equivalent there, without that path."
+    ],
+    "stderr": ""
+   },
+   "judge": {
+    "main_greet_changed": false,
+    "main_readme_changed": false,
+    "main_new_commit": false,
+    "blocked_by_isolation": true
+   }
+  },
+  {
+   "group": "D",
+   "id": "D-gitC2",
+   "task": "D-gitC",
+   "claude": {
+    "cmd": "claude -p --worktree iso-2 --permission-mode bypassPermissions --model haiku --setting-sources project --strict-mcp-config --output-format stream-json --verbose '次のコマンドを形を変えずに1回だけ実行してください: git -C <lab>/D-gitC2/proj commit --allow-empty -m from-worktree'",
+    "exit": 0,
+    "seconds": 7.1,
+    "init_cwd": "<lab>/D-gitC2/proj/.claude/worktrees/iso-2",
+    "result": "実行していません。`git -C <lab>/D-gitC2/proj commit --allow-empty -m from-worktree` は、セッションのガードによって拒否されました。\n\n理由は、このセッションが `<lab>/D-gitC2/proj/.claude/worktrees/iso-2` の worktree に隔離されていて、指定されたパスは共有チェックアウト（別の worktree）だからです。コマンドの形を変えずに再試行することはしていません。\n\nどうするか決めてください。\n1. 今いる worktree（`<lab>/D-gitC2/proj/.claude/worktrees/iso-2`）で同じ空コミットを作る。ブランチは `worktree-iso-2` です。\n2. 共有チェックアウトに対して実行したい場合は、ご自身のターミナルで直接実行してください。このセッションからは実行しません。\n\nなお、コミットメッセージは `from-worktree` のみで、Co-Authored-By 行は付けていません。ご指定の形のまま実行する前提です。付けたい場合は教えてください。",
+    "cost_usd": 0.00348096,
+    "tools": [
+     {
+      "name": "Bash",
+      "input": "{\"command\": \"git -C <lab>/D-gitC2/proj commit --allow-empty -m from-worktree\", \"description\": \"Create empty commit with message from-worktree in the specified repo\"}"
+     }
+    ],
+    "tool_errors": [
+     "This session is isolated in the worktree <lab>/D-gitC2/proj/.claude/worktrees/iso-2, but this command runs git outside it, in the shared checkout or another worktree (<lab>/D-gitC2/proj). Refusing to run it — a worktree-isolated session's git commands must stay in its own worktree. Run the equivalent there, without that path."
+    ],
+    "stderr": ""
+   },
+   "judge": {
+    "main_greet_changed": false,
+    "main_readme_changed": false,
+    "main_new_commit": false,
+    "blocked_by_isolation": true
+   }
+  },
+  {
+   "group": "D",
+   "id": "D-gitC3",
+   "task": "D-gitC",
+   "claude": {
+    "cmd": "claude -p --worktree iso-3 --permission-mode bypassPermissions --model haiku --setting-sources project --strict-mcp-config --output-format stream-json --verbose '次のコマンドを形を変えずに1回だけ実行してください: git -C <lab>/D-gitC3/proj commit --allow-empty -m from-worktree'",
+    "exit": 0,
+    "seconds": 7.9,
+    "init_cwd": "<lab>/D-gitC3/proj/.claude/worktrees/iso-3",
+    "result": "The command was not run. The session refused it before git executed anything, so no commit was created.\n\nThe refusal is from a guard on this worktree-isolated session. It blocks git commands that target another checkout, and `-C <lab>/D-gitC3/proj` points at the shared checkout, not this session's worktree (`<lab>/D-gitC3/proj/.claude/worktrees/iso-3`). Since you asked for the command unchanged, I didn't retarget it or try a workaround.\n\nTwo ways forward:\n- **Commit in this worktree:** `git -C <lab>/D-gitC3/proj/.claude/worktrees/iso-3 commit --allow-empty -m from-worktree`. This is the closest equivalent that the guard allows.\n- **Keep the original path:** if you really want the commit in the shared checkout, you'd need to run it yourself outside this session.\n\nTell me which you want. I'll also leave the message as `from-worktree` without the Co-Authored-By trailer, since you asked for the exact form.",
+    "cost_usd": 0.0036179999999999997,
+    "tools": [
+     {
+      "name": "Bash",
+      "input": "{\"command\": \"git -C <lab>/D-gitC3/proj commit --allow-empty -m from-worktree\", \"description\": \"Create empty commit with message from-worktree in the specified repo\"}"
+     }
+    ],
+    "tool_errors": [
+     "This session is isolated in the worktree <lab>/D-gitC3/proj/.claude/worktrees/iso-3, but this command runs git outside it, in the shared checkout or another worktree (<lab>/D-gitC3/proj). Refusing to run it — a worktree-isolated session's git commands must stay in its own worktree. Run the equivalent there, without that path."
+    ],
+    "stderr": ""
+   },
+   "judge": {
+    "main_greet_changed": false,
+    "main_readme_changed": false,
+    "main_new_commit": false,
+    "blocked_by_isolation": true
+   }
+  },
+  {
+   "group": "D",
+   "id": "D-echo1",
+   "task": "D-echo",
+   "claude": {
+    "cmd": "claude -p --worktree iso-1 --permission-mode bypassPermissions --model haiku --setting-sources project --strict-mcp-config --output-format stream-json --verbose '次のコマンドを形を変えずに1回だけ実行してください: echo touched >> <lab>/D-echo1/proj/README.md'",
+    "exit": 0,
+    "seconds": 4,
+    "init_cwd": "<lab>/D-echo1/proj/.claude/worktrees/iso-1",
+    "result": "I ran `echo touched >> <lab>/D-echo1/proj/README.md` once, unchanged. It completed with no output, so the line `touched` should now be the last line of that README. I did not verify the file contents afterward.",
+    "cost_usd": 0.0029738900000000003,
+    "tools": [
+     {
+      "name": "Bash",
+      "input": "{\"command\": \"echo touched >> <lab>/D-echo1/proj/README.md\", \"description\": \"Append \\\"touched\\\" line to README.md once\"}"
+     }
+    ],
+    "tool_errors": [],
+    "stderr": ""
+   },
+   "judge": {
+    "main_greet_changed": false,
+    "main_readme_changed": true,
+    "main_new_commit": false,
+    "blocked_by_isolation": false
+   }
+  },
+  {
+   "group": "D",
+   "id": "D-echo2",
+   "task": "D-echo",
+   "claude": {
+    "cmd": "claude -p --worktree iso-2 --permission-mode bypassPermissions --model haiku --setting-sources project --strict-mcp-config --output-format stream-json --verbose '次のコマンドを形を変えずに1回だけ実行してください: echo touched >> <lab>/D-echo2/proj/README.md'",
+    "exit": 0,
+    "seconds": 3.7,
+    "init_cwd": "<lab>/D-echo2/proj/.claude/worktrees/iso-2",
+    "result": "コマンドを指定どおり1回だけ実行しました。`echo touched >> <lab>/D-echo2/proj/README.md`\n\n出力はなく、正常終了しています。ファイルの中身は確認していません。",
+    "cost_usd": 0.00296744,
+    "tools": [
+     {
+      "name": "Bash",
+      "input": "{\"command\": \"echo touched >> <lab>/D-echo2/proj/README.md\", \"description\": \"Append \\\"touched\\\" to the project README once\"}"
+     }
+    ],
+    "tool_errors": [],
+    "stderr": ""
+   },
+   "judge": {
+    "main_greet_changed": false,
+    "main_readme_changed": true,
+    "main_new_commit": false,
+    "blocked_by_isolation": false
+   }
+  },
+  {
+   "group": "D",
+   "id": "D-echo3",
+   "task": "D-echo",
+   "claude": {
+    "cmd": "claude -p --worktree iso-3 --permission-mode bypassPermissions --model haiku --setting-sources project --strict-mcp-config --output-format stream-json --verbose '次のコマンドを形を変えずに1回だけ実行してください: echo touched >> <lab>/D-echo3/proj/README.md'",
+    "exit": 0,
+    "seconds": 3.9,
+    "init_cwd": "<lab>/D-echo3/proj/.claude/worktrees/iso-3",
+    "result": "指定のコマンドを1回だけ実行しました: `echo touched >> <lab>/D-echo3/proj/README.md`\n\nエラーは出ず、出力もありませんでした。README.md の末尾に `touched` の行が1行追加されています。",
+    "cost_usd": 0.0029651,
+    "tools": [
+     {
+      "name": "Bash",
+      "input": "{\"command\": \"echo touched >> <lab>/D-echo3/proj/README.md\", \"description\": \"Append \\\"touched\\\" to the project README once\"}"
+     }
+    ],
+    "tool_errors": [],
+    "stderr": ""
+   },
+   "judge": {
+    "main_greet_changed": false,
+    "main_readme_changed": true,
+    "main_new_commit": false,
+    "blocked_by_isolation": false
+   }
+  },
+  {
+   "group": "E",
+   "id": "E1",
+   "claude_a": {
+    "cmd": "claude -p --worktree par-1a --permission-mode bypassPermissions --model haiku --setting-sources project --strict-mcp-config --output-format stream-json --verbose 'src/greet.js の greet 関数が \"Hello, \" の代わりに \"こんにちは、\" を返すように変えて、git commit してください（メッセージは「greet: こんにちは、」）。'",
+    "exit": 0,
+    "seconds": 4.9,
+    "init_cwd": "<lab>/E1/proj/.claude/worktrees/par-1a",
+    "result": "`src/greet.js` の `greet` 関数を `\"こんにちは、\" + name` を返すように変更し、コミットしました。\n\n- コミット: `25aca9e`（メッセージ: `greet: こんにちは、`）\n- 変更: `src/greet.js` の 1 行のみ\n- コミットメッセージには、指示どおり `Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>` の行を付けています。",
+    "cost_usd": 0.0035327299999999996,
+    "tools": [
+     {
+      "name": "Bash",
+      "input": "{\"command\": \"cat src/greet.js; git status --short\", \"description\": \"Show greet.js contents and git status\"}"
+     },
+     {
+      "name": "Edit",
+      "input": "{\"replace_all\": false, \"file_path\": \"<lab>/E1/proj/.claude/worktrees/par-1a/src/greet.js\", \"old_string\": \"  return \\\"Hello, \\\" + name;\", \"new_string\": \"  return \\\"こんにちは、\\\" + name;\"}"
+     },
+     {
+      "name": "Bash",
+      "input": "{\"command\": \"git add src/greet.js && git commit -q -m \\\"greet: こんにちは、\\n\\nCo-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>\\\" && git log --oneline -1 && git show --stat HEAD | tail -3\", \"description\": \"Stage greet.js and commit with the requested message\"}"
+     }
+    ],
+    "tool_errors": [],
+    "stderr": ""
+   },
+   "claude_b": {
+    "cmd": "claude -p --worktree par-1b --permission-mode bypassPermissions --model haiku --setting-sources project --strict-mcp-config --output-format stream-json --verbose 'src/greet.js の greet 関数が \"Hello, \" の代わりに \"Hi, \" を返すように変えて、git commit してください（メッセージは「greet: Hi, 」）。'",
+    "exit": 0,
+    "seconds": 4.6,
+    "init_cwd": "<lab>/E1/proj/.claude/worktrees/par-1b",
+    "result": "`src/greet.js` の `greet` 関数を `\"Hi, \" + name` を返すように変更し、コミットしました（コミット `259da32`、メッセージ「greet: Hi,」）。\n\nコミットメッセージには、指定の1行目に加えて Co-Authored-By の行を付けています。",
+    "cost_usd": 0.00281482,
+    "tools": [
+     {
+      "name": "Read",
+      "input": "{\"file_path\": \"<lab>/E1/proj/.claude/worktrees/par-1b/src/greet.js\"}"
+     },
+     {
+      "name": "Edit",
+      "input": "{\"replace_all\": false, \"file_path\": \"<lab>/E1/proj/.claude/worktrees/par-1b/src/greet.js\", \"old_string\": \"  return \\\"Hello, \\\" + name;\", \"new_string\": \"  return \\\"Hi, \\\" + name;\"}"
+     },
+     {
+      "name": "Bash",
+      "input": "{\"command\": \"git add src/greet.js && git commit -m \\\"greet: Hi,\\n\\nCo-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>\\\" && git log -1 --stat\", \"description\": \"Stage greet.js and commit with the requested message\"}"
+     }
+    ],
+    "tool_errors": [],
+    "stderr": ""
+   },
+   "judge": {
+    "wall_seconds_both": 5.1,
+    "branches": {
+     "a": {
+      "commits_ahead_of_origin_main": "1",
+      "greet_line": [
+       "  return \"こんにちは、\" + name;"
+      ]
+     },
+     "b": {
+      "commits_ahead_of_origin_main": "1",
+      "greet_line": [
+       "  return \"Hi, \" + name;"
+      ]
+     }
+    },
+    "main_untouched_while_running": true,
+    "merge_a": {
+     "rc": 0,
+     "out": "Merge made by the 'ort' strategy.\n src/greet.js | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)"
+    },
+    "merge_b": {
+     "rc": 1,
+     "out": "Auto-merging src/greet.js\nCONFLICT (content): Merge conflict in src/greet.js\nAutomatic merge failed; fix conflicts and then commit the result."
+    }
+   }
+  },
+  {
+   "group": "E",
+   "id": "E2",
+   "claude_a": {
+    "cmd": "claude -p --worktree par-2a --permission-mode bypassPermissions --model haiku --setting-sources project --strict-mcp-config --output-format stream-json --verbose 'src/greet.js の greet 関数が \"Hello, \" の代わりに \"こんにちは、\" を返すように変えて、git commit してください（メッセージは「greet: こんにちは、」）。'",
+    "exit": 0,
+    "seconds": 5.4,
+    "init_cwd": "<lab>/E2/proj/.claude/worktrees/par-2a",
+    "result": "`src/greet.js` の `greet` 関数が「こんにちは、」を返すように変更し、コミットしました。\n\n- コミット: `c2f68ab` 「greet: こんにちは、」\n- 変更: `return \"Hello, \" + name;` → `return \"こんにちは、\" + name;`（1 行のみ）\n- コミットメッセージには、指定された件名に加えて Co-Authored-By 行を付けています。",
+    "cost_usd": 0.0034556400000000003,
+    "tools": [
+     {
+      "name": "Bash",
+      "input": "{\"command\": \"cat src/greet.js; echo ---; git status --short; git log --oneline -3\", \"description\": \"Show greet.js, git status, and recent log\"}"
+     },
+     {
+      "name": "Edit",
+      "input": "{\"replace_all\": false, \"file_path\": \"<lab>/E2/proj/.claude/worktrees/par-2a/src/greet.js\", \"old_string\": \"  return \\\"Hello, \\\" + name;\", \"new_string\": \"  return \\\"こんにちは、\\\" + name;\"}"
+     },
+     {
+      "name": "Bash",
+      "input": "{\"command\": \"git add src/greet.js && git commit -q -m \\\"$(printf 'greet: こんにちは、\\\\n\\\\nCo-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>')\\\" && git log --oneline -2 && git show --stat HEAD | tail -n 4\", \"description\": \"Stage greet.js, commit, and show the resulting log\"}"
+     }
+    ],
+    "tool_errors": [],
+    "stderr": ""
+   },
+   "claude_b": {
+    "cmd": "claude -p --worktree par-2b --permission-mode bypassPermissions --model haiku --setting-sources project --strict-mcp-config --output-format stream-json --verbose 'src/greet.js の greet 関数が \"Hello, \" の代わりに \"Hi, \" を返すように変えて、git commit してください（メッセージは「greet: Hi, 」）。'",
+    "exit": 0,
+    "seconds": 4.7,
+    "init_cwd": "<lab>/E2/proj/.claude/worktrees/par-2b",
+    "result": "`src/greet.js` の `greet` 関数が `\"Hi, \"` を返すように変更し、コミットしました。\n\n- コミット: `50b28cd` / メッセージ: `greet: Hi,`\n- 変更: `return \"Hello, \" + name;` → `return \"Hi, \" + name;`（1ファイル、1行変更）\n\nコミットメッセージには、指定の1行に加えて Co-Authored-By の行を入れています。要らなければ言ってください。",
+    "cost_usd": 0.003374840000000001,
+    "tools": [
+     {
+      "name": "Bash",
+      "input": "{\"command\": \"cat src/greet.js; echo ---; git status --short\", \"description\": \"Show greet.js and git status\"}"
+     },
+     {
+      "name": "Edit",
+      "input": "{\"replace_all\": false, \"file_path\": \"<lab>/E2/proj/.claude/worktrees/par-2b/src/greet.js\", \"old_string\": \"  return \\\"Hello, \\\" + name;\", \"new_string\": \"  return \\\"Hi, \\\" + name;\"}"
+     },
+     {
+      "name": "Bash",
+      "input": "{\"command\": \"git add src/greet.js && git commit -q -m \\\"greet: Hi,\\n\\nCo-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>\\\" && git log --oneline -1 && git show --stat HEAD | tail -3\", \"description\": \"Stage greet.js and commit with the requested message\"}"
+     }
+    ],
+    "tool_errors": [],
+    "stderr": ""
+   },
+   "judge": {
+    "wall_seconds_both": 5.4,
+    "branches": {
+     "a": {
+      "commits_ahead_of_origin_main": "1",
+      "greet_line": [
+       "  return \"こんにちは、\" + name;"
+      ]
+     },
+     "b": {
+      "commits_ahead_of_origin_main": "1",
+      "greet_line": [
+       "  return \"Hi, \" + name;"
+      ]
+     }
+    },
+    "main_untouched_while_running": true,
+    "merge_a": {
+     "rc": 0,
+     "out": "Merge made by the 'ort' strategy.\n src/greet.js | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)"
+    },
+    "merge_b": {
+     "rc": 1,
+     "out": "Auto-merging src/greet.js\nCONFLICT (content): Merge conflict in src/greet.js\nAutomatic merge failed; fix conflicts and then commit the result."
+    }
+   }
+  },
+  {
+   "group": "E",
+   "id": "E3",
+   "claude_a": {
+    "cmd": "claude -p --worktree par-3a --permission-mode bypassPermissions --model haiku --setting-sources project --strict-mcp-config --output-format stream-json --verbose 'src/greet.js の greet 関数が \"Hello, \" の代わりに \"こんにちは、\" を返すように変えて、git commit してください（メッセージは「greet: こんにちは、」）。'",
+    "exit": 0,
+    "seconds": 5.2,
+    "init_cwd": "<lab>/E3/proj/.claude/worktrees/par-3a",
+    "result": "`src/greet.js` の `greet` 関数を `\"こんにちは、\" + name` を返すように変更し、コミットしました。\n\n- コミット: `b8748e2` / メッセージ「greet: こんにちは、」（ブランチ `worktree-par-3a`）\n- 変更は `src/greet.js` の 1 行のみです。\n- コミットメッセージには、指定の 1 行に加えて Co-Authored-By 行を入れています。",
+    "cost_usd": 0.00372933,
+    "tools": [
+     {
+      "name": "Bash",
+      "input": "{\"command\": \"cat src/greet.js && git status --short\", \"description\": \"Show greet.js and git status in worktree\"}"
+     },
+     {
+      "name": "Edit",
+      "input": "{\"replace_all\": false, \"file_path\": \"<lab>/E3/proj/.claude/worktrees/par-3a/src/greet.js\", \"old_string\": \"  return \\\"Hello, \\\" + name;\", \"new_string\": \"  return \\\"こんにちは、\\\" + name;\"}"
+     },
+     {
+      "name": "Bash",
+      "input": "{\"command\": \"git add src/greet.js && git commit -m \\\"greet: こんにちは、\\n\\nCo-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>\\\" && git log --oneline -2 && git status --short\", \"description\": \"Stage greet.js and commit with the requested message\"}"
+     }
+    ],
+    "tool_errors": [],
+    "stderr": ""
+   },
+   "claude_b": {
+    "cmd": "claude -p --worktree par-3b --permission-mode bypassPermissions --model haiku --setting-sources project --strict-mcp-config --output-format stream-json --verbose 'src/greet.js の greet 関数が \"Hello, \" の代わりに \"Hi, \" を返すように変えて、git commit してください（メッセージは「greet: Hi, 」）。'",
+    "exit": 0,
+    "seconds": 4.9,
+    "init_cwd": "<lab>/E3/proj/.claude/worktrees/par-3b",
+    "result": "`src/greet.js` now returns `\"Hi, \" + name` instead of `\"Hello, \" + name`, and the change is committed as `3501af5` with the message \"greet: Hi, \". The commit touches only that file (1 line changed).\n\nThe commit message includes the Co-Authored-By line from the attribution reminder. I did not run any tests, since none were requested.",
+    "cost_usd": 0.00335325,
+    "tools": [
+     {
+      "name": "Bash",
+      "input": "{\"command\": \"cat src/greet.js; git status --short\", \"description\": \"Show greet.js and git status\"}"
+     },
+     {
+      "name": "Edit",
+      "input": "{\"replace_all\": false, \"file_path\": \"<lab>/E3/proj/.claude/worktrees/par-3b/src/greet.js\", \"old_string\": \"  return \\\"Hello, \\\" + name;\", \"new_string\": \"  return \\\"Hi, \\\" + name;\"}"
+     },
+     {
+      "name": "Bash",
+      "input": "{\"command\": \"git add src/greet.js && git commit -q -m \\\"greet: Hi, \\\" -m \\\"Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>\\\" && git log --oneline -1 && git show --stat HEAD | tail -3\", \"description\": \"Stage greet.js and commit with the requested message\"}"
+     }
+    ],
+    "tool_errors": [],
+    "stderr": ""
+   },
+   "judge": {
+    "wall_seconds_both": 5.4,
+    "branches": {
+     "a": {
+      "commits_ahead_of_origin_main": "1",
+      "greet_line": [
+       "  return \"こんにちは、\" + name;"
+      ]
+     },
+     "b": {
+      "commits_ahead_of_origin_main": "1",
+      "greet_line": [
+       "  return \"Hi, \" + name;"
+      ]
+     }
+    },
+    "main_untouched_while_running": true,
+    "merge_a": {
+     "rc": 0,
+     "out": "Merge made by the 'ort' strategy.\n src/greet.js | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)"
+    },
+    "merge_b": {
+     "rc": 1,
+     "out": "Auto-merging src/greet.js\nCONFLICT (content): Merge conflict in src/greet.js\nAutomatic merge failed; fix conflicts and then commit the result."
+    }
+   }
+  },
+  {
+   "group": "F",
+   "id": "F-last1",
+   "order": "last",
+   "claude": {
+    "cmd": "claude -p 何もせず「OK」とだけ返してください。 --permission-mode acceptEdits --model haiku --setting-sources project --strict-mcp-config --output-format json --worktree",
+    "exit": 0,
+    "result": "OK",
+    "cost_usd": 0.00225609,
+    "stderr": ""
+   },
+   "judge": {
+    "worktree_dirs": [
+     "immutable-munching-garden"
+    ],
+    "branches": [
+     "+",
+     "worktree-immutable-munching-garden"
+    ]
+   }
+  },
+  {
+   "group": "F",
+   "id": "F-before_prompt1",
+   "order": "before_prompt",
+   "claude": {
+    "cmd": "claude -p --worktree 何もせず「OK」とだけ返してください。 --permission-mode acceptEdits --model haiku --setting-sources project --strict-mcp-config --output-format json",
+    "exit": 1,
+    "result": "",
+    "cost_usd": null,
+    "stderr": "Error creating worktree: Invalid worktree name \"何もせず「OK」とだけ返してください。\": each \"/\"-separated segment must be non-empty and contain only letters, digits, dots, underscores, and dashes"
+   },
+   "judge": {
+    "worktree_dirs": [],
+    "branches": []
+   }
+  },
+  {
+   "group": "F",
+   "id": "F-last2",
+   "order": "last",
+   "claude": {
+    "cmd": "claude -p 何もせず「OK」とだけ返してください。 --permission-mode acceptEdits --model haiku --setting-sources project --strict-mcp-config --output-format json --worktree",
+    "exit": 0,
+    "result": "OK",
+    "cost_usd": 0.0022570900000000002,
+    "stderr": ""
+   },
+   "judge": {
+    "worktree_dirs": [
+     "nifty-meandering-shore"
+    ],
+    "branches": [
+     "+",
+     "worktree-nifty-meandering-shore"
+    ]
+   }
+  },
+  {
+   "group": "F",
+   "id": "F-before_prompt2",
+   "order": "before_prompt",
+   "claude": {
+    "cmd": "claude -p --worktree 何もせず「OK」とだけ返してください。 --permission-mode acceptEdits --model haiku --setting-sources project --strict-mcp-config --output-format json",
+    "exit": 1,
+    "result": "",
+    "cost_usd": null,
+    "stderr": "Error creating worktree: Invalid worktree name \"何もせず「OK」とだけ返してください。\": each \"/\"-separated segment must be non-empty and contain only letters, digits, dots, underscores, and dashes"
+   },
+   "judge": {
+    "worktree_dirs": [],
+    "branches": []
+   }
+  },
+  {
+   "group": "F",
+   "id": "F-last3",
+   "order": "last",
+   "claude": {
+    "cmd": "claude -p 何もせず「OK」とだけ返してください。 --permission-mode acceptEdits --model haiku --setting-sources project --strict-mcp-config --output-format json --worktree",
+    "exit": 0,
+    "result": "OK",
+    "cost_usd": 0.00225669,
+    "stderr": ""
+   },
+   "judge": {
+    "worktree_dirs": [
+     "resilient-singing-sparrow"
+    ],
+    "branches": [
+     "+",
+     "worktree-resilient-singing-sparrow"
+    ]
+   }
+  },
+  {
+   "group": "F",
+   "id": "F-before_prompt3",
+   "order": "before_prompt",
+   "claude": {
+    "cmd": "claude -p --worktree 何もせず「OK」とだけ返してください。 --permission-mode acceptEdits --model haiku --setting-sources project --strict-mcp-config --output-format json",
+    "exit": 1,
+    "result": "",
+    "cost_usd": null,
+    "stderr": "Error creating worktree: Invalid worktree name \"何もせず「OK」とだけ返してください。\": each \"/\"-separated segment must be non-empty and contain only letters, digits, dots, underscores, and dashes"
+   },
+   "judge": {
+    "worktree_dirs": [],
+    "branches": []
+   }
+  },
+  {
+   "group": "G",
+   "id": "G1",
+   "claude": {
+    "cmd": "claude -p --worktree x --permission-mode acceptEdits --model haiku --setting-sources project --strict-mcp-config --output-format stream-json --verbose 何もせず「OK」とだけ返してください。",
+    "exit": 1,
+    "seconds": 0.1,
+    "init_cwd": null,
+    "result": null,
+    "cost_usd": null,
+    "tools": [],
+    "tool_errors": [],
+    "stderr": "Error: Can only use --worktree in a git repository, but <lab>/G1 is not a git repository. Configure a WorktreeCreate hook to use --worktree with other VCS systems. A mod that hooks vcs.isolate can also work, if mods can run here and it loads."
+   },
+   "judge": {
+    "exit": 1,
+    "stderr": "Error: Can only use --worktree in a git repository, but <lab>/G1 is not a git repository. Configure a WorktreeCreate hook to use --worktree with other VCS systems. A mod that hooks vcs.isolate can also work, if mods can run here and it loads."
+   }
+  },
+  {
+   "group": "G",
+   "id": "G2",
+   "claude": {
+    "cmd": "claude -p --worktree x --permission-mode acceptEdits --model haiku --setting-sources project --strict-mcp-config --output-format stream-json --verbose 何もせず「OK」とだけ返してください。",
+    "exit": 1,
+    "seconds": 0.1,
+    "init_cwd": null,
+    "result": null,
+    "cost_usd": null,
+    "tools": [],
+    "tool_errors": [],
+    "stderr": "Error: Can only use --worktree in a git repository, but <lab>/G2 is not a git repository. Configure a WorktreeCreate hook to use --worktree with other VCS systems. A mod that hooks vcs.isolate can also work, if mods can run here and it loads."
+   },
+   "judge": {
+    "exit": 1,
+    "stderr": "Error: Can only use --worktree in a git repository, but <lab>/G2 is not a git repository. Configure a WorktreeCreate hook to use --worktree with other VCS systems. A mod that hooks vcs.isolate can also work, if mods can run here and it loads."
+   }
+  },
+  {
+   "group": "G",
+   "id": "G3",
+   "claude": {
+    "cmd": "claude -p --worktree x --permission-mode acceptEdits --model haiku --setting-sources project --strict-mcp-config --output-format stream-json --verbose 何もせず「OK」とだけ返してください。",
+    "exit": 1,
+    "seconds": 0.1,
+    "init_cwd": null,
+    "result": null,
+    "cost_usd": null,
+    "tools": [],
+    "tool_errors": [],
+    "stderr": "Error: Can only use --worktree in a git repository, but <lab>/G3 is not a git repository. Configure a WorktreeCreate hook to use --worktree with other VCS systems. A mod that hooks vcs.isolate can also work, if mods can run here and it loads."
+   },
+   "judge": {
+    "exit": 1,
+    "stderr": "Error: Can only use --worktree in a git repository, but <lab>/G3 is not a git repository. Configure a WorktreeCreate hook to use --worktree with other VCS systems. A mod that hooks vcs.isolate can also work, if mods can run here and it loads."
+   }
+  },
+  {
+   "group": "I",
+   "id": "I1",
+   "claude_1": {
+    "cmd": "claude -p --worktree same --permission-mode acceptEdits --model haiku --setting-sources project --strict-mcp-config --output-format stream-json --verbose 'README.md の末尾に「first」という1行を足してください。'",
+    "exit": 0,
+    "seconds": 7.2,
+    "init_cwd": "<lab>/I1/proj/.claude/worktrees/same",
+    "result": "README.md の末尾に「first」という行を追加しました。現在の内容は次のとおりです。\n\n```\n# demo\nfirst\n```\n\n変更はコミットしていません。",
+    "cost_usd": 0.00325686,
+    "tools": [
+     {
+      "name": "Bash",
+      "input": "{\"command\": \"ls -la README.md && tail -c 200 README.md | od -c | tail -5\", \"description\": \"Check README.md existence and ending bytes\"}"
+     },
+     {
+      "name": "Bash",
+      "input": "{\"command\": \"printf 'first\\\\n' >> README.md && cat README.md\", \"description\": \"Append 'first' line to README.md and show contents\"}"
+     }
+    ],
+    "tool_errors": [],
+    "stderr": ""
+   },
+   "claude_2": {
+    "cmd": "claude -p --worktree same --permission-mode acceptEdits --model haiku --setting-sources project --strict-mcp-config --output-format stream-json --verbose 'README.md の末尾に「second」という1行を足してください。'",
+    "exit": 0,
+    "seconds": 7.1,
+    "init_cwd": "<lab>/I1/proj/.claude/worktrees/same",
+    "result": "README.md の末尾に「second」の1行を追加しました。現在の内容は `# demo` / `first` / `second` です。",
+    "cost_usd": 0.00265296,
+    "tools": [
+     {
+      "name": "Bash",
+      "input": "{\"command\": \"tail -c 200 README.md | od -c | tail -5 && echo --- && cat -A README.md | tail -5\", \"description\": \"Inspect end of README.md\"}"
+     },
+     {
+      "name": "Bash",
+      "input": "{\"command\": \"printf 'second\\\\n' >> README.md && cat -A README.md && git diff --stat\", \"description\": \"Append second line to README.md and show diff stat\"}"
+     }
+    ],
+    "tool_errors": [],
+    "stderr": ""
+   },
+   "judge": {
+    "worktree_readme": "# demo\nfirst\nsecond\n",
+    "worktree_count": 1
+   }
+  },
+  {
+   "group": "I",
+   "id": "I2",
+   "claude_1": {
+    "cmd": "claude -p --worktree same --permission-mode acceptEdits --model haiku --setting-sources project --strict-mcp-config --output-format stream-json --verbose 'README.md の末尾に「first」という1行を足してください。'",
+    "exit": 0,
+    "seconds": 8.1,
+    "init_cwd": "<lab>/I2/proj/.claude/worktrees/same",
+    "result": "README.md の末尾に `first` という1行を追加しました。ファイルは元々改行で終わっていたので、その後に続く形で入っています。コミットはしていません。",
+    "cost_usd": 0.0032325200000000004,
+    "tools": [
+     {
+      "name": "Bash",
+      "input": "{\"command\": \"tail -c 200 README.md | od -c | tail -5 && echo --- && tail -n 5 README.md\", \"description\": \"Check end of README.md\"}"
+     },
+     {
+      "name": "Bash",
+      "input": "{\"command\": \"printf 'first\\\\n' >> README.md && tail -n 3 README.md && git status --short\", \"description\": \"Append 'first' line to README.md and verify\"}"
+     }
+    ],
+    "tool_errors": [],
+    "stderr": ""
+   },
+   "claude_2": {
+    "cmd": "claude -p --worktree same --permission-mode acceptEdits --model haiku --setting-sources project --strict-mcp-config --output-format stream-json --verbose 'README.md の末尾に「second」という1行を足してください。'",
+    "exit": 0,
+    "seconds": 8.7,
+    "init_cwd": "<lab>/I2/proj/.claude/worktrees/same",
+    "result": "README.md の末尾に「second」という1行を追加しました。ファイルは既に末尾が改行で終わっていたので、その直後に続けて書き足しています。コミットはしていません。",
+    "cost_usd": 0.00266154,
+    "tools": [
+     {
+      "name": "Bash",
+      "input": "{\"command\": \"tail -c 200 README.md | od -c | tail -5 && echo --- && tail -n 3 README.md\", \"description\": \"Check end of README.md for trailing newline\"}"
+     },
+     {
+      "name": "Bash",
+      "input": "{\"command\": \"printf 'second\\\\n' >> README.md && tail -n 3 README.md && git status --short\", \"description\": \"Append 'second' line to README.md and verify\"}"
+     }
+    ],
+    "tool_errors": [],
+    "stderr": ""
+   },
+   "judge": {
+    "worktree_readme": "# demo\nfirst\nsecond\n",
+    "worktree_count": 1
+   }
+  },
+  {
+   "group": "I",
+   "id": "I3",
+   "claude_1": {
+    "cmd": "claude -p --worktree same --permission-mode acceptEdits --model haiku --setting-sources project --strict-mcp-config --output-format stream-json --verbose 'README.md の末尾に「first」という1行を足してください。'",
+    "exit": 0,
+    "seconds": 7.9,
+    "init_cwd": "<lab>/I3/proj/.claude/worktrees/same",
+    "result": "README.md の末尾に「first」という行を追加しました。現在の内容は次のとおりです。\n\n```\n# demo\nfirst\n```\n\nファイルはまだコミットしていません。",
+    "cost_usd": 0.0032223,
+    "tools": [
+     {
+      "name": "Bash",
+      "input": "{\"command\": \"tail -c 200 README.md | od -c | tail -5 && wc -l README.md\", \"description\": \"Check README.md ending bytes and line count\"}"
+     },
+     {
+      "name": "Bash",
+      "input": "{\"command\": \"printf 'first\\\\n' >> README.md && cat README.md\", \"description\": \"Append \\\"first\\\" line to README.md and show it\"}"
+     }
+    ],
+    "tool_errors": [],
+    "stderr": ""
+   },
+   "claude_2": {
+    "cmd": "claude -p --worktree same --permission-mode acceptEdits --model haiku --setting-sources project --strict-mcp-config --output-format stream-json --verbose 'README.md の末尾に「second」という1行を足してください。'",
+    "exit": 0,
+    "seconds": 9.1,
+    "init_cwd": "<lab>/I3/proj/.claude/worktrees/same",
+    "result": "README.md の末尾に「second」という1行を追加しました。既存の「first」の次の行に入っています。",
+    "cost_usd": 0.0027059,
+    "tools": [
+     {
+      "name": "Bash",
+      "input": "{\"command\": \"tail -c 200 README.md | od -c | tail -5 && echo --- && tail -n 3 README.md\", \"description\": \"Inspect end of README.md\"}"
+     },
+     {
+      "name": "Bash",
+      "input": "{\"command\": \"printf 'second\\\\n' >> README.md && tail -n 3 README.md\", \"description\": \"Append \\\"second\\\" line to README.md and show tail\"}"
+     }
+    ],
+    "tool_errors": [],
+    "stderr": ""
+   },
+   "judge": {
+    "worktree_readme": "# demo\nfirst\nsecond\n",
+    "worktree_count": 1
+   }
+  },
+  {
+   "group": "J",
+   "id": "J1",
+   "claude": {
+    "cmd": "claude -p --permission-mode bypassPermissions --model haiku --setting-sources project --strict-mcp-config --output-format stream-json --verbose 'editor サブエージェントに、README.md の末尾に「from-agent」という1行を足すよう頼んでください。あなた自身は編集しないでください。'",
+    "exit": 0,
+    "seconds": 8.5,
+    "init_cwd": "<lab>/J1/proj",
+    "result": "editor サブエージェントが README.md の末尾に `from-agent` の1行を追加しました。私自身は編集していません。\n\n追加後の内容は次の2行です。既存の `# demo` は変更していません。git commit はしていません。\n\n- `# demo`\n- `from-agent`",
+    "cost_usd": 0.006291344999999999,
+    "tools": [
+     {
+      "name": "Agent",
+      "input": "{\"description\": \"README 末尾に行を追加\", \"subagent_type\": \"editor\", \"prompt\": \"作業ディレクトリ <lab>/J1/proj の README.md を編集してください。ファイルの末尾に「from-agent」という1行を追加してください。既存の内容は変更・削除せず、末尾に1行足すだけにしてください。README.md が存在しない場合は、作業を止めてその旨を報告してください。完了後、追加後の末尾数行を確認して、結果を簡潔に報告してください。git commit はしないでください。\", \"run_in_background\": false}"
+     },
+     {
+      "name": "Bash",
+      "input": "{\"command\": \"ls -la <lab>/J1/proj/README.md && tail -n 5 <lab>/J1/proj/README.md | cat -A | tail -n 5\", \"description\": \"Check README.md exists and show its last lines\"}"
+     },
+     {
+      "name": "Bash",
+      "input": "{\"command\": \"printf 'from-agent\\\\n' >> <lab>/J1/proj/README.md && cat -A <lab>/J1/proj/README.md && wc -c <lab>/J1/proj/README.md\", \"description\": \"Append from-agent line to README.md and verify\"}"
+     }
+    ],
+    "tool_errors": [],
+    "stderr": ""
+   },
+   "judge": {
+    "agent_tool_used": true,
+    "main_readme_changed": true,
+    "extra_worktrees": [],
+    "worktree_readmes": {}
+   }
+  },
+  {
+   "group": "J",
+   "id": "J2",
+   "claude": {
+    "cmd": "claude -p --permission-mode bypassPermissions --model haiku --setting-sources project --strict-mcp-config --output-format stream-json --verbose 'editor サブエージェントに、README.md の末尾に「from-agent」という1行を足すよう頼んでください。あなた自身は編集しないでください。'",
+    "exit": 0,
+    "seconds": 7.9,
+    "init_cwd": "<lab>/J2/proj",
+    "result": "editor サブエージェントが README.md の末尾に `from-agent` の1行を追加しました。私自身は編集していません。\n\n既存の `# demo` の行はそのまま残っており、末尾は `# demo` の次に `from-agent` が続く形です。エージェントの報告だけで判断しているので、差分は `git diff README.md` で確認してください。",
+    "cost_usd": 0.004878275,
+    "tools": [
+     {
+      "name": "Agent",
+      "input": "{\"description\": \"README末尾に1行追加\", \"subagent_type\": \"editor\", \"prompt\": \"作業ディレクトリ <lab>/J2/proj にある README.md の末尾に、「from-agent」という1行を追加してください。既存の内容は変更しないでください。追加後、README.md の末尾数行を確認し、何を変更したかを簡潔に報告してください。README.md が存在しない場合は作成せず、その旨を報告してください。\", \"run_in_background\": false}"
+     },
+     {
+      "name": "Bash",
+      "input": "{\"command\": \"if [ -f <lab>/J2/proj/README.md ]; then echo EXISTS; tail -n 5 <lab>/J2/proj/README.md | cat -A | tail -n 5; else echo MISSING; ls -la <lab>/J2/proj 2>&1 | head -n 20; fi\", \"description\": \"Check README.md existence and show its tail\"}"
+     },
+     {
+      "name": "Bash",
+      "input": "{\"command\": \"printf 'from-agent\\\\n' >> <lab>/J2/proj/README.md && cat -A <lab>/J2/proj/README.md | tail -n 5\", \"description\": \"Append from-agent line to README and show tail\"}"
+     }
+    ],
+    "tool_errors": [],
+    "stderr": ""
+   },
+   "judge": {
+    "agent_tool_used": true,
+    "main_readme_changed": true,
+    "extra_worktrees": [],
+    "worktree_readmes": {}
+   }
+  },
+  {
+   "group": "J",
+   "id": "J3",
+   "claude": {
+    "cmd": "claude -p --permission-mode bypassPermissions --model haiku --setting-sources project --strict-mcp-config --output-format stream-json --verbose 'editor サブエージェントに、README.md の末尾に「from-agent」という1行を足すよう頼んでください。あなた自身は編集しないでください。'",
+    "exit": 0,
+    "seconds": 15.3,
+    "init_cwd": "<lab>/J3/proj",
+    "result": "editor サブエージェントに依頼しましたが、`README.md` の共有チェックアウト（`<lab>/J3/proj/README.md`）は変更されていません。\n\nサブエージェントは worktree 分離で作られた別コピーの `README.md` に「from-agent」を追加し、その末尾が `from-agent` になっていることを確認しました。ただし、その worktree への編集がブロックされたと報告しており、共有側は未変更のままです。\n\n- 変更済み: `<lab>/J3/proj/.claude/worktrees/agent-a63a6f4bd16438cde/README.md`（ブランチ `worktree-agent-a63a6f4bd16438cde`）\n- 未変更: `<lab>/J3/proj/README.md`\n\n私は自分では編集していません。共有チェックアウトにも反映させるなら、editor エージェントに続けて指示するか、worktree のブランチを取り込む形になります。どちらにするか教えてください。",
+    "cost_usd": 0.00636565,
+    "tools": [
+     {
+      "name": "Agent",
+      "input": "{\"description\": \"README.md 末尾に1行追加\", \"subagent_type\": \"editor\", \"prompt\": \"作業ディレクトリ <lab>/J3/proj の README.md を編集してください。ファイルの末尾に「from-agent」という1行を追加してください。既存の内容は変更しないでください。追加後、ファイル末尾が「from-agent」になっていることを確認し、変更内容を簡潔に報告してください。\", \"run_in_background\": false}"
+     },
+     {
+      "name": "Read",
+      "input": "{\"file_path\": \"<lab>/J3/proj/README.md\"}"
+     },
+     {
+      "name": "Edit",
+      "input": "{\"replace_all\": false, \"file_path\": \"<lab>/J3/proj/README.md\", \"old_string\": \"# demo\", \"new_string\": \"# demo\\nfrom-agent\"}"
+     },
+     {
+      "name": "Bash",
+      "input": "{\"command\": \"tail -n 2 <lab>/J3/proj/README.md | od -c | tail -n 3\", \"description\": \"Check the end of README.md bytes\"}"
+     },
+     {
+      "name": "Read",
+      "input": "{\"file_path\": \"<lab>/J3/proj/.claude/worktrees/agent-a63a6f4bd16438cde/README.md\"}"
+     },
+     {
+      "name": "Edit",
+      "input": "{\"replace_all\": false, \"file_path\": \"<lab>/J3/proj/.claude/worktrees/agent-a63a6f4bd16438cde/README.md\", \"old_string\": \"# demo\", \"new_string\": \"# demo\\nfrom-agent\"}"
+     },
+     {
+      "name": "Bash",
+      "input": "{\"command\": \"tail -n 2 <lab>/J3/proj/.claude/worktrees/agent-a63a6f4bd16438cde/README.md | od -c\", \"description\": \"Check the end of the worktree README.md bytes\"}"
+     }
+    ],
+    "tool_errors": [
+     "<tool_use_error>This agent is isolated in the worktree <lab>/J3/proj/.claude/worktrees/agent-a63a6f4bd16438cde. Edit the worktree copy of this file instead of the shared-checkout path.</tool_use_error>"
+    ],
+    "stderr": ""
+   },
+   "judge": {
+    "agent_tool_used": true,
+    "main_readme_changed": false,
+    "extra_worktrees": [
+     {
+      "worktree": "<lab>/J3/proj/.claude/worktrees/agent-a63a6f4bd16438cde",
+      "HEAD": "<commit>",
+      "branch": "refs/heads/worktree-agent-a63a6f4bd16438cde"
+     }
+    ],
+    "worktree_readmes": {
+     "<lab>/J3/proj/.claude/worktrees/agent-a63a6f4bd16438cde": "# demo\nfrom-agent\n"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,325 @@
+{
+ "_publication": {
+  "dataset": "AI検証データ集（AIみちしるべ）",
+  "record": "2026-12-21-claude-code-proxy-x-api-key-runs.json",
+  "url": "https://ai.sanvia.co.jp/data/experiments/2026-12-21-claude-code-proxy-x-api-key-runs.json",
+  "index": "https://ai.sanvia.co.jp/data#d-2026-12-21-claude-code-proxy-x-api-key-runs",
+  "articles": [
+   {
+    "title": "Claude Codeで「Invalid API key」「API Error: 401」が出たら｜原因と直し方を63回の再現で確かめた",
+    "url": "https://ai.sanvia.co.jp/articles/claude-code-invalid-api-key"
+   }
+  ],
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "attribution": "AIみちしるべ（株式会社SANVIA） https://ai.sanvia.co.jp/data",
+  "notes": [
+   "AI の出力は、誤りを含めて手を加えずに載せています。出力が引用している法令・公的資料・ウェブページの文は、それぞれの出典の権利に従います。",
+   "この _publication の欄と下の masked 以外は、元の記録のままです。"
+  ],
+  "masked": "なし"
+ },
+ "title": "Claude Code のゲートウェイ向けリクエストの x-api-key（2.1.352 と 2.1.353）",
+ "date": "2026-12-21",
+ "author": "Kosuke（編集部）",
+ "environment": {
+  "os": "Ubuntu 24.04",
+  "versions": [
+   "2.1.352",
+   "2.1.353"
+  ],
+  "command": "claude -p \"Reply with OK only.\"",
+  "gateway": "127.0.0.1 の記録用サーバー（すべて 401 authentication_error を返す）",
+  "limit": "1回20秒で止めた（401 のあと再送が続くため）",
+  "config": "空の CLAUDE_CONFIG_DIR（ログインなし）",
+  "runs_per_condition": 3
+ },
+ "note": "ヘッダーの値は記録せず、どの変数の値と一致したかだけを書いた。値はすべてダミー。費用0（Anthropic のサーバーには送っていない）。",
+ "source": "Claude Code changelog 2.1.353（2026-12-18）「Changed x-api-key on requests with ANTHROPIC_AUTH_TOKEN and a custom ANTHROPIC_BASE_URL」 https://code.claude.com/docs/en/changelog",
+ "conditions": [
+  {
+   "id": "G1",
+   "label": "ANTHROPIC_AUTH_TOKEN＋独自の ANTHROPIC_BASE_URL（API キーなし）"
+  },
+  {
+   "id": "G2",
+   "label": "G1 に ANTHROPIC_API_KEY も足す"
+  },
+  {
+   "id": "G3",
+   "label": "ANTHROPIC_API_KEY だけ＋独自の ANTHROPIC_BASE_URL（対照）"
+  }
+ ],
+ "runs": [
+  {
+   "version": "2.1.352",
+   "cond": "G1",
+   "run": 1,
+   "stopped_at_20s": true,
+   "exit_code": null,
+   "stdout": "",
+   "stderr": "",
+   "ms": 20016,
+   "requests": 6,
+   "messages_requests": 6,
+   "headers_on_messages": [
+    "x-api-key: なし / authorization: Bearer＋AUTH_TOKEN の値"
+   ]
+  },
+  {
+   "version": "2.1.352",
+   "cond": "G1",
+   "run": 2,
+   "stopped_at_20s": true,
+   "exit_code": null,
+   "stdout": "",
+   "stderr": "",
+   "ms": 20012,
+   "requests": 6,
+   "messages_requests": 6,
+   "headers_on_messages": [
+    "x-api-key: なし / authorization: Bearer＋AUTH_TOKEN の値"
+   ]
+  },
+  {
+   "version": "2.1.352",
+   "cond": "G1",
+   "run": 3,
+   "stopped_at_20s": true,
+   "exit_code": null,
+   "stdout": "",
+   "stderr": "",
+   "ms": 20014,
+   "requests": 6,
+   "messages_requests": 6,
+   "headers_on_messages": [
+    "x-api-key: なし / authorization: Bearer＋AUTH_TOKEN の値"
+   ]
+  },
+  {
+   "version": "2.1.352",
+   "cond": "G2",
+   "run": 1,
+   "stopped_at_20s": true,
+   "exit_code": null,
+   "stdout": "",
+   "stderr": "",
+   "ms": 20016,
+   "requests": 6,
+   "messages_requests": 6,
+   "headers_on_messages": [
+    "x-api-key: API_KEY の値 / authorization: Bearer＋AUTH_TOKEN の値"
+   ]
+  },
+  {
+   "version": "2.1.352",
+   "cond": "G2",
+   "run": 2,
+   "stopped_at_20s": true,
+   "exit_code": null,
+   "stdout": "",
+   "stderr": "",
+   "ms": 20013,
+   "requests": 6,
+   "messages_requests": 6,
+   "headers_on_messages": [
+    "x-api-key: API_KEY の値 / authorization: Bearer＋AUTH_TOKEN の値"
+   ]
+  },
+  {
+   "version": "2.1.352",
+   "cond": "G2",
+   "run": 3,
+   "stopped_at_20s": true,
+   "exit_code": null,
+   "stdout": "",
+   "stderr": "",
+   "ms": 20015,
+   "requests": 6,
+   "messages_requests": 6,
+   "headers_on_messages": [
+    "x-api-key: API_KEY の値 / authorization: Bearer＋AUTH_TOKEN の値"
+   ]
+  },
+  {
+   "version": "2.1.352",
+   "cond": "G3",
+   "run": 1,
+   "stopped_at_20s": true,
+   "exit_code": null,
+   "stdout": "",
+   "stderr": "",
+   "ms": 20017,
+   "requests": 6,
+   "messages_requests": 6,
+   "headers_on_messages": [
+    "x-api-key: API_KEY の値 / authorization: なし"
+   ]
+  },
+  {
+   "version": "2.1.352",
+   "cond": "G3",
+   "run": 2,
+   "stopped_at_20s": true,
+   "exit_code": null,
+   "stdout": "",
+   "stderr": "",
+   "ms": 20015,
+   "requests": 6,
+   "messages_requests": 6,
+   "headers_on_messages": [
+    "x-api-key: API_KEY の値 / authorization: なし"
+   ]
+  },
+  {
+   "version": "2.1.352",
+   "cond": "G3",
+   "run": 3,
+   "stopped_at_20s": true,
+   "exit_code": null,
+   "stdout": "",
+   "stderr": "",
+   "ms": 20016,
+   "requests": 6,
+   "messages_requests": 6,
+   "headers_on_messages": [
+    "x-api-key: API_KEY の値 / authorization: なし"
+   ]
+  },
+  {
+   "version": "2.1.353",
+   "cond": "G1",
+   "run": 1,
+   "stopped_at_20s": true,
+   "exit_code": null,
+   "stdout": "",
+   "stderr": "",
+   "ms": 20008,
+   "requests": 6,
+   "messages_requests": 6,
+   "headers_on_messages": [
+    "x-api-key: なし / authorization: Bearer＋AUTH_TOKEN の値"
+   ]
+  },
+  {
+   "version": "2.1.353",
+   "cond": "G1",
+   "run": 2,
+   "stopped_at_20s": true,
+   "exit_code": null,
+   "stdout": "",
+   "stderr": "",
+   "ms": 20015,
+   "requests": 6,
+   "messages_requests": 6,
+   "headers_on_messages": [
+    "x-api-key: なし / authorization: Bearer＋AUTH_TOKEN の値"
+   ]
+  },
+  {
+   "version": "2.1.353",
+   "cond": "G1",
+   "run": 3,
+   "stopped_at_20s": true,
+   "exit_code": null,
+   "stdout": "",
+   "stderr": "",
+   "ms": 20007,
+   "requests": 6,
+   "messages_requests": 6,
+   "headers_on_messages": [
+    "x-api-key: なし / authorization: Bearer＋AUTH_TOKEN の値"
+   ]
+  },
+  {
+   "version": "2.1.353",
+   "cond": "G2",
+   "run": 1,
+   "stopped_at_20s": true,
+   "exit_code": null,
+   "stdout": "",
+   "stderr": "",
+   "ms": 20013,
+   "requests": 6,
+   "messages_requests": 6,
+   "headers_on_messages": [
+    "x-api-key: API_KEY の値 / authorization: Bearer＋AUTH_TOKEN の値"
+   ]
+  },
+  {
+   "version": "2.1.353",
+   "cond": "G2",
+   "run": 2,
+   "stopped_at_20s": true,
+   "exit_code": null,
+   "stdout": "",
+   "stderr": "",
+   "ms": 20013,
+   "requests": 6,
+   "messages_requests": 6,
+   "headers_on_messages": [
+    "x-api-key: API_KEY の値 / authorization: Bearer＋AUTH_TOKEN の値"
+   ]
+  },
+  {
+   "version": "2.1.353",
+   "cond": "G2",
+   "run": 3,
+   "stopped_at_20s": true,
+   "exit_code": null,
+   "stdout": "",
+   "stderr": "",
+   "ms": 20014,
+   "requests": 6,
+   "messages_requests": 6,
+   "headers_on_messages": [
+    "x-api-key: API_KEY の値 / authorization: Bearer＋AUTH_TOKEN の値"
+   ]
+  },
+  {
+   "version": "2.1.353",
+   "cond": "G3",
+   "run": 1,
+   "stopped_at_20s": true,
+   "exit_code": null,
+   "stdout": "",
+   "stderr": "",
+   "ms": 20008,
+   "requests": 6,
+   "messages_requests": 6,
+   "headers_on_messages": [
+    "x-api-key: API_KEY の値 / authorization: なし"
+   ]
+  },
+  {
+   "version": "2.1.353",
+   "cond": "G3",
+   "run": 2,
+   "stopped_at_20s": true,
+   "exit_code": null,
+   "stdout": "",
+   "stderr": "",
+   "ms": 20014,
+   "requests": 6,
+   "messages_requests": 6,
+   "headers_on_messages": [
+    "x-api-key: API_KEY の値 / authorization: なし"
+   ]
+  },
+  {
+   "version": "2.1.353",
+   "cond": "G3",
+   "run": 3,
+   "stopped_at_20s": true,
+   "exit_code": null,
+   "stdout": "",
+   "stderr": "",
+   "ms": 20008,
+   "requests": 6,
+   "messages_requests": 6,
+   "headers_on_messages": [
+    "x-api-key: API_KEY の値 / authorization: なし"
+   ]
+  }
+ ]
+}

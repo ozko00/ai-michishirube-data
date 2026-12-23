@@ -7,11 +7,11 @@ authors:
     website: "https://ai.sanvia.co.jp/"
 url: "https://ai.sanvia.co.jp/data"
 repository-code: "https://github.com/ozko00/ai-michishirube-data"
-abstract: "不動産の実務で使う無料の書式と、Codex CLI・Claude Code に仕事を頼んだ検証の記録（79件・計1708回の実行の一覧と、記録の全文78件）。"
+abstract: "不動産の実務で使う無料の書式と、Codex CLI・Claude Code に仕事を頼んだ検証の記録（83件・計1792回の実行の一覧と、記録の全文82件）。"
 keywords:
   - 生成AI
   - 不動産
   - 書式
   - 検証データ
 license: CC-BY-4.0
-date-released: "2026-12-20"
+date-released: "2026-12-23"

@@ -10,9 +10,9 @@
 
 | 場所 | 中身 | 数 |
 |---|---|---|
-| [`templates/`](templates/) | 不動産の管理会社・管理組合・仲介の現場で使う書式（Word・Excel・PDF・テキスト）と記入例 | 86ファイル |
-| [`data/ai-kensho-data.csv`](data/ai-kensho-data.csv) | 検証の記録の一覧（CSV。79行） | 1ファイル |
-| [`data/experiments/`](data/experiments/) | 検証の記録の全文（AI への依頼文と、返ってきた出力） | 78ファイル |
+| [`templates/`](templates/) | 不動産の管理会社・管理組合・仲介の現場で使う書式（Word・Excel・PDF・テキスト）と記入例 | 102ファイル |
+| [`data/ai-kensho-data.csv`](data/ai-kensho-data.csv) | 検証の記録の一覧（CSV。83行） | 1ファイル |
+| [`data/experiments/`](data/experiments/) | 検証の記録の全文（AI への依頼文と、返ってきた出力） | 82ファイル |
 
 ## 書式（templates/）
 
@@ -23,6 +23,8 @@
 | 書式 | ファイル | 使い方と注意点の記事 |
 |---|---|---|
 | 無断駐車の警告文 | [Word](templates/mudan-chusha-keikokubun.docx) ・ [PDF](templates/mudan-chusha-keikokubun.pdf) ・ [テキスト](templates/mudan-chusha-keikokubun.txt) | https://ai.sanvia.co.jp/articles/unauthorized-parking-notice-ai |
+| 騒音の注意文（全戸配布・掲示用） | [Word](templates/souon-chuibun.docx) ・ [PDF](templates/souon-chuibun.pdf) ・ [テキスト](templates/souon-chuibun.txt) ・ [記入例（PDF）](templates/souon-chuibun-kinyurei.pdf) | https://ai.sanvia.co.jp/articles/noise-notice-template |
+| 騒音の注意文（個別・特定のお部屋あて） | [Word](templates/souon-chuibun-kobetsu.docx) ・ [PDF](templates/souon-chuibun-kobetsu.pdf) ・ [テキスト](templates/souon-chuibun-kobetsu.txt) ・ [記入例（PDF）](templates/souon-chuibun-kobetsu-kinyurei.pdf) | https://ai.sanvia.co.jp/articles/noise-notice-template |
 | 放置自転車の張り紙（警告札） | [Word](templates/hochi-jitensha-harigami.docx) ・ [PDF](templates/hochi-jitensha-harigami.pdf) ・ [テキスト](templates/hochi-jitensha-harigami.txt) | https://ai.sanvia.co.jp/articles/abandoned-bicycle-notice-ai |
 | 不法投棄の張り紙 | [Word](templates/fuho-toki-harigami.docx) ・ [PDF](templates/fuho-toki-harigami.pdf) ・ [テキスト](templates/fuho-toki-harigami.txt) | https://ai.sanvia.co.jp/articles/illegal-dumping-notice-ai |
 
@@ -43,6 +45,8 @@
 | 賃貸の解約通知書（解約届） | [Word](templates/kaiyaku-tsuchisho.docx) ・ [PDF](templates/kaiyaku-tsuchisho.pdf) ・ [テキスト](templates/kaiyaku-tsuchisho.txt) ・ [記入例（PDF）](templates/kaiyaku-tsuchisho-kinyurei.pdf) | https://ai.sanvia.co.jp/articles/rental-cancellation-notice-template |
 | 駐車場の解約通知書（月極） | [Word](templates/chushajo-kaiyaku-tsuchisho.docx) ・ [PDF](templates/chushajo-kaiyaku-tsuchisho.pdf) ・ [テキスト](templates/chushajo-kaiyaku-tsuchisho.txt) | https://ai.sanvia.co.jp/articles/rental-cancellation-notice-template |
 | 定期借家の終了通知書 | [Word](templates/teishaku-shuryo-tsuchisho.docx) ・ [PDF](templates/teishaku-shuryo-tsuchisho.pdf) ・ [テキスト](templates/teishaku-shuryo-tsuchisho.txt) ・ [記入例（PDF）](templates/teishaku-shuryo-tsuchisho-kinyurei.pdf) | https://ai.sanvia.co.jp/articles/fixed-term-lease-end-notice |
+| 鍵受領書（入居時） | [Word](templates/kagi-juryosho.docx) ・ [PDF](templates/kagi-juryosho.pdf) ・ [テキスト](templates/kagi-juryosho.txt) ・ [記入例（PDF）](templates/kagi-juryosho-kinyurei.pdf) | https://ai.sanvia.co.jp/articles/key-receipt-template |
+| 鍵返却受領書（退去時） | [Word](templates/kagi-henkyaku-juryosho.docx) ・ [PDF](templates/kagi-henkyaku-juryosho.pdf) ・ [テキスト](templates/kagi-henkyaku-juryosho.txt) ・ [記入例（PDF）](templates/kagi-henkyaku-juryosho-kinyurei.pdf) | https://ai.sanvia.co.jp/articles/key-receipt-template |
 | 駐車場賃貸借契約書（月極・簡易版） | [Word](templates/chushajo-keiyakusho-kani.docx) ・ [PDF](templates/chushajo-keiyakusho-kani.pdf) ・ [テキスト](templates/chushajo-keiyakusho-kani.txt) ・ [記入例（PDF）](templates/chushajo-keiyakusho-kani-kinyurei.pdf) | https://ai.sanvia.co.jp/articles/parking-contract-template |
 | 駐車場賃貸借契約書（月極・標準版） | [Word](templates/chushajo-keiyakusho.docx) ・ [PDF](templates/chushajo-keiyakusho.pdf) ・ [テキスト](templates/chushajo-keiyakusho.txt) | https://ai.sanvia.co.jp/articles/parking-contract-template |
 
@@ -83,10 +87,10 @@
 ## 検証データ（data/）
 
 Codex CLI（OpenAI）と Claude Code に、不動産の実務・仕事の文書・コーディングの作業を頼んだ記録です。
-2026年10月19日から2026年12月20日までの79件、計1,708回の実行を一覧にしています（AIコーディングツール 29件・798回、仕事でのAI活用 10件・222回、不動産の実務 40件・688回）。
+2026年10月19日から2026年12月23日までの83件、計1,792回の実行を一覧にしています（AIコーディングツール 31件・858回、仕事でのAI活用 10件・222回、不動産の実務 42件・712回）。
 
 - **一覧**：[`data/ai-kensho-data.csv`](data/ai-kensho-data.csv)。列は、実施日・分野・題材・種類・実行回数・道具・モデル名・入力（架空かどうか）・補足・記事の URL・記事の題名・記録ファイル名・記録の全文の URL です。文字コードは UTF-8（BOM つき）で、Excel でそのまま開けます
-- **記録の全文**：[`data/experiments/`](data/experiments/)。一覧の79件のうち78件です。依頼文、出力、所要時間、編集部の判定などが、実行1回ごとに入っています。出力は、誤りを含めて手を加えていません。各 JSON の先頭の `_publication` に、出典・ライセンス・対応する記事・伏せた箇所の数を書いています
+- **記録の全文**：[`data/experiments/`](data/experiments/)。一覧の83件のうち82件です。依頼文、出力、所要時間、編集部の判定などが、実行1回ごとに入っています。出力は、誤りを含めて手を加えていません。各 JSON の先頭の `_publication` に、出典・ライセンス・対応する記事・伏せた箇所の数を書いています
 - **公開していない記録**：`2026-11-22-orca-bot-cli.md`（編集部の運用の設定を含むため）
 
 ### 検証の方法
